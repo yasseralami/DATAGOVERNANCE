@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 — Data inventory, critical data et RACI | ENSIAS 2026-2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy-dark:#141c4a;--gold:#E8B84B;--bg:#f4f6ff;--card:#fff;--border:#dde3f5;--text:#1a2040;--muted:#64748b;--hint:#94a3b8;--success-bg:#ecfdf5;--success-text:#065f46;--success-border:#6ee7b7;--danger-bg:#fef2f2;--danger-text:#991b1b;--danger-border:#fca5a5;--info-bg:#eff6ff;--info-text:#1e40af;--info-border:#93c5fd;--warn-bg:#fffbeb;--warn-text:#92400e;--warn-border:#fcd34d;--code-bg:#0f172a;--teal:#0f766e;--teal-bg:#e6f6f4}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+a{color:var(--info-text)}
+.site-header{background:var(--navy);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.header-left{display:flex;align-items:center;gap:10px}
+.header-logo{width:30px;height:30px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy)}
+.header-title{font-size:13px;font-weight:600;color:#fff}
+.header-sub{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.header-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--gold);color:var(--navy)}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.lab-hero{background:linear-gradient(135deg,var(--navy) 0%,#1a3068 100%);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.lab-hero::after{content:'1';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:'DM Serif Display',serif;font-size:120px;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
+.lab-tag{font-size:11px;font-weight:600;color:var(--gold);margin-bottom:.6rem}
+.lab-title{font-family:'DM Serif Display',serif;font-size:clamp(20px,4vw,28px);color:#fff;margin-bottom:.5rem;font-weight:400}
+.lab-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;max-width:580px;margin-bottom:1.1rem}
+.lab-meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.12)}
+.ident{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.25rem;display:grid;grid-template-columns:1fr 180px;gap:10px}
+.ident label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.ident input,.ident select{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+.progress-wrap{margin-bottom:1.25rem}
+.progress-bar{background:var(--border);border-radius:99px;height:6px;overflow:hidden;margin-bottom:4px}
+.progress-fill{height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .5s}
+.progress-label{font-size:11px;color:var(--muted);text-align:right}
+.intro-note{margin-bottom:1.25rem}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.section.locked{opacity:.55}
+.sec-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;width:100%;background:none;border:0;font:inherit;text-align:left;color:inherit}
+.sec-head:hover{background:var(--bg)}
+.section.locked .sec-head{cursor:not-allowed}
+.sec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--bg);color:var(--navy);border:1px solid var(--border)}
+.section.done .sec-num{background:var(--success-text);color:#fff;border-color:var(--success-text)}
+.section.open .sec-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sec-title{font-size:14px;font-weight:600;flex:1;line-height:1.35}
+.sec-time{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.sec-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--warn-bg);color:var(--warn-text)}
+.section.done .sec-status{background:var(--success-bg);color:var(--success-text)}
+.section.locked .sec-status{background:var(--bg);color:var(--hint)}
+.sec-body{display:none;padding:4px 18px 18px;border-top:1px solid var(--border)}
+.section.open .sec-body{display:block}
+.sec-body p{font-size:13.5px;margin:12px 0}
+.sec-body h3{font-size:13px;font-weight:700;color:var(--navy);margin:18px 0 6px}
+.sec-body ul,.sec-body ol{font-size:13.5px;margin:8px 0 8px 20px}
+.sec-body li{margin:3px 0}
+code.i{font-family:'DM Mono',monospace;font-size:12px;background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+.cmd{margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid #1e293b}
+.cmd-head{display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:6px 10px}
+.term{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.term.cs{background:#dbeafe;color:#1e3a8a}
+.term.cm{background:var(--gold);color:var(--navy)}
+.term.db{background:#ffedd5;color:#9a3412}
+.term.fi{background:#ede9fe;color:#4c1d95}
+details.note{display:block}details.note summary{cursor:pointer}
+[hidden]{display:none!important}
+table.t td code.i{white-space:nowrap}
+.cout{border-left:4px solid var(--teal,#0F766E)}
+.copy{font:inherit;font-size:11px;font-weight:600;color:#cbd5e1;background:transparent;border:1px solid #475569;border-radius:6px;padding:3px 9px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.copy:hover{color:#fff;border-color:#94a3b8}
+.copy.ok{color:#6ee7b7;border-color:#6ee7b7}
+.cmd pre{background:var(--code-bg);color:#e2e8f0;padding:12px 14px;overflow-x:auto;font-family:'DM Mono',monospace;font-size:12.5px;line-height:1.7;margin:0}
+.cmd pre .c{color:#64748b}
+.expect{font-size:12.5px;background:var(--teal-bg);color:var(--teal);border-radius:8px;padding:8px 12px;margin:-2px 0 12px;display:flex;gap:8px}
+.expect i{margin-top:2px}
+.note{font-size:13px;border-radius:10px;padding:10px 12px;margin:12px 0;display:flex;gap:9px;border:1px solid}
+.note i{font-size:17px;margin-top:1px}
+.note.info{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border)}
+.note.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.note.ok{background:var(--success-bg);color:var(--success-text);border-color:var(--success-border)}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--border);padding:6px 9px;text-align:left}
+table.t th{background:var(--bg);font-weight:600}
+.quiz{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin:16px 0}
+.quiz-tag{font-size:11px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.quiz .q{font-size:13.5px;font-weight:600;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:9px 12px;margin:6px 0;background:#fff;border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text)}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.chosen{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.right{background:var(--success-bg);border-color:var(--success-border)}
+.opt.wrong{background:var(--danger-bg);border-color:var(--danger-border)}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:8px;display:none;border-radius:9px;padding:9px 12px}
+.fb.wait{display:block;color:var(--muted);background:#fff;border:1px dashed var(--border)}
+.fb.ok{display:block;background:var(--success-bg);color:var(--success-text)}
+.fb.ko{display:block;background:var(--danger-bg);color:var(--danger-text)}
+.reflect{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:16px 0;background:#fffdf6}
+.reflect label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.reflect label .rn{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
+.reflect textarea{width:100%;min-height:90px;font:inherit;font-size:13px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;resize:vertical;background:#fff;color:var(--text)}
+.saved{font-size:11px;color:var(--hint);margin-top:3px}
+.done-btn{margin-top:14px;font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.done-btn:disabled{background:var(--hint);cursor:not-allowed}
+.done-hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+.final{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:1.1rem 1.2rem;margin-top:1.5rem}
+.final h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;color:var(--navy);margin-bottom:6px}
+.final p{font-size:13.5px;margin:6px 0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy)}
+.btn.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.danger{background:#fff;color:var(--danger-text);border-color:var(--danger-border)}
+.export-msg{font-size:12.5px;margin-top:8px}
+footer{text-align:center;font-size:11px;color:var(--hint);margin-top:2.5rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.ident{grid-template-columns:1fr}.sec-time{display:none}}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-logo">BD</div>
+      <div>
+        <div class="header-title">Data Management</div>
+        <div class="header-sub">ENSIAS · BI&amp;A · 2026-2027</div>
+      </div>
+    </div>
+    <span class="header-badge">Lab 1 / 6</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="lab-hero">
+    <div class="lab-tag">Semaine 1 · Séance B · Data governance</div>
+    <h1 class="lab-title">Lab 1 — Data inventory, critical data et RACI</h1>
+    <p class="lab-desc">Classer le data inventory de la Banque Tamesna (fictive) par data domain, choisir et justifier ses critical data, décider qui est responsable de quoi dans une demande de crédit, et rédiger les premiers termes du business glossary.</p>
+    <div class="lab-meta">
+      <span class="meta-chip"><i class="ti ti-clock" aria-hidden="true"></i>1 h (après le point de contrôle)</span>
+      <span class="meta-chip"><i class="ti ti-building-bank" aria-hidden="true"></i>Banque Tamesna (fictive)</span>
+      <span class="meta-chip"><i class="ti ti-table" aria-hidden="true"></i>12 tables, 54 colonnes</span>
+      <span class="meta-chip"><i class="ti ti-users" aria-hidden="true"></i>RACI</span>
+    </div>
+  </div>
+
+  <div class="ident">
+    <div>
+      <label for="nom">Nom(s) et prénom(s)</label>
+      <input id="nom" type="text" placeholder="Ex. : Salma Bennani" autocomplete="name">
+    </div>
+    <input type="hidden" id="filiere" value="BI&amp;A">
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label" id="plabel">0 / 6 sections terminées</div>
+  </div>
+
+  <div class="note info intro-note"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Les sections se débloquent dans l'ordre. Chaque section se termine par une question de validation, puis le bouton « Section terminée » débloque la suivante. Les questions de réflexion (encadrées en jaune) sont <strong>notées</strong> : vos réponses sont enregistrées automatiquement dans ce navigateur et envoyées à l'enseignant à la fin du lab.</div></div>
+
+
+  <!-- ============ SECTION 0 ============ -->
+  <section class="section" data-sec="0">
+    <button class="sec-head" type="button"><span class="sec-num">0</span><span class="sec-title">Avant de commencer : votre compte GitHub</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>5 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<p>À partir de la semaine 2, chaque lab se fait dans un <strong>GitHub Codespace</strong>, et le projet dans un dépôt d'équipe. Aujourd'hui, aucun outil à installer : préparez seulement votre compte.</p>
+<ol>
+<li>Connectez-vous à <a href="https://github.com" target="_blank" rel="noopener">github.com</a>, ou créez un compte.</li>
+<li>Demandez le <a href="https://education.github.com/pack" target="_blank" rel="noopener">GitHub Student Developer Pack</a> avec votre adresse électronique de l'établissement. La vérification par GitHub peut prendre du temps : faites la demande aujourd'hui.</li>
+<li>Saisissez ci-dessous votre identifiant GitHub (le nom qui apparaît dans l'adresse de votre profil, pas votre adresse électronique).</li>
+</ol>
+<div class="reflect"><label for="github"><span class="rn">Info</span>Votre identifiant GitHub</label><textarea id="github" data-label="Identifiant GitHub" style="min-height:44px"></textarea><div class="saved"></div></div>
+<div class="note info"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Toutes les données de ce lab sont <strong>fictives</strong> : la Banque Tamesna n'existe pas, et aucune donnée ne concerne une personne réelle.</div></div>
+<div class="quiz" data-q="q0" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">À quoi servira votre identifiant GitHub à partir de la semaine 2 ?</p><button class="opt" type="button" data-v="a">À vous connecter à la base de données de la banque.</button><button class="opt" type="button" data-v="b">À créer votre Codespace et le dépôt de votre équipe, à partir d'un dépôt modèle.</button><button class="opt" type="button" data-v="c">À calculer votre note de TP.</button><div class="fb" data-ok="Exact : les labs se font dans un Codespace, et le projet dans un dépôt d'équipe créé depuis un dépôt modèle." data-ko="Non : l'identifiant sert à créer votre Codespace et le dépôt de votre équipe (semaine 2)."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" data-sec="1">
+    <button class="sec-head" type="button"><span class="sec-num">1</span><span class="sec-title">Data inventory et data domains</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>12 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<p>Voici le <strong>data inventory</strong> (inventaire) des données clients de la Banque Tamesna : 12 tables et 54 colonnes, réparties entre trois systèmes (cœur bancaire, CRM, crédit) et des référentiels. Pour chaque table : le système, une description et ses utilisateurs ; pour chaque colonne : une description et un exemple fictif. Le client suivi est M.&nbsp;Aït Ouahmane, <code class="i">CLT-7Q4K2</code> dans le cœur bancaire.</p>
+<div style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--border);border-radius:10px"><table class="t" style="margin:0"><thead><tr><th>Colonne</th><th>Description</th><th>Exemple (fictif)</th></tr></thead><tbody><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">clients</code></strong> · Cœur bancaire · <em>Personnes physiques clientes de la banque</em> <span style="color:var(--muted)">(utilisateurs : agences, back-office, conformité)</span></td></tr><tr><td><code class="i">id_client</code></td><td>Identifiant du client dans le cœur bancaire</td><td>CLT-7Q4K2</td></tr><tr><td><code class="i">nom</code></td><td>Nom de famille</td><td>AÏT OUAHMANE</td></tr><tr><td><code class="i">prenom</code></td><td>Prénom</td><td>Mohammed</td></tr><tr><td><code class="i">date_naissance</code></td><td>Date de naissance</td><td>1988-03-14</td></tr><tr><td><code class="i">cin</code></td><td>Numéro de la carte d&#x27;identité nationale</td><td>XY000000 (fictif)</td></tr><tr><td><code class="i">adresse</code></td><td>Adresse postale déclarée à l&#x27;agence</td><td>14 rue des Orangers, Tamesna</td></tr><tr><td><code class="i">telephone</code></td><td>Téléphone mobile</td><td>+212 6 00 00 00 00 (fictif)</td></tr><tr><td><code class="i">code_agence</code></td><td>Agence de rattachement</td><td>AG-RBT</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">comptes</code></strong> · Cœur bancaire · <em>Comptes ouverts par les clients</em> <span style="color:var(--muted)">(utilisateurs : agences, back-office, finance)</span></td></tr><tr><td><code class="i">id_compte</code></td><td>Identifiant du compte</td><td>CPT-K9F31</td></tr><tr><td><code class="i">id_client</code></td><td>Titulaire du compte</td><td>CLT-7Q4K2</td></tr><tr><td><code class="i">type_compte</code></td><td>Nature du compte</td><td>COURANT</td></tr><tr><td><code class="i">code_devise</code></td><td>Devise de tenue du compte</td><td>MAD</td></tr><tr><td><code class="i">date_ouverture</code></td><td>Date d&#x27;ouverture</td><td>2019-06-03</td></tr><tr><td><code class="i">solde</code></td><td>Solde comptable en fin de journée</td><td>18 450,00</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">operations</code></strong> · Cœur bancaire · <em>Mouvements sur les comptes</em> <span style="color:var(--muted)">(utilisateurs : back-office, finance, conformité)</span></td></tr><tr><td><code class="i">id_operation</code></td><td>Identifiant de l&#x27;opération</td><td>OPE-2M6V9</td></tr><tr><td><code class="i">id_compte</code></td><td>Compte mouvementé</td><td>CPT-K9F31</td></tr><tr><td><code class="i">date_operation</code></td><td>Date de valeur</td><td>2026-11-30</td></tr><tr><td><code class="i">montant</code></td><td>Montant signé en devise du compte (négatif : débit)</td><td>-1 200,00</td></tr><tr><td><code class="i">libelle</code></td><td>Libellé de l&#x27;opération</td><td>RETRAIT GAB TAMESNA</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">contacts</code></strong> · CRM · <em>Fiches de contact des clients et prospects</em> <span style="color:var(--muted)">(utilisateurs : conseillers, marketing)</span></td></tr><tr><td><code class="i">id_contact</code></td><td>Identifiant du contact dans le CRM</td><td>CTC-H83PX</td></tr><tr><td><code class="i">id_client_core</code></td><td>Identifiant cœur bancaire, s&#x27;il est connu (souvent vide)</td><td>CLT-7Q4K2</td></tr><tr><td><code class="i">nom_complet</code></td><td>Prénom et nom saisis par le conseiller</td><td>Mohamed Ait Ouahmane</td></tr><tr><td><code class="i">email</code></td><td>Adresse électronique</td><td>m.aitouahmane@mail.example</td></tr><tr><td><code class="i">telephone</code></td><td>Téléphone saisi par le conseiller</td><td>06 00 00 00 00 (fictif)</td></tr><tr><td><code class="i">adresse</code></td><td>Adresse saisie par le conseiller</td><td>14 r. des Orangers Tamesna</td></tr><tr><td><code class="i">consentement_marketing</code></td><td>Accord du contact pour la prospection commerciale</td><td>OUI</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">interactions</code></strong> · CRM · <em>Contacts entre la banque et le client</em> <span style="color:var(--muted)">(utilisateurs : conseillers, marketing)</span></td></tr><tr><td><code class="i">id_interaction</code></td><td>Identifiant de l&#x27;interaction</td><td>INT-8B2QZ</td></tr><tr><td><code class="i">id_contact</code></td><td>Contact concerné</td><td>CTC-H83PX</td></tr><tr><td><code class="i">date_interaction</code></td><td>Date</td><td>2026-10-22</td></tr><tr><td><code class="i">canal</code></td><td>Canal : agence, téléphone, application</td><td>AGENCE</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">demandes</code></strong> · Crédit · <em>Demandes de crédit des particuliers</em> <span style="color:var(--muted)">(utilisateurs : analystes crédit, comité de crédit)</span></td></tr><tr><td><code class="i">id_demande</code></td><td>Identifiant de la demande</td><td>DMD-W5R8T</td></tr><tr><td><code class="i">id_client</code></td><td>Client emprunteur</td><td>CLT-7Q4K2</td></tr><tr><td><code class="i">nom_emprunteur</code></td><td>Nom de l&#x27;emprunteur, ressaisi au dossier</td><td>M&#x27;hamed Ait-Ouahmane</td></tr><tr><td><code class="i">adresse_emprunteur</code></td><td>Adresse figurant au dossier</td><td>Résidence Al Amal, appt 3, Salé</td></tr><tr><td><code class="i">date_demande</code></td><td>Date de dépôt</td><td>2026-11-18</td></tr><tr><td><code class="i">montant_demande</code></td><td>Montant demandé, en MAD</td><td>350 000</td></tr><tr><td><code class="i">revenu_mensuel_declare</code></td><td>Revenu net mensuel déclaré par l&#x27;emprunteur, en MAD</td><td>21 000</td></tr><tr><td><code class="i">score_interne</code></td><td>Note de risque calculée par l&#x27;analyste (A à E)</td><td>B</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">garanties</code></strong> · Crédit · <em>Garanties attachées aux demandes</em> <span style="color:var(--muted)">(utilisateurs : analystes crédit, juridique)</span></td></tr><tr><td><code class="i">id_garantie</code></td><td>Identifiant de la garantie</td><td>GAR-5T1NC</td></tr><tr><td><code class="i">id_demande</code></td><td>Demande garantie</td><td>DMD-W5R8T</td></tr><tr><td><code class="i">type_garantie</code></td><td>Nature : hypothèque, caution, nantissement</td><td>HYPOTHEQUE</td></tr><tr><td><code class="i">valeur_estimee</code></td><td>Valeur estimée du bien, en MAD</td><td>520 000</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">assurance_emprunteur</code></strong> · Crédit · <em>Adhésions à l&#x27;assurance décès-invalidité du crédit</em> <span style="color:var(--muted)">(utilisateurs : analystes crédit, assureur partenaire)</span></td></tr><tr><td><code class="i">id_contrat</code></td><td>Identifiant de l&#x27;adhésion</td><td>ASE-9K4RD</td></tr><tr><td><code class="i">id_demande</code></td><td>Demande couverte</td><td>DMD-W5R8T</td></tr><tr><td><code class="i">questionnaire_sante</code></td><td>Réponses au questionnaire médical</td><td>(texte libre)</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">agences</code></strong> · Référentiels · <em>Agences du réseau</em> <span style="color:var(--muted)">(utilisateurs : toutes les directions)</span></td></tr><tr><td><code class="i">code_agence</code></td><td>Code de l&#x27;agence</td><td>AG-RBT</td></tr><tr><td><code class="i">libelle</code></td><td>Nom de l&#x27;agence</td><td>Agence Rabat-Agdal</td></tr><tr><td><code class="i">code_ville</code></td><td>Ville de l&#x27;agence</td><td>RAB</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">villes</code></strong> · Référentiels · <em>Villes du Maroc utilisées par la banque</em> <span style="color:var(--muted)">(utilisateurs : toutes les directions)</span></td></tr><tr><td><code class="i">code_ville</code></td><td>Code interne de la ville</td><td>RAB</td></tr><tr><td><code class="i">libelle</code></td><td>Nom de la ville</td><td>Rabat</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">pays</code></strong> · Référentiels · <em>Pays (nationalité, résidence)</em> <span style="color:var(--muted)">(utilisateurs : toutes les directions)</span></td></tr><tr><td><code class="i">code_pays</code></td><td>Code du pays (ISO 3166-1 alpha-2)</td><td>MA</td></tr><tr><td><code class="i">libelle</code></td><td>Nom du pays</td><td>Maroc</td></tr><tr style="background:var(--bg)"><td colspan="3"><strong><code class="i">devises</code></strong> · Référentiels · <em>Devises</em> <span style="color:var(--muted)">(utilisateurs : toutes les directions)</span></td></tr><tr><td><code class="i">code_devise</code></td><td>Code de la devise (ISO 4217)</td><td>MAD</td></tr><tr><td><code class="i">libelle</code></td><td>Nom de la devise</td><td>Dirham marocain</td></tr></tbody></table></div>
+<div class="note info"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Un <strong>data domain</strong> regroupe les données d'un même sujet métier (le client, le crédit…) ; c'est à ce niveau qu'on nomme un owner. À ne pas confondre avec les domaines de la roue DAMA (metadata, data quality…), qui sont des domaines de la discipline.</div></div>
+<h3>À faire</h3>
+<ol>
+<li>Classez les 12 tables dans les cinq data domains suivants : « Client », « Compte et opérations », « Relation commerciale », « Crédit », « Reference data ». Une table va dans un seul data domain.</li>
+<li>Repérez les copies d'un même attribut du client dans plusieurs systèmes : pour l'<strong>adresse</strong>, le <strong>nom</strong> et le <strong>téléphone</strong>, listez toutes les colonnes concernées (<code class="i">table.colonne</code>).</li>
+</ol>
+<div class="reflect"><label for="r1"><span class="rn">R1</span>Donnez votre classement (une ligne par data domain : <em>data domain : tables</em>), puis la liste des colonnes qui contiennent l'adresse, le nom et le téléphone du client. Quelle table avez-vous hésité à classer, et pourquoi ?</label><textarea id="r1" data-label="R1 — Data domains et copies du client"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q1" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Combien de tables du data inventory contiennent une adresse du client ?</p><button class="opt" type="button" data-v="a">Une : la table <code class="i">clients</code>.</button><button class="opt" type="button" data-v="b">Deux : <code class="i">clients</code> et <code class="i">contacts</code>.</button><button class="opt" type="button" data-v="c">Trois : <code class="i">clients</code>, <code class="i">contacts</code> et <code class="i">demandes</code>.</button><div class="fb" data-ok="Exact : la demande de crédit garde l'adresse du dossier (<code class="i">adresse_emprunteur</code>), ici l'ancienne adresse de Salé." data-ko="Non : regardez aussi la table <code class="i">demandes</code> : <code class="i">adresse_emprunteur</code> est une troisième copie."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" data-sec="2">
+    <button class="sec-head" type="button"><span class="sec-num">2</span><span class="sec-title">Critical data</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>12 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<p>Rappel du cours (diapositive 3.3 ; DMBOK2, ch. 13, §1.3.2, p. 454) : une <strong>critical data</strong> (donnée critique) est une donnée dont une erreur ferait courir un risque financier, réglementaire ou de réputation important. Elle est critique si elle sert au reporting réglementaire ou financier, à une <strong>policy</strong> de l'entreprise, aux opérations ou à la stratégie ; les master data sont critiques par définition. Une donnée <em>sensible</em> n'est pas forcément une critical data : ce sont deux classements différents.</p>
+<h3>À faire</h3>
+<p>Choisissez <strong>cinq critical data</strong> (colonnes) du data inventory. Au plus une des deux colonnes vues en cours (<code class="i">demandes.revenu_mensuel_declare</code>, <code class="i">comptes.solde</code>) peut figurer dans votre liste. Pour chacune : le critère du DMBOK qui la rend critique, et la conséquence d'une erreur en une phrase.</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>table.colonne | critère du DMBOK | conséquence d&#x27;une erreur
+1.
+2.
+3.
+4.
+5.</code></pre></div>
+<div class="reflect"><label for="r2"><span class="rn">R2</span>Vos cinq critical data, avec critère et conséquence d'une erreur.</label><textarea id="r2" data-label="R2 — Cinq critical data"></textarea><div class="saved"></div></div>
+<div class="reflect"><label for="r3"><span class="rn">R3</span>Sans la limite de cinq, combien des 54 colonnes du data inventory jugeriez-vous critical data ? Donnez votre nombre et le pourcentage correspondant, puis dites ce que ce chiffre implique pour le travail des stewards.</label><textarea id="r3" data-label="R3 — Votre mesure : part des critical data"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q2" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">La colonne <code class="i">assurance_emprunteur.questionnaire_sante</code> contient des données de santé. Que peut-on en dire ?</p><button class="opt" type="button" data-v="a">Elle est critique par définition, puisqu'elle est sensible.</button><button class="opt" type="button" data-v="b">Elle est sensible ; sa criticité se juge séparément, avec les critères du DMBOK.</button><button class="opt" type="button" data-v="c">Elle n'est ni sensible ni critique, car elle n'est utilisée que par l'assureur.</button><div class="fb" data-ok="Exact : la sensibilité relève de la protection (semaine 3) ; la criticité, de l'impact d'une erreur sur un usage." data-ko="Non : une donnée de santé est sensible, mais « sensible » et « critique » sont deux classements distincts."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" data-sec="3">
+    <button class="sec-head" type="button"><span class="sec-num">3</span><span class="sec-title">Décider : la matrice RACI de la demande de crédit</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>16 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<p>Le 18/11/2026, M.&nbsp;Aït Ouahmane dépose à l'agence <code class="i">AG-RBT</code> la demande de crédit immobilier <code class="i">DMD-W5R8T</code> (350&nbsp;000 MAD). Hypothèses fixées par le comité de data governance de la banque :</p>
+<ul>
+<li>la <strong>Direction des risques</strong> est owner des données de crédit (tables <code class="i">demandes</code>, <code class="i">garanties</code>, <code class="i">assurance_emprunteur</code>) ; son steward crédit et ses analystes en relèvent ;</li>
+<li>la <strong>Direction des opérations</strong> est owner des données clients et comptes, adresse comprise ; les agences et leurs chargés de clientèle en relèvent ;</li>
+<li>l'<strong>équipe bases de données de la DSI</strong> est custodian de toutes les bases.</li>
+</ul>
+<h3>À faire</h3>
+<p>Copiez le modèle ci-dessous dans la question R4 et, pour chaque activité, indiquez quels rôles (parmi les sept) sont A, R, C et I ; laissez vide ce qui ne s'applique pas. Règles : <strong>un seul A par activité</strong>, au moins un R ; A et R peuvent être le même rôle.</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>Rôles : Dir. des risques ; Steward crédit ; Analyste crédit ; Chargé de clientèle ; Dir. des opérations ; Équipe BD (DSI) ; Conformité
+
+a. Fixer la règle de complétude du revenu mensuel déclaré
+   A : … | R : … | C : … | I : …
+b. Saisir la demande et recueillir les justificatifs en agence
+   A : … | R : … | C : … | I : …
+c. Vérifier le revenu déclaré et calculer le score interne
+   A : … | R : … | C : … | I : …
+d. Décider qui peut consulter le questionnaire de santé
+   A : … | R : … | C : … | I : …
+e. Corriger l&#x27;adresse périmée de l&#x27;emprunteur
+   A : … | R : … | C : … | I : …
+f. Sauvegarder les dossiers de crédit
+   A : … | R : … | C : … | I : …</code></pre></div>
+<div class="reflect"><label for="r4"><span class="rn">R4</span>Votre matrice RACI complète (activités a à f).</label><textarea id="r4" data-label="R4 — Matrice RACI de la demande de crédit"></textarea><div class="saved"></div></div>
+<div class="reflect"><label for="r5"><span class="rn">R5</span>Justifiez en trois lignes le A de l'activité d (questionnaire de santé). Puis indiquez une ligne où vous avez hésité entre deux rôles pour le A, et dites ce qui vous a fait trancher.</label><textarea id="r5" data-label="R5 — Justification des décisions RACI"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q3" data-answer="a"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Activité e : l'adresse de l'emprunteur est périmée dans le dossier de crédit. Qui est A de sa correction ?</p><button class="opt" type="button" data-v="a">La Direction des opérations : owner de l'adresse du client, quel que soit le système qui en garde une copie.</button><button class="opt" type="button" data-v="b">La Direction des risques : la copie erronée est dans un dossier de crédit.</button><button class="opt" type="button" data-v="c">L'équipe bases de données : c'est elle qui modifie la table.</button><div class="fb" data-ok="Exact : un owner par donnée, pas par système. Le dossier de crédit doit ensuite reprendre la valeur de la <em>trusted source</em> désignée par l'owner." data-ko="Non : l'owner se définit par la donnée (l'adresse du client), pas par le système ; le custodian exécute, il ne répond pas du résultat."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="section" data-sec="4">
+    <button class="sec-head" type="button"><span class="sec-num">4</span><span class="sec-title">Cinq termes du business glossary</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>10 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<p>Un terme du <strong>business glossary</strong> (glossaire métier) a une <strong>définition</strong> métier (sans nom de table ni de colonne), un <strong>owner</strong> qui la valide, et au moins une <strong>règle</strong> vérifiable ligne par ligne sur les données, c'est-à-dire un <strong>standard</strong> (diapositive 3.2). Exemple traité :</p>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Terme</th><th>Définition</th><th>Owner</th><th>Règle (standard vérifiable)</th></tr></thead><tbody><tr><td>Devise du compte</td><td>Monnaie dans laquelle le solde d'un compte est tenu.</td><td>Direction des opérations</td><td>Code à trois lettres présent dans le référentiel des devises (ISO 4217).</td></tr></tbody></table></div>
+<h3>À faire</h3>
+<p>Rédigez cinq termes parmi : « Client », « Compte actif », « Revenu mensuel déclaré », « Demande de crédit », « Adresse de correspondance », « Agence », « Consentement marketing », « Garantie ». Chaque définition doit permettre à un nouvel employé de trancher un cas limite (par exemple : un prospect du CRM est-il un client ?).</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>Terme :
+Définition :
+Owner :
+Règle (standard vérifiable) :</code></pre></div>
+<div class="reflect"><label for="r6"><span class="rn">R6</span>Vos cinq termes : définition, owner, règle (standard vérifiable).</label><textarea id="r6" data-label="R6 — Cinq termes du business glossary"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q4" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Laquelle de ces phrases est une <em>règle</em> vérifiable sur le revenu mensuel déclaré ?</p><button class="opt" type="button" data-v="a">Le revenu mensuel déclaré doit être de bonne qualité.</button><button class="opt" type="button" data-v="b">Le revenu mensuel déclaré est renseigné pour toute demande déposée, et c'est un montant positif en MAD.</button><button class="opt" type="button" data-v="c">Le revenu mensuel déclaré est une information importante pour la décision de crédit.</button><div class="fb" data-ok="Exact : on peut la tester ligne par ligne (présence, signe, unité) : c'est un standard, amorce d'une règle de data quality (semaines 4 et 5)." data-ko="Non : une règle doit pouvoir être testée sur chaque ligne ; « bonne qualité » ou « importante » ne se vérifient pas."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 ============ -->
+  <section class="section" data-sec="5">
+    <button class="sec-head" type="button"><span class="sec-num">5</span><span class="sec-title">Synthèse</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>5 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="reflect"><label for="r7"><span class="rn">R7</span>Le data office de la Banque Tamesna ne peut lancer qu'un chantier le mois prochain : (1) nommer un owner pour chaque data domain, ou (2) supprimer les copies divergentes de l'adresse du client. Lequel choisissez-vous en premier, et pourquoi ? (5 lignes au plus)</label><textarea id="r7" data-label="R7 — Décision du data office"></textarea><div class="saved"></div></div>
+<div class="note info"><i class="ti ti-users" aria-hidden="true"></i><div>Projet : formez votre équipe de trois <strong>avant le 15/12/2026</strong>. Votre travail d'aujourd'hui est le point de départ de la brique B1 (charte et data catalog), à rendre avant la séance de la semaine 3.</div></div>
+<div class="note warn"><i class="ti ti-send" aria-hidden="true"></i><div>Cliquez sur <strong>Envoyer à l'enseignant</strong> (en bas de la page) avant la fin de la séance, et gardez une copie avec <strong>Télécharger une copie</strong>.</div></div>
+<div class="quiz" data-q="q5" data-answer="a"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Que contiendra la brique B1 du projet ?</p><button class="opt" type="button" data-v="a">Les critical data, une matrice RACI, 15 termes du business glossary, la classification des colonnes, un data lineage et une analyse d'impact.</button><button class="opt" type="button" data-v="b">La policy d'accès et les tests par profil.</button><button class="opt" type="button" data-v="c">Le golden record des clients.</button><div class="fb" data-ok="Exact : B1 prolonge ce lab et le Lab 2 (metadata)." data-ko="Non : la policy d'accès relève de la brique B2, le golden record de la brique B4."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+  <!-- ============ RENDU ============ -->
+  <div class="final">
+    <h2>Rendre votre travail</h2>
+    <p>Cliquez sur <strong>Envoyer à l'enseignant</strong> avant la fin de la séance : votre identifiant GitHub, vos réponses R1 à R7 et vos résultats aux questions de validation sont transmis. Vous pouvez renvoyer ; seul le dernier envoi compte.</p>
+    <p style="font-size:12.5px;color:var(--muted)">Vos réponses sont enregistrées dans ce navigateur uniquement. Si vous changez de poste ou videz les données du navigateur, elles seront perdues : envoyez avant de fermer.</p>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="send"><i class="ti ti-send" aria-hidden="true"></i>Envoyer à l'enseignant</button>
+      <button class="btn ghost" type="button" id="export"><i class="ti ti-download" aria-hidden="true"></i>Télécharger une copie</button>
+      <button class="btn danger" type="button" id="reset"><i class="ti ti-trash" aria-hidden="true"></i>Effacer mes réponses</button>
+    </div>
+    <div class="export-msg" id="exportmsg" role="status"></div>
+  </div>
+
+  <div class="note info" style="margin-top:1.25rem"><i class="ti ti-lifebuoy" aria-hidden="true"></i><div>
+    <strong>En cas de problème</strong>
+    <ul style="margin:6px 0 0 18px">
+      <li>Vos réponses disparaissent après fermeture : la navigation privée n'enregistre rien. Ouvrez la page dans une fenêtre normale.</li>
+      <li>« Envoi non configuré » ou échec de l'envoi : cliquez sur <strong>Télécharger une copie</strong> et remettez le fichier à l'enseignant.</li>
+      <li>Le Student Developer Pack est refusé : vérifiez que l'adresse de l'établissement est ajoutée et vérifiée dans votre compte GitHub, puis refaites la demande ; signalez-le à l'enseignant.</li>
+    </ul>
+  </div></div>
+
+  <footer>ENSIAS · Data Management · BI&amp;A · 2026-2027</footer>
+</main>
+
+<script>
+(function(){
+  // Adresse du script Google fournie par l'enseignant (voir le guide enseignant)
+  var ENDPOINT = 'COLLER_ICI_L_URL_DU_SCRIPT_GOOGLE';
+  var TP = 'DM_LAB1';
+  var KEY = 'ensias-dm-lab1-v1';
+  var TOTAL = 6;
+  var state = {done:[], quiz:{}, text:{}, nom:'', filiere:''};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); state = Object.assign(state, p); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; } }
+  load();
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section:not(.bonus)'));
+  var bonus = document.querySelector('.section.bonus');
+
+  function isDone(i){ return state.done.indexOf(i) !== -1; }
+  function unlocked(i){ return i === 0 || isDone(i-1); }
+
+  function refresh(){
+    sections.forEach(function(sec, i){
+      sec.classList.toggle('done', isDone(i));
+      sec.classList.toggle('locked', !unlocked(i));
+      var st = sec.querySelector('.sec-status');
+      st.textContent = isDone(i) ? 'Terminée' : (unlocked(i) ? 'À faire' : 'Verrouillée');
+      sec.querySelector('.sec-head').setAttribute('aria-expanded', sec.classList.contains('open') ? 'true' : 'false');
+      var btn = sec.querySelector('.done-btn');
+      var quizzes = sec.querySelectorAll('.quiz');
+      var allAnswered = Array.prototype.every.call(quizzes, function(q){ return state.quiz[q.dataset.q]; });
+      if(btn){
+        btn.disabled = !allAnswered || isDone(i);
+        btn.innerHTML = isDone(i) ? '<i class="ti ti-circle-check" aria-hidden="true"></i>Section terminée' : '<i class="ti ti-check" aria-hidden="true"></i>Section terminée';
+        var hint = sec.querySelector('.done-hint');
+        if(hint) hint.style.display = (allAnswered || isDone(i)) ? 'none' : 'block';
+      }
+    });
+    var n = state.done.length;
+    document.getElementById('pfill').style.width = Math.round(n / TOTAL * 100) + '%';
+    document.getElementById('plabel').textContent = n + ' / ' + TOTAL + ' sections terminées';
+  }
+
+  function openSection(sec){
+    sections.concat(bonus ? [bonus] : []).forEach(function(s){ if(s !== sec) s.classList.remove('open'); });
+    sec.classList.add('open');
+    refresh();
+  }
+
+  sections.forEach(function(sec, i){
+    sec.querySelector('.sec-head').addEventListener('click', function(){
+      if(!unlocked(i)) return;
+      if(sec.classList.contains('open')){ sec.classList.remove('open'); refresh(); }
+      else { openSection(sec); }
+    });
+    var btn = sec.querySelector('.done-btn');
+    if(btn) btn.addEventListener('click', function(){
+      if(!isDone(i)) state.done.push(i);
+      save();
+      sec.classList.remove('open');
+      if(sections[i+1]){ openSection(sections[i+1]); sections[i+1].scrollIntoView({behavior:'smooth', block:'start'}); }
+      refresh();
+    });
+  });
+  if(bonus) bonus.querySelector('.sec-head').addEventListener('click', function(){
+    if(bonus.classList.contains('open')) bonus.classList.remove('open'); else openSection(bonus);
+  });
+
+  // Questions de validation (réponse révélée après 3 s)
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var id = q.dataset.q, answer = q.dataset.answer, fb = q.querySelector('.fb');
+    var opts = q.querySelectorAll('.opt');
+    function reveal(choice, instant){
+      opts.forEach(function(o){ o.disabled = true; if(o.dataset.v === choice) o.classList.add('chosen'); });
+      function show(){
+        opts.forEach(function(o){ if(o.dataset.v === answer) o.classList.add('right'); else if(o.dataset.v === choice) o.classList.add('wrong'); });
+        var ok = choice === answer;
+        fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+        fb.textContent = ok ? fb.dataset.ok : fb.dataset.ko;
+        refresh();
+      }
+      if(instant) show();
+      else { fb.className = 'fb wait'; fb.textContent = 'Réponse enregistrée. Correction dans 3 secondes…'; setTimeout(show, 3000); }
+    }
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        if(state.quiz[id]) return;
+        state.quiz[id] = {choice:o.dataset.v, correct:o.dataset.v === answer};
+        save();
+        reveal(o.dataset.v, false);
+      });
+    });
+    if(state.quiz[id]) reveal(state.quiz[id].choice, true);
+  });
+
+  // Réponses écrites
+  document.querySelectorAll('.reflect textarea').forEach(function(t){
+    var info = t.parentNode.querySelector('.saved');
+    t.value = state.text[t.id] || '';
+    var timer;
+    t.addEventListener('input', function(){
+      state.text[t.id] = t.value;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ info.textContent = save() ? 'Enregistré dans ce navigateur' : 'Enregistrement impossible : pensez à exporter vos réponses'; }, 400);
+    });
+  });
+
+  // Identité
+  var nom = document.getElementById('nom'), fil = document.getElementById('filiere');
+  nom.value = state.nom || ''; fil.value = state.filiere || '';
+  nom.addEventListener('input', function(){ state.nom = nom.value; save(); });
+  fil.addEventListener('change', function(){ state.filiere = fil.value; save(); });
+
+  // Boutons Copier
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.closest('.cmd').querySelector('pre').innerText.trim();
+      function done(){ b.classList.add('ok'); b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copié'; setTimeout(function(){ b.classList.remove('ok'); b.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copier'; }, 1600); }
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+    });
+  });
+
+  // Envoi direct à l'enseignant (Google Sheets via Apps Script)
+  document.getElementById('send').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'envoyer.'; nom.focus(); return; }
+    if(ENDPOINT.indexOf('http') !== 0){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Envoi non configuré par l\'enseignant : utilisez « Télécharger une copie ».'; return; }
+    var qs = Object.keys(state.quiz);
+    var data = {tp:TP, date:new Date().toLocaleString('fr-FR'), nom:state.nom.trim(), filiere:state.filiere || '',
+      sections:state.done.length + ' / ' + TOTAL,
+      score:qs.filter(function(k){ return state.quiz[k].correct; }).length + ' / ' + qs.length};
+    document.querySelectorAll('.reflect textarea').forEach(function(t){ data[t.id.toUpperCase()] = (state.text[t.id] || '').trim(); });
+    var btn = this; btn.disabled = true;
+    msg.style.color = 'var(--muted)'; msg.textContent = 'Envoi en cours…';
+    fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+      .then(function(){ msg.style.color = 'var(--success-text)'; msg.textContent = 'Réponses envoyées le ' + data.date + '. Vous pouvez fermer la page.'; })
+      .catch(function(){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Échec de l\'envoi (connexion ?). Réessayez, ou téléchargez une copie et remettez-la à l\'enseignant.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  // Export
+  document.getElementById('export').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'exporter.'; nom.focus(); return; }
+    var qs = Object.keys(state.quiz).sort();
+    var score = qs.filter(function(k){ return state.quiz[k].correct; }).length;
+    var lines = ['# Lab 1 — Data inventory, critical data et RACI', '',
+      '- **Nom(s)** : ' + state.nom, '- **Filière** : BI&A',
+      '- **Export** : ' + new Date().toLocaleString('fr-FR'),
+      '- **Sections terminées** : ' + state.done.length + ' / ' + TOTAL,
+      '- **Questions de validation** : ' + score + ' bonne(s) réponse(s) sur ' + qs.length + ' répondue(s)', '', '---', ''];
+    document.querySelectorAll('.reflect textarea').forEach(function(t){
+      lines.push('## ' + t.dataset.label, '', (state.text[t.id] || '').trim() || '_(pas de réponse)_', '');
+    });
+    var blob = new Blob([lines.join('\n')], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = TP + '_reponses_' + state.nom.trim().replace(/[^A-Za-z0-9À-ÿ]+/g, '_') + '.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    msg.style.color = 'var(--success-text)';
+    msg.textContent = 'Copie téléchargée sur votre ordinateur.';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('Effacer toutes vos réponses et votre progression ? Cette action est définitive.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+
+  // Ouvrir la première section non terminée
+  var first = sections.find(function(s, i){ return !isDone(i) && unlocked(i); });
+  if(first) first.classList.add('open');
+  refresh();
+})();
+</script>
+</body>
+</html>
