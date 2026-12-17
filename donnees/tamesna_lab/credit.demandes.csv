@@ -1,0 +1,341 @@
+id_demande,id_client,nom_emprunteur,adresse_emprunteur,date_demande,montant_demande,revenu_mensuel_declare,score_interne
+DMD-06QXC,CLT-8EB7C,Azzize El Kamili,"212 boulevard Zerktouni, Témara",2025-04-08,1970000.00,12100.00,B
+DMD-0DQ8H,CLT-VKZ0R,HASSANI Said,"40 rue des Lilas, Skhirat",2024-09-07,139000.00,11400.00,B
+DMD-0HLV3,CLT-SJMGL,Said Sabri,"103 r. de Marrakech, Témara",2026-08-23,2480000.00,9200.00,B
+DMD-0NARR,CLT-03SDU,BENAMAR Imane,Rés. Les Jardins apt 24 Salé,2025-04-12,2480000.00,5900.00,C
+DMD-0UYH2,CLT-UW4ZR,BENAMAR Loubna,"Résidence Annour, appt 33, Rabat",2026-05-28,1200000.00,6900.00,B
+DMD-0Z2CP,CLT-X5F2U,Wafae Azzouzi,"69 r. Annakhil, Salé",2024-09-26,48000.00,5900.00,E
+DMD-10XZL,CLT-1NWHV,Abdeljalil Aït Said,"Résidence Nakhil, appt 14, Skhirat",2025-03-14,205000.00,7900.00,C
+DMD-136WY,CLT-H17MT,Abderrahim Bentaleb,"78 rue Al Moutanabbi, Rabat",2024-12-02,81000.00,,B
+DMD-13QU2,CLT-ZK0K1,Rachida Lamghari,"118 rue Oued Sebou, Rabat",2025-12-27,880000.00,4500.00,E
+DMD-16YRB,CLT-MCSZP,RAMI Amal,"97 r. des Acacias, Rabat",2025-09-27,244000.00,5600.00,A
+DMD-19999,CLT-V58GH,Rachid El Ouardighi,"49 rue des Oliviers, Kénitra",2024-12-10,258000.00,5600.00,E
+DMD-1C989,CLT-H77MC,Yousra Bennani,"19 bd Al Qods, Tamesna",2024-12-17,1570000.00,3700.00,A
+DMD-1CH9J,CLT-UM4GA,Tarik Chami,"20 rue des Jasmins, Salé",2025-09-19,71000.00,12200.00,C
+DMD-1ES49,CLT-74DS5,Nadia Oudghiry,"Lotissement Essalam, n° 274, Kénitra",2025-11-02,1740000.00,5900.00,A
+DMD-1G8TM,,BERRADA Houcine,"243 avenue Moulay Youssef, Témara",2025-07-07,1470000.00,4500.00,C
+DMD-1HDNV,CLT-14U2W,Laila Jamay,"52 rue Al Moutanabbi, Tamesna",2026-06-28,2060000.00,5800.00,C
+DMD-1L8F0,CLT-1QS9S,Nourdine Boutaleb,"4 boulevard de la Résistance, Rabat",2026-11-30,2180000.00,3900.00,B
+DMD-1LMRA,CLT-Z4T3V,Jamal El Harti,"Lotissement Riad, n° 396, Rabat",2025-11-18,2370000.00,29100.00,B
+DMD-1MXTA,CLT-JX5XN,HABIBY Zakaria,91 r. Ibn Battouta Kénitra,2025-11-07,2260000.00,8700.00,B
+DMD-1WG1H,,Amine Dkhissi,1 rue Oued Sebou Rabat,2026-01-29,1680000.00,5100.00,D
+DMD-23893,CLT-49KMH,Zakiyya El Mouden,"31 rue Al Wahda, Rabat",2025-05-08,860000.00,9400.00,C
+DMD-268NA,CLT-MZTQV,Yassine Kassimi,Rés. Riad Salam apt 9 Tamesna,2026-05-28,90000.00,4900.00,B
+DMD-29FKV,CLT-1DY30,AKRIM Kamal,"151 avenue Moulay Youssef, Kénitra",2026-06-08,82000.00,20400.00,B
+DMD-2BFA8,CLT-95UNX,Karime Kassimi,"151 rue des Jasmins, Rabat",2026-11-26,1980000.00,17600.00,E
+DMD-2FMK3,CLT-B949P,Fatima Zahra Jilali,"154 rue Al Wahda, Agadir",2024-02-10,1390000.00,6300.00,E
+DMD-2VSGH,CLT-U50V3,SBIHI Tarik,24 boulevard de la Résistance Rabat,2026-10-17,39000.00,17600.00,C
+DMD-31FBA,CLT-YQC5P,Kamal Bensaid,"Lotissement Al Hoda, n° 229, Témara",2025-09-06,210000.00,3700.00,C
+DMD-32SV2,CLT-92SZN,Abdallah Bouziane,"89 avenue des FAR, Tamesna",2024-06-13,122000.00,9800.00,C
+DMD-34UD8,CLT-BJSYT,Abdellatif Bouzidy,150 r. Abou Bakr Seddik Rabat,2023-07-03,1540000.00,15600.00,C
+DMD-354FK,CLT-6ZDFS,Loubna Mouline,"265 boulevard de la Résistance, Témara",2025-07-31,760000.00,,B
+DMD-36Y7Z,CLT-CJ2CU,Abderrahim Bensalah,204 bd Ghandi Salé,2024-11-30,103000.00,11700.00,C
+DMD-37ZBC,CLT-KVV3H,Najat Tijjani,"222 boulevard Ghandi, Kénitra",2024-06-15,290000.00,9200.00,A
+DMD-39YDC,CLT-ABV5G,Ahmed Berrada,84 r. Al Mansour Eddahbi Témara,2026-10-24,1570000.00,10200.00,E
+DMD-3ASQY,CLT-86FKE,Hakim Benchekroun,"Lotissement Essalam, n° 350, Kénitra",2026-10-02,2390000.00,13900.00,B
+DMD-3BNVC,CLT-A6WNN,Reda Zouiten,"170 rue Ibn Sina, Rabat",2025-06-20,219000.00,,C
+DMD-3C9HC,CLT-EWVMN,Fatima Touimy,"Résidence Al Fath, appt 12, Salé",2026-02-13,54000.00,6200.00,A
+DMD-3DWHA,CLT-HS7QF,Houcine Senhaji,"119 boulevard Anfa, Rabat",2026-09-30,580000.00,3200.00,A
+DMD-3HGL3,CLT-UEZPY,Najat Bouazza,"Lot. Riad, n° 389, Kénitra",2025-12-05,57000.00,10800.00,B
+DMD-3S4EN,,Sanae Benchekroun,9 r. Al Massira Skhirat,2026-01-02,950000.00,,C
+DMD-3WKX8,CLT-PPY03,Omar Aït Kaddour,"14 r. Al Mansour Eddahbi, Témara",2024-07-05,1650000.00,12900.00,B
+DMD-3XRUM,CLT-1M9S9,Yousra Bahji,"Rés. Nakhil, apt 38, Salé",2023-04-02,294000.00,8200.00,D
+DMD-3Z10Z,CLT-PY0ET,Ikram Bouzidi,"18 rue Al Wahda, Rabat",2024-09-28,26000.00,12700.00,C
+DMD-45D5P,CLT-LA5M9,Amal Habibi,"Rés. Riad Salam, apt 28, Rabat",2023-11-20,112000.00,15500.00,C
+DMD-4FV7E,CLT-05SFB,Larbi Hamdi,"114 r. Tarik Ibn Ziad, Tamesna",2026-11-11,1570000.00,13500.00,D
+DMD-4JTGJ,CLT-X7WUW,Jamilah Boukili,"68 avenue Mohammed VI, Kénitra",2026-11-08,40000.00,9700.00,B
+DMD-4LSKR,CLT-U2T8R,Souad Benmansour,"24 rue des Acacias, Kénitra",2025-07-23,2260000.00,10700.00,B
+DMD-4MWEA,CLT-KVNAH,Mohammad Jabri,"90 boulevard Moulay Ismail, Rabat",2023-12-11,1500000.00,31300.00,A
+DMD-4V5N2,CLT-J9YWN,Najat Aït Yahia,"110 rue Al Kods, Rabat",2026-03-14,1530000.00,,B
+DMD-521CA,CLT-B7J07,BENTALEB Youssef,"Lotissement Al Inbiaat, n° 388, Kénitra",2025-12-09,330000.00,8100.00,E
+DMD-52FKM,CLT-NLVFC,Yousra Benabdallah,163 bd de la Résistance Rabat,2024-10-25,740000.00,7700.00,B
+DMD-53LQC,CLT-Z02UV,Oumaima Smaili,"142 rue Al Andalous, Kénitra",2026-03-27,1400000.00,,A
+DMD-58MCS,,Wafaa Nouri,"131 rue de Marrakech, Salé",2023-06-25,89000.00,5400.00,E
+DMD-58Q98,CLT-CFP5V,Fatima Zahra Sebti,"175 boulevard Zerktouni, Mohammedia",2023-06-25,41000.00,7300.00,A
+DMD-5MQP6,CLT-S90Y0,Karim Benabdeljalil,"Résidence Yasmina, appt 37, Kénitra",2024-01-15,2280000.00,20800.00,C
+DMD-5PH99,CLT-58D1C,Tarik Karimi,190 avenue Abdelkrim El Khattabi Rabat,2023-09-17,201000.00,10000.00,C
+DMD-5XVM4,CLT-8WDU3,Wiam Ennaji,58 r. Allal Ben Abdellah Rabat,2024-08-29,1020000.00,,D
+DMD-5YYS5,CLT-9319B,Huda Jazouli,"55 avenue Allal El Fassi, Rabat",2025-01-05,2500000.00,,A
+DMD-6112H,CLT-00LAG,Bilel Aït Ali,"58 rue des Palmiers, Salé",2023-09-22,1920000.00,10900.00,A
+DMD-67EM0,CLT-Y5K5U,Hassane Ouchen,"195 avenue Mohammed VI, Kénitra",2026-03-19,109000.00,12600.00,D
+DMD-68529,CLT-BCFFG,Ayoub Mernissi,82 calle Mayor Malaga,2026-03-20,620000.00,13600.00,B
+DMD-6BYXG,CLT-LA5M9,Amal Habibi,"284 boulevard Ghandi, Rabat",2025-08-08,88000.00,12900.00,D
+DMD-6GHNV,CLT-VGZXK,Mustapha Idrissou,"82 rue des Lilas, Kénitra",2025-06-03,920000.00,5900.00,A
+DMD-6H41F,CLT-BUYXX,Ayoub Kanouni,143 boulevard Moulay Ismail Rabat,2025-06-06,1050000.00,,C
+DMD-6KNL9,CLT-CJ2CU,Abderahim Bensalah,"204 boulevard Ghandi, Salé",2024-08-17,440000.00,6900.00,B
+DMD-6LMZ7,,Laila El Ouardighi,"Résidence Al Wifaq, appt 35, Rabat",2025-04-03,850000.00,15600.00,C
+DMD-6LQB7,CLT-YFBBL,Abdel Rahim Sbihi,"Résidence Al Fath, appt 11, Rabat",2026-03-23,109000.00,14400.00,D
+DMD-6R5V7,,RACHIDI Ayub,"81 rue Al Massira, Rabat",2026-08-06,1120000.00,29700.00,A
+DMD-6URK3,CLT-MXWSP,Hicham Benabdallah,"Résidence Al Fath, appt 38, Kénitra",2024-07-29,77000.00,11200.00,C
+DMD-71AJH,CLT-YLT7R,Hajar Benabdeljalil,"10 Station Road, Londres",2024-08-22,2050000.00,7200.00,C
+DMD-75PJH,CLT-Q8BH0,HAMDY Rachida,"111 boulevard Anfa, Salé",2025-05-27,390000.00,7400.00,A
+DMD-77HJK,CLT-3DR9V,SENHAJI Meryem,"Lotissement Riad, n° 331, Salé",2026-11-05,2350000.00,5700.00,C
+DMD-7L7C3,CLT-SRA8U,Yousra Hadji,"179 rue de Marrakech, Rabat",2024-07-11,52000.00,4300.00,D
+DMD-7NSU7,CLT-GSNH6,Karim Bendriss,"156 rue des Acacias, Kénitra",2024-11-26,2330000.00,9700.00,C
+DMD-7RJJJ,CLT-47KZ7,Chaimae Aït Mansour,"Rés. Les Jardins, apt 3, Rabat",2024-09-13,2330000.00,10200.00,C
+DMD-7VZ83,CLT-9DTMQ,Ikram Tazy,"Résidence Riad Salam, appt 37, Rabat",2023-05-29,275000.00,7000.00,C
+DMD-80N7L,CLT-GQTLA,Noureddine Aït Haddou,"55 rue Ibn Battouta, Tamesna",2026-05-04,2360000.00,14800.00,D
+DMD-80T7S,CLT-S5648,Saad Zitouni,"153 rue Ibn Battouta, Rabat",2025-05-24,247000.00,6100.00,C
+DMD-83VYT,CLT-FH50B,Naima Chakire,"122 r. de Fès, Kénitra",2026-11-15,257000.00,4700.00,C
+DMD-85P90,CLT-K0HXJ,Saïda Bouabdelli,"189 boulevard Al Qods, Skhirat",2026-10-08,870000.00,11500.00,C
+DMD-87XN9,CLT-3T8PT,Salma Hajji,"195 avenue Mohammed V, Salé",2023-12-17,54000.00,15300.00,C
+DMD-8A5Z7,CLT-VYZJG,MAZINI Youssef,"179 rue des Jasmins, Salé",2026-10-22,1160000.00,4800.00,D
+DMD-8C8K4,CLT-7425Y,Hind Azhari,"49 r. des Roses, Salé",2024-03-12,101000.00,12200.00,A
+DMD-8GKUB,CLT-2N6UT,Mohamad Aït Kaddour,"104 rue Allal Ben Abdellah, Témara",2024-11-06,298000.00,5000.00,B
+DMD-8L82N,CLT-ZS1PS,Zineb Et-Tahiri,"98 r. de Marrakech, Skhirat",2024-09-30,2230000.00,6600.00,B
+DMD-8LZTT,CLT-996FU,Hananne Zaari,"208 avenue Moulay Rachid, Rabat",2025-11-09,1390000.00,5800.00,C
+DMD-8PFND,CLT-N55LH,HAMDY Loubna,"160 rue des Palmiers, Rabat",2025-09-15,2070000.00,11700.00,C
+DMD-8R74N,CLT-FS4Q9,Majda El Ouardighy,"29 rue Al Mansour Eddahbi, Kénitra",2026-10-20,275000.00,14800.00,B
+DMD-8TRFP,CLT-8TFJM,Abdelhak Tahiri,"39 rue Annakhil, Rabat",2026-03-05,830000.00,7600.00,A
+DMD-8WJJ4,CLT-9KNGL,RIFAI Laila,"44 avenue Hassan II, Kénitra",2024-09-26,1860000.00,11100.00,A
+DMD-935AC,CLT-73DWH,Jawad Sahly,"62 rue Allal Ben Abdellah, Kénitra",2025-01-13,2150000.00,4800.00,C
+DMD-9ABMR,CLT-0XTDJ,Tarik Nassiri,"134 r. Moulay Idriss, Témara",2026-02-07,1350000.00,5400.00,A
+DMD-9BLXB,CLT-FUU47,Ghizlane Ait Brahim,"7 rue Ibn Battouta, Salé",2024-10-26,207000.00,2900.00,B
+DMD-9CML0,CLT-N8GWY,Othmane Boujemaa,"96 rue des Oliviers, Rabat",2025-06-11,265000.00,12900.00,B
+DMD-9FT5T,CLT-3S15M,Bilal Sahraoui,"19 boulevard Al Qods, Rabat",2026-11-02,510000.00,6300.00,D
+DMD-9H0LH,,Latifa Kassimi,"77 rue de Marrakech, Rabat",2024-10-19,35000.00,24700.00,C
+DMD-9P6E3,CLT-W6UXJ,Mouna Sahli,"Lotissement Al Hoda, n° 76, Témara",2026-06-21,530000.00,1900.00,A
+DMD-9PRN6,CLT-Y0G75,Youssef Lahbabi,"133 rue Ennasr, Rabat",2025-01-16,214000.00,6000.00,A
+DMD-9VA1N,CLT-H49XD,Samira Hakimi,201 av. Moulay Youssef Témara,2025-06-16,750000.00,8200.00,E
+DMD-A824Z,CLT-3LNR4,Aly Maaroufi,"1 rue Ibn Khaldoun, Tamesna",2023-07-05,230000.00,8400.00,B
+DMD-ADHJT,CLT-9CPYX,Hanane Aït Said,"275 boulevard Zerktouni, Rabat",2023-05-18,1950000.00,,B
+DMD-ADZMH,CLT-MKB5X,Khadija Chafik,"Lot. Al Inbiaat, n° 292, Kénitra",2025-09-10,1250000.00,8800.00,A
+DMD-AFT75,CLT-CF450,Amal Belarbi,"202 avenue Mohammed V, Rabat",2024-08-16,790000.00,9100.00,A
+DMD-ALC6E,CLT-ZLJPY,Samirah Bekkali,"16 rue Al Andalous, Salé",2025-08-07,209000.00,5200.00,C
+DMD-AN4D9,CLT-E5FH6,Radouane Jilali,"Lot. Annasr, n° 142, Témara",2025-06-30,970000.00,8500.00,D
+DMD-AQ8XJ,CLT-F9W5S,Zineb Tijany,Rés. Al Boustane apt 36 Rabat,2026-05-15,141000.00,11800.00,C
+DMD-ARW4C,CLT-6H9JD,Mariam Mekouar,"75 avenue Allal El Fassi, Rabat",2026-07-21,1710000.00,3900.00,B
+DMD-B1572,CLT-FP8J8,Aïsha Jabri,Rés. Al Firdaous apt 28 Kénitra,2026-09-01,202000.00,11100.00,B
+DMD-B3FFY,CLT-56WEZ,Fatima Zahra Touzani,99 rue Al Wahda Kénitra,2026-02-26,111000.00,,C
+DMD-BF92F,CLT-RJ86E,Kamal Oudghiri,"87 rue Al Massira, Rabat",2023-09-18,1160000.00,3900.00,C
+DMD-BJBM0,CLT-D15GM,Iman Mazouz,"Lotissement Al Inbiaat, n° 161, Rabat",2024-04-06,137000.00,,E
+DMD-BKK70,CLT-7CFMK,Lubna Smaili,"Résidence Al Boustane, appt 1, Kénitra",2023-06-11,146000.00,5200.00,B
+DMD-BKNR4,CLT-KPGUM,Amale Chbani,"178 av. Moulay Rachid, Salé",2023-03-25,1590000.00,,A
+DMD-BNLL5,CLT-VRLJL,Zahra Bahji,"149 r. Oued Sebou, Kénitra",2024-11-17,164000.00,7500.00,C
+DMD-BS86W,CLT-91R1F,ALAOUI Abdelhaq,"52 rue de Marrakech, Témara",2025-06-08,263000.00,8100.00,A
+DMD-BVQAH,CLT-CKWJL,Amal Sbihi,105 rue Victor Hugo Paris,2023-03-29,2060000.00,,B
+DMD-BXGMN,CLT-UYEHH,Yasmin Jamai,"89 rue Al Moutanabbi, Rabat",2025-02-15,122000.00,4900.00,C
+DMD-C0JQA,CLT-18GUM,BOURKADI Taoufik,"132 avenue Moulay Youssef, Meknès",2026-04-19,2220000.00,13200.00,B
+DMD-C20KZ,CLT-92V75,Bouchra Iraqi,"48 rue Allal Ben Abdellah, Kénitra",2023-02-02,240000.00,23400.00,C
+DMD-C2ZHZ,CLT-UXG2S,MARZOUKI Yousra,"Résidence Nakhil, appt 38, Mohammedia",2025-05-09,169000.00,7700.00,B
+DMD-C4985,CLT-95BJR,Hamzah Bahji,"Lotissement Al Inbiaat, n° 309, Rabat",2026-10-07,137000.00,7800.00,C
+DMD-C4RYS,CLT-7GXZT,EL HADDAOUI Othmane,"Lotissement Al Hoda, n° 399, Kénitra",2025-08-03,212000.00,9600.00,D
+DMD-C4SK1,CLT-1890Q,Naima Mellouki,"144 rue Annakhil, Salé",2023-11-01,188000.00,6200.00,B
+DMD-C5D3E,CLT-6NRCW,CHAMY Ayoub,"30 rue de Marrakech, Rabat",2025-10-09,2320000.00,,D
+DMD-C79AA,CLT-UEZPY,BOUAZZA Najat,"Lotissement Riad, n° 389, Kénitra",2026-09-25,298000.00,20300.00,C
+DMD-C7R3R,CLT-YF4AX,BENSALAH Wafa,"Résidence Al Firdaous, appt 8, Salé",2026-11-21,2450000.00,10300.00,E
+DMD-CCX8J,CLT-K9LT0,Wiam Salhy,"137 rue des Jasmins, Salé",2026-08-31,290000.00,6700.00,D
+DMD-CD4M2,CLT-3AHB9,Idriss Bennouna,"92 avenue Allal El Fassi, Salé",2023-06-04,1440000.00,7100.00,E
+DMD-CGVP9,CLT-Z9YFL,Omar Ennajy,106 rue de Marrakech Rabat,2025-05-26,790000.00,10700.00,B
+DMD-CJHBS,CLT-9GBJU,Taoufiq Aït Hammou,"Résidence Annour, appt 3, Salé",2026-09-24,83000.00,10000.00,A
+DMD-CKCXH,CLT-18V5G,Karima Aït Yahia,68 avenue Hassan II Kénitra,2026-02-06,1360000.00,11500.00,A
+DMD-CRNMP,CLT-ZJKKZ,Ayyoub Zaidi,133 av. Moulay Rachid Salé,2025-02-13,147000.00,13000.00,B
+DMD-CSGJF,CLT-0PTL4,Saad El Hachimi,"Lotissement Al Hoda, n° 203, Kénitra",2024-07-22,500000.00,,C
+DMD-CW4WK,CLT-TDZ37,Mohsine Salhi,"11 rue des Jasmins, Rabat",2024-05-05,255000.00,10600.00,C
+DMD-CYDK1,CLT-1GA6D,Abdelkader Rami,130 r. des Mimosas Tamesna,2023-02-12,253000.00,7300.00,C
+DMD-D1ZBG,,Nabil Saidi,"85 rue Oued Ziz, Kénitra",2026-06-19,2330000.00,26900.00,D
+DMD-D71MW,CLT-3NUEH,Houcine Bennouna,"40 rue Oued Sebou, Rabat",2026-01-28,130000.00,9600.00,A
+DMD-D9QL3,CLT-35GHT,Huda Kabbaj,"142 boulevard Moulay Ismail, Rabat",2026-01-31,740000.00,12100.00,B
+DMD-DEG6M,CLT-W4UB8,Tarik Ghazy,"21 rue Ibn Battouta, Rabat",2026-11-27,93000.00,9600.00,D
+DMD-DFA4R,CLT-K219K,Tarik Mouhssine,"204 avenue Hassan II, Salé",2023-07-19,2460000.00,16500.00,A
+DMD-DFL92,CLT-5T345,Rashid Jazouli,"151 bd Zerktouni, Rabat",2024-06-20,64000.00,5700.00,B
+DMD-DKKF8,CLT-H62VZ,BAHJI Walid,"246 avenue des FAR, Rabat",2025-01-04,2180000.00,24200.00,B
+DMD-DLPB2,CLT-F372J,Ilham Chakir,"Lotissement Essalam, n° 137, Salé",2024-11-02,1080000.00,5300.00,D
+DMD-DMQXQ,CLT-USDFE,Nabile Aït Moussa,"296 boulevard de la Résistance, Kénitra",2024-06-13,241000.00,10200.00,C
+DMD-DPCR5,CLT-TV5RT,TAZI Youssef,"18 rue Ennasr, Salé",2026-02-11,135000.00,8000.00,B
+DMD-DQEMV,CLT-ZZXN9,Amal Kamali,"149 rue des Jasmins, Rabat",2026-10-03,184000.00,21700.00,A
+DMD-DUUVF,CLT-1890Q,Naima Mellouky,"144 r. Annakhil, Salé",2025-03-11,180000.00,0.00,C
+DMD-DVA9J,CLT-GYS9X,Yousra El Khatib,145 r. Al Kods Salé,2025-08-25,200000.00,6500.00,C
+DMD-DXSW9,CLT-J0DN6,Rajae Talbi,"47 rue Oued Ziz, Rabat",2024-11-07,19000.00,13200.00,C
+DMD-DYJCC,CLT-7SLBB,Fatima Ouazzani,147 rue Al Andalous Rabat,2026-11-30,123000.00,11100.00,C
+DMD-DZ8JW,CLT-BQL44,Asmae Marzouki,"5 av. Mohammed V, Kénitra",2023-03-29,192000.00,8600.00,D
+DMD-E0AUY,CLT-5U95P,Hassna Benjelloun,"Résidence Annour, appt 7, Rabat",2025-01-13,1700000.00,10800.00,B
+DMD-E3F7M,CLT-TRBRZ,KHALFI Ismail,"201 boulevard Zerktouni, Témara",2025-08-23,102000.00,3500.00,A
+DMD-E5P1M,CLT-PVDCL,Soufiane Yamani,"26 rue Al Wahda, Rabat",2026-03-12,500000.00,11700.00,A
+DMD-E8W10,CLT-GBCMC,OUCHEN Meriem,"58 rue Moulay Idriss, Témara",2026-07-16,74000.00,6300.00,B
+DMD-E95TY,CLT-793TL,Youssef Hamdi,"178 rue Annakhil, Rabat",2024-09-21,880000.00,9900.00,A
+DMD-EDXUZ,CLT-ENLGC,Brahim Yousfi,"40 rue de la République, Montpellier",2026-04-29,278000.00,13600.00,C
+DMD-EGVBX,CLT-GAHWC,Badr El Fadili,"107 boulevard Anfa, Rabat",2026-11-30,231000.00,12700.00,B
+DMD-ER1L5,,Yassine Lahbabi,"109 rue Ibn Khaldoun, Kénitra",2026-01-08,263000.00,8000.00,C
+DMD-EST5X,CLT-9V5XU,KADIRI Redouane,71 avenue Mohammed V Salé,2026-03-12,1140000.00,7700.00,B
+DMD-ETK6E,,Ilyas Saadi,"64 rue Ennasr, Salé",2023-04-26,1630000.00,8300.00,C
+DMD-ETXWW,CLT-KEEU1,Wafae Fassi,"49 rue Oued Sebou, Salé",2024-10-12,12000.00,12700.00,B
+DMD-EU5ZU,CLT-KTN89,Aziz Aït Mansour,"202 avenue Allal El Fassi, Salé",2026-04-03,1810000.00,3400.00,D
+DMD-EYRDD,CLT-QJJ4T,Ikram Ouazzani,"Lotissement Annasr, n° 275, Rabat",2025-05-16,258000.00,8200.00,D
+DMD-F0V57,CLT-H5MTC,Jaouad El Haddaoui,"103 rue des Lilas, Kénitra",2024-12-26,1850000.00,3100.00,F
+DMD-FCP23,CLT-JUXM1,Ikram Khalfi,"Résidence Al Fath, appt 11, Salé",2025-03-31,218000.00,10100.00,E
+DMD-FFN6V,CLT-AS6UQ,Imane Doukkali,"60 boulevard de la Résistance, Salé",2023-06-22,320000.00,12900.00,C
+DMD-FH361,CLT-18191,ZAIDI Aicha,"77 avenue Mohammed VI, Kénitra",2023-09-15,59000.00,8000.00,D
+DMD-FJ5LR,CLT-8F37J,Latifa Amzil,"213 boulevard Moulay Ismail, Témara",2026-10-14,61000.00,7400.00,C
+DMD-FM5XH,CLT-E84A9,NADIFI Hanane,"65 avenue Allal El Fassi, Rabat",2023-02-18,330000.00,3800.00,C
+DMD-FMRPD,CLT-FTZY8,Tarik Bensouda,"223 boulevard Zerktouni, Rabat",2025-05-10,2350000.00,15300.00,B
+DMD-FQNU1,CLT-UBXMH,Mounir Aït Lahcen,"72 rue Ibn Battouta, Skhirat",2025-04-07,470000.00,8500.00,C
+DMD-FRNZV,CLT-MZZRT,BENKHALDOUN Naima,"108 boulevard Ghandi, Kénitra",2026-04-22,2090000.00,5300.00,D
+DMD-FRU5H,CLT-F372J,Ilham Chakir,"Lotissement Essalam, n° 137, Salé",2026-02-11,2110000.00,9000.00,B
+DMD-FTM78,CLT-4Y0E5,Meryem Sqalli,"155 rue Al Mansour Eddahbi, Rabat",2025-02-14,1880000.00,4500.00,B
+DMD-FWN13,CLT-99PW2,Jamila Idrissi,"112 avenue Louise, Liège",2026-11-02,880000.00,,C
+DMD-FYR3U,CLT-0TKV4,Omar Jamai,"213 avenue Moulay Rachid, Kénitra",2025-02-09,197000.00,15300.00,C
+DMD-G1144,CLT-QGRC6,Yasmine Idrissi,82 bd Anfa Skhirat,2026-04-15,54000.00,21900.00,B
+DMD-G48E7,CLT-3QDY3,MAZOUZ Salmah,"63 rue Al Kods, Salé",2025-09-13,1350000.00,4700.00,A
+DMD-G6SXG,CLT-187G5,Sara Ghanem,"10 rue Al Andalous, Rabat",2026-11-19,600000.00,10600.00,E
+DMD-G9DTD,CLT-ZEJCQ,Yassin Benzakour,"24 av. Moulay Rachid, Témara",2025-07-26,650000.00,9300.00,E
+DMD-GH3W3,CLT-BUWFN,Yasmine Mabrouk,"76 rue de Fès, Salé",2026-07-30,210000.00,9100.00,B
+DMD-GQ0S6,CLT-E7NE6,Hussein Kharbouch,"117 avenue Abdelkrim El Khattabi, Skhirat",2026-08-18,74000.00,11100.00,B
+DMD-GRG8Q,CLT-EA9NK,Loubna Boukhari,"171 rue Al Massira, Skhirat",2026-05-24,1860000.00,0.00,C
+DMD-GU3EQ,CLT-AHJQY,Abdellah Habibi,"37 via Garibaldi, Milan",2026-03-19,2020000.00,13800.00,C
+DMD-GUN17,,BERRAHOU Sad,"Résidence Al Firdaous, appt 37, Rabat",2025-05-21,155000.00,9100.00,A
+DMD-H1GR5,CLT-WDYLH,Zahra Benhamou,"166 bd Al Qods, Rabat",2026-02-27,99000.00,12500.00,A
+DMD-H2BYY,,Mohammed Zitouni,"42 avenue Moulay Youssef, Rabat",2026-11-01,216000.00,15400.00,D
+DMD-H5FBF,CLT-6U9HS,Imane Belkadi,"83 boulevard Ghandi, Rabat",2026-06-05,1940000.00,,D
+DMD-H5HCM,,Iman Belghiti,"106 rue des Roses, Rabat",2024-03-06,2140000.00,10200.00,B
+DMD-H768P,CLT-6Q0P0,Amel Bouziane,104 r. Ibn Battouta Rabat,2025-04-15,1930000.00,4600.00,C
+DMD-H7BFQ,CLT-3SSMH,Malika Jebbari,"Lotissement Riad, n° 220, Mohammedia",2024-05-19,141000.00,7000.00,C
+DMD-H8XPT,CLT-RFB2L,Hajar Touzany,"185 avenue Mohammed VI, Kénitra",2026-10-07,1440000.00,3800.00,C
+DMD-HDZKT,CLT-87EBS,Ahmed Bendris,125 rue Allal Ben Abdellah Kénitra,2024-07-23,430000.00,6300.00,B
+DMD-HE4AQ,CLT-8D7T1,Mohammed Berrahou,"208 avenue Mohammed VI, Rabat",2026-06-03,260000.00,7600.00,B
+DMD-HJ791,CLT-EUR9Y,Safae Benslimane,"131 rue Al Wahda, Kénitra",2024-08-25,193000.00,10900.00,A
+DMD-HVJNV,CLT-0QBM2,BOUJEMAA Sara,"118 rue des Palmiers, Rabat",2024-01-28,2140000.00,11300.00,A
+DMD-J5PSE,CLT-UBXMH,AÏT LAHCEN Mounir,"72 rue Ibn Battouta, Skhirat",2024-12-08,1770000.00,2800.00,B
+DMD-J732C,CLT-70WEQ,Hind Mrabet,"142 rue des Mimosas, Salé",2026-10-21,1890000.00,2500.00,C
+DMD-JB9LC,CLT-SF4K2,Rim Alamy,150 av. Allal El Fassi Témara,2024-04-29,70000.00,7800.00,E
+DMD-JFZ33,CLT-9R1Y3,Ali Marzouky,"130 rue des Mimosas, Rabat",2026-07-29,1470000.00,6100.00,C
+DMD-JG7N3,CLT-6N9F3,Anas Hakimi,"138 boulevard Moulay Ismail, Rabat",2024-06-07,103000.00,8600.00,C
+DMD-JGWVB,CLT-TNV9A,Salmah Chaoui,"112 r. Tarik Ibn Ziad, Rabat",2024-12-02,1050000.00,19600.00,A
+DMD-JM8DD,CLT-8LJF4,Mounir Tazi,8 rue des Mimosas Rabat,2023-05-13,25000.00,,D
+DMD-JUZ7J,CLT-QUG52,Omar Ait Said,"55 rue Al Moutanabbi, Rabat",2026-08-08,930000.00,7200.00,B
+DMD-K1UB3,CLT-T90SD,Saida Fadili,"Résidence Nakhil, appt 18, Salé",2025-06-09,1250000.00,3500.00,E
+DMD-K2DXB,CLT-N9920,Mourad Sbai,"36 rue de Fès, Kénitra",2026-01-11,30000.00,9700.00,B
+DMD-K59BJ,CLT-WKYJE,Kawtar Jamay,"32 rue de la Gare, Toulouse",2025-08-08,1880000.00,25000.00,C
+DMD-KM1JC,CLT-A0SHY,Najat Sentissi,"Résidence Riad Salam, appt 25, Skhirat",2024-02-28,189000.00,5300.00,E
+DMD-KMKXA,CLT-FFZ8Q,Zahra Marzouki,"Résidence Assafae, appt 4, Rabat",2025-11-03,1530000.00,4200.00,A
+DMD-KMQQQ,CLT-CHHKJ,CHRAIBI Karime,"Lotissement Al Inbiaat, n° 165, Salé",2026-03-03,470000.00,18000.00,B
+DMD-KN5MN,CLT-H9BHA,Mehdi Aït Omar,"243 avenue Allal El Fassi, Témara",2024-06-20,209000.00,3600.00,A
+DMD-KNAHB,CLT-2XXF6,Abdelatif Sbai,"18 rue Ibn Sina, Kénitra",2024-08-22,79000.00,,D
+DMD-KSJGX,CLT-Y4A4D,Oumaima Ghazi,108 r. Al Massira Kénitra,2024-05-04,134000.00,0.00,B
+DMD-KTQB8,CLT-S46RZ,Nabyl Naciri,Rés. Al Boustane apt 28 Salé,2024-01-07,281000.00,7000.00,E
+DMD-L1P6Q,CLT-3UGVP,Amel Semlali,145 r. Al Mansour Eddahbi Rabat,2025-08-08,2450000.00,9700.00,A
+DMD-L2KEX,CLT-2PWXB,Abdelaziz Senhaji,195 av. Hassan II Tamesna,2026-10-01,74000.00,11300.00,C
+DMD-L374Q,CLT-57Q53,AÏT YAHIA Saad,Résidence Al Boustane appt 22 Rabat,2026-10-22,810000.00,,D
+DMD-L4UKP,CLT-11MU4,Brahim Ghazi,"55 avenue Moulay Youssef, Rabat",2024-11-26,58000.00,12300.00,B
+DMD-L6MWM,CLT-NJRTT,Chaimae Benis,"106 avenue Hassan II, Salé",2026-07-06,253000.00,7300.00,B
+DMD-L7EZT,CLT-TMT2F,BENLAHCEN Hamza,"26 boulevard Moulay Ismail, Témara",2024-12-09,1460000.00,4400.00,C
+DMD-LAGHA,CLT-XWTLN,Zahra Ouali,"37 rue de Fès, Témara",2024-10-15,1860000.00,,D
+DMD-LK6JE,CLT-43ERR,Jawad Erraoui,"Résidence Al Boustane, appt 28, Rabat",2026-01-20,880000.00,16600.00,A
+DMD-LNH0Z,CLT-XGNCE,Oumaima Tamri,Rés. Riad Salam apt 22 Rabat,2024-08-03,296000.00,34100.00,C
+DMD-LNZER,CLT-XT11Z,Hassan Bourass,"217 avenue Moulay Rachid, Rabat",2026-08-11,36000.00,6800.00,C
+DMD-LPK93,CLT-RDH4S,Nawal Bendahmane,"88 avenue Moulay Youssef, Témara",2025-04-01,103000.00,6300.00,C
+DMD-LYX9K,CLT-2W7VY,Youssef El Mouden,33 r. des Mimosas Salé,2025-07-06,182000.00,15200.00,A
+DMD-M4BG9,CLT-2DHH4,Rachid Fikri,"111 rue Moulay Idriss, Kénitra",2025-01-15,1850000.00,5600.00,C
+DMD-MDF00,CLT-G9FGX,Wiam Cherkaoui,"130 boulevard Anfa, Témara",2025-08-25,94000.00,13000.00,C
+DMD-MEKP4,CLT-NWV76,Omar Tidjani,236 avenue Hassan II Témara,2024-04-21,1460000.00,5300.00,C
+DMD-MQU9W,CLT-ZNSWK,Karim Hamdi,"37 rue Ennasr, Kénitra",2024-02-21,62000.00,7300.00,B
+DMD-MQUBG,CLT-44D9R,Sara El Ghazouani,"27 rue des Mimosas, Rabat",2024-02-18,200000.00,12500.00,C
+DMD-MTWQ2,,Amine El Habti,"40 calle del Sol, Madrid",2024-03-25,261000.00,4600.00,D
+DMD-MW1YH,CLT-ZQZD3,YACOUBI Nadia,"193 boulevard Moulay Ismail, Tamesna",2025-04-01,52000.00,14000.00,A
+DMD-MWL6N,CLT-WC6K6,BENNANI Saeed,"152 avenue Mohammed VI, Tamesna",2023-03-03,330000.00,15300.00,B
+DMD-MXG2K,CLT-6QBD5,Bouchra El Idrissi,"22 rue Al Mansour Eddahbi, Rabat",2024-02-22,247000.00,6400.00,C
+DMD-N2KKS,,CHERKAOUI Brahim,"147 rue Al Massira, Kénitra",2023-05-08,122000.00,9300.00,E
+DMD-N3FVR,CLT-2XH1M,Abdallah Boukili,"Lotissement Al Inbiaat, n° 264, Tamesna",2025-12-22,390000.00,8900.00,C
+DMD-N4KNR,CLT-SZR87,Anass Sahli,68 r. Ibn Khaldoun Salé,2023-05-19,298000.00,8800.00,A
+DMD-N7W3V,CLT-N6KMR,Hakim Amrani,"Résidence Al Wifaq, appt 33, Rabat",2025-10-10,140000.00,8100.00,D
+DMD-N8W3E,CLT-7KAUU,Saad Sahli,"Résidence Nakhil, appt 38, Rabat",2026-05-18,197000.00,10300.00,D
+DMD-N9R5R,CLT-5H4VT,Naima Bendris,Lot. Essalam n° 149 Rabat,2024-08-18,72000.00,4800.00,C
+DMD-NAX57,CLT-6PWWM,Hasna Bouhlal,"23 rue Ibn Khaldoun, Salé",2023-01-24,83000.00,7000.00,D
+DMD-NDW0A,CLT-ABV5G,Ahmed Berrada,"151 r. Moulay Idriss, Témara",2026-07-10,580000.00,,B
+DMD-NKY8Y,,Meryem Kadiry,"67 rue Oued Sebou, Salé",2025-03-01,1210000.00,11900.00,D
+DMD-NLQH0,CLT-92SZN,Abdellah Bouziane,"89 avenue des FAR, Tamesna",2024-06-01,97000.00,11400.00,B
+DMD-NPEWL,CLT-V9E6E,Samir Benali,"82 avenue Hassan II, Kénitra",2025-02-20,750000.00,10100.00,B
+DMD-NPRNB,CLT-09W9F,Sanae Mouline,"4 avenue Moulay Rachid, Témara",2024-04-27,1120000.00,8500.00,A
+DMD-NQJWZ,CLT-9STG8,Samir Yamani,48 r. Ibn Battouta Rabat,2026-02-04,193000.00,15000.00,B
+DMD-NTX2H,,Ayoub Mazini,"167 rue des Jasmins, Tamesna",2023-12-08,253000.00,11700.00,C
+DMD-NYZ0C,CLT-9H945,Fatma Touzani,"56 rue de Marrakech, Rabat",2023-07-25,241000.00,11800.00,C
+DMD-P2E20,CLT-PVAVE,CHERKAOUI Adil,"147 boulevard Zerktouni, Salé",2026-11-26,209000.00,9400.00,C
+DMD-P4YG4,CLT-7LYND,Btissam Nouri,"108 rue Allal Ben Abdellah, Rabat",2025-01-06,170000.00,13400.00,B
+DMD-P5CV7,,AÏT ALI Majda,"Résidence Al Boustane, appt 10, Salé",2026-09-20,136000.00,3000.00,B
+DMD-P61TP,CLT-1DY30,Kamal Akrim,"151 avenue Moulay Youssef, Kénitra",2026-08-02,130000.00,10900.00,D
+DMD-P7FBZ,CLT-Q66RS,Khadija Hassani,"39 rue des Jasmins, Taza",2024-04-11,940000.00,5900.00,C
+DMD-P7R5U,CLT-T83RB,Yasmine Zahiri,"168 rue des Palmiers, Salé",2025-07-15,1800000.00,7500.00,B
+DMD-PFN4A,CLT-QQJS7,Anas Bahji,10 rue Ibn Sina Rabat,2026-10-24,1580000.00,4500.00,E
+DMD-PK9ZF,CLT-6WGAG,Fatima Zahra Nadifi,"Résidence Al Boustane, appt 24, Kénitra",2026-05-06,232000.00,8300.00,B
+DMD-PRGRM,CLT-W6UZG,GHAZI Jawad,118 boulevard Ghandi Tamesna,2025-06-26,600000.00,9300.00,B
+DMD-PRYZ0,CLT-KM332,Rachida Dkhissi,"87 avenue Mohammed V, Salé",2026-10-08,740000.00,6700.00,D
+DMD-PWEK3,CLT-33DDH,Imane Slaoui,"22 avenue des FAR, Salé",2024-05-07,960000.00,2300.00,C
+DMD-PXANW,CLT-LKRPH,Oumaima Khalfi,"101 avenue Mohammed VI, Tamesna",2023-03-06,288000.00,,C
+DMD-Q783A,CLT-R3F3E,Ilhame Benamar,"Lotissement Al Hoda, n° 147, Kénitra",2023-01-04,1720000.00,14300.00,D
+DMD-QP6W7,CLT-PSARZ,Driss Mabrouk,"121 rue de Fès, Salé",2024-01-29,1400000.00,18100.00,B
+DMD-QR4XT,CLT-SX94N,Saad Bouhlal,"171 r. Abou Bakr Seddik, Kénitra",2025-11-22,151000.00,9300.00,A
+DMD-QVC0W,CLT-6LGHD,Amine Zerrouki,"38 rue des Oliviers, Rabat",2025-02-07,1630000.00,9400.00,C
+DMD-QYT1J,CLT-S2P5K,Yasmine Belghiti,Résidence Al Wifaq appt 18 Rabat,2024-10-01,660000.00,11500.00,B
+DMD-QZ3BG,CLT-57Q53,AÏT YAHIA Saad,"Rés. Al Boustane, apt 22, Rabat",2026-01-10,1190000.00,9700.00,B
+DMD-R0FCB,CLT-9PM2T,Mohammed Benaissa,"Lotissement Annasr, n° 195, Salé",2025-05-04,1550000.00,4100.00,B
+DMD-R2NH7,,Asmaa Semlali,"Lotissement Al Majd, n° 133, Salé",2023-06-06,2470000.00,10500.00,A
+DMD-R2WQT,CLT-WKYJE,Kawtar Jamai,"32 rue de la Gare, Toulouse",2026-06-22,1750000.00,5500.00,C
+DMD-RC0XZ,CLT-CZZDM,Abdellah Benzakour,55 r. Ibn Sina Rabat,2026-07-13,790000.00,6400.00,C
+DMD-RCRLZ,CLT-8Y4J0,DKHISSI Moustapha,"47 rue Al Andalous, Tamesna",2024-03-10,156000.00,5200.00,C
+DMD-RDHRE,CLT-K1KL9,Hafsa Zemmouri,"103 rue Oued Ziz, Rabat",2023-12-11,56000.00,7600.00,B
+DMD-RHGNA,CLT-7MZ6K,BEN HAMOU Yousra,"177 r. Al Andalous, Kénitra",2025-10-16,250000.00,16500.00,C
+DMD-RJ8R1,CLT-Z4T3V,EL HARTI Jamal,"Lotissement Riad, n° 396, Rabat",2025-10-15,106000.00,5400.00,C
+DMD-RKLNY,CLT-D1JM1,Asmae Bouayad,26 rue Oued Sebou Rabat,2025-03-16,980000.00,9900.00,A
+DMD-RM37R,CLT-QTKF3,Hassna El Harti,Lot. Al Majd n° 321 Rabat,2023-01-15,1190000.00,2900.00,C
+DMD-RN9EG,CLT-TN3VF,Redouane Benomar,"147 rue Ibn Sina, Rabat",2023-11-20,182000.00,8900.00,B
+DMD-RS40U,CLT-ZW8SS,Yasmine Hejji,"40 rue Tarik Ibn Ziad, Rabat",2025-10-21,168000.00,11800.00,B
+DMD-RU96J,CLT-HEBPJ,Noureddine Bouchta,"11 rue Al Kods, Rabat",2026-02-24,258000.00,8500.00,B
+DMD-RXQC5,CLT-T5RDH,RIFAI Driss,"111 avenue Mohammed V, Kénitra",2025-11-28,1700000.00,10200.00,C
+DMD-S36XF,,Ikram Ouazzani,"Lotissement Annasr, n° 275, Rabat",2023-08-05,90000.00,5000.00,E
+DMD-S4KJ7,CLT-T4RM2,Houcine Ghanem,"203 boulevard Moulay Ismail, Rabat",2025-06-02,15000.00,8300.00,B
+DMD-S6VB2,CLT-QMCJA,Rachid Bennouna,"Résidence Assafae, appt 5, Kénitra",2026-04-27,2220000.00,12300.00,A
+DMD-SDD6F,CLT-97E5J,Salmah Doukkali,"Résidence Al Boustane, appt 31, Rabat",2023-06-20,243000.00,4100.00,B
+DMD-SEPKG,CLT-RBQ9P,Abdessamad Ouadghiry,"166 rue Allal Ben Abdellah, Rabat",2026-07-04,95000.00,6700.00,C
+DMD-SR8R0,,Naima El Mouden,"109 r. Moulay Idriss, Rabat",2025-06-13,1720000.00,25000.00,C
+DMD-T2XJ6,CLT-1V7VF,Zahra Tadlaoui,"49 rue Al Wahda, Kénitra",2023-07-05,1340000.00,8200.00,C
+DMD-T5Y6S,CLT-WAZRT,Ahmed Mousaoui,"199 avenue Allal El Fassi, Skhirat",2023-09-08,198000.00,8400.00,B
+DMD-T8GVY,CLT-05DQ4,Oumaima Sqalli,"95 av. Abdelkrim El Khattabi, Salé",2024-09-15,1080000.00,,D
+DMD-TEEZF,,Mohammed Touzani,"75 r. Annakhil, Salé",2025-02-03,2060000.00,9500.00,B
+DMD-TF18B,,BENZAKOUR Abdellah,"55 rue Ibn Sina, Rabat",2025-09-10,2490000.00,6900.00,B
+DMD-THX2E,CLT-F6KG0,Fatima Zahra Habibi,"217 boulevard Zerktouni, Tamesna",2024-04-16,228000.00,13600.00,B
+DMD-TJSG9,CLT-AHAVP,Fatima Ghanem,139 av. Hassan II Skhirat,2024-06-05,490000.00,9100.00,C
+DMD-TP8DK,CLT-UVT0E,Abdelkader Laghrissi,"19 rue des Jasmins, Témara",2025-10-07,670000.00,7700.00,C
+DMD-TZF4R,CLT-HDDNW,Ahmed Kharbouch,"Résidence Assafae, appt 8, Salé",2026-11-22,143000.00,14200.00,C
+DMD-U5B4A,CLT-241TH,Ghizlane Khatib,149 r. Al Wahda Témara,2025-06-14,1880000.00,9100.00,D
+DMD-U7C27,CLT-UT1UW,Malika Chakir,"Rés. Al Boustane, apt 33, Salé",2026-04-02,1000000.00,10800.00,C
+DMD-UHHLX,CLT-JSKV2,Youssef Aït Taleb,"82 rue Abou Bakr Seddik, Rabat",2025-10-13,2360000.00,4400.00,E
+DMD-UNFVN,CLT-Z9YFL,Omar Ennaji,"106 rue de Marrakech, Rabat",2024-03-02,169000.00,,C
+DMD-UP5FH,CLT-B3GVF,Mostafa Mekouar,"60 avenue Mohammed VI, Rabat",2026-03-20,198000.00,14300.00,A
+DMD-UV75A,CLT-18Q5H,Oumaima Zemrani,"37 rue Oued Ziz, Agadir",2025-03-21,169000.00,16900.00,E
+DMD-UWSC8,,Fatima Aït Haddou,Lot. Annasr n° 400 Rabat,2023-06-09,48000.00,18400.00,B
+DMD-V2C36,CLT-Q23ZT,Abdel Kader Kharbouch,"227 bd de la Résistance, Tamesna",2026-11-14,178000.00,9200.00,D
+DMD-V8BNE,CLT-GNVWC,Yassine Daoudi,Lot. Al Inbiaat n° 250 Kénitra,2023-03-12,190000.00,4600.00,C
+DMD-VEWL0,CLT-JRZE4,Mehdi Yamani,"280 boulevard Moulay Ismail, Témara",2023-04-11,560000.00,11700.00,A
+DMD-VYSPG,CLT-BWW8F,MESBAHI Karima,"Résidence Les Jardins, appt 25, Skhirat",2023-08-03,670000.00,0.00,E
+DMD-W11CN,CLT-69U99,BOUHLAL Naima,"175 rue Annakhil, Settat",2024-08-12,1510000.00,9100.00,C
+DMD-W5R8T,CLT-7Q4K2,M'hamed Ait-Ouahmane,"Résidence Al Amal, appt 3, Salé",2026-11-18,350000.00,21000.00,B
+DMD-W7F4R,CLT-36XLS,Sara Sabri,"84 rue Oued Sebou, Rabat",2023-11-23,2110000.00,4600.00,C
+DMD-W7KBD,CLT-MKAC2,Salmah Aït Kaddour,"24 rue de Fès, Kénitra",2024-02-24,2300000.00,,C
+DMD-WJ9L6,CLT-SPVFV,Samira Hassani,"34 rue Al Wahda, Salé",2025-06-21,1450000.00,8800.00,B
+DMD-WJQLW,CLT-SXZLG,Omaima Ziani,"97 avenue Hassan II, Tamesna",2023-08-14,34000.00,15900.00,E
+DMD-WQGWS,CLT-NXLMU,Laila Lahrichi,80 r. Ibn Battouta Tamesna,2023-12-17,550000.00,7500.00,B
+DMD-X5UP9,CLT-ZW8SS,HEJJI Yasmine,"40 rue Tarik Ibn Ziad, Rabat",2024-08-26,280000.00,12500.00,B
+DMD-XKA0N,CLT-W6EQQ,Mustapha Kamali,"237 boulevard Ghandi, Rabat",2025-05-02,67000.00,10100.00,D
+DMD-XW1UK,CLT-FXVTA,Nisrine Tadlaoui,76 r. Allal Ben Abdellah Rabat,2026-07-04,2170000.00,5600.00,D
+DMD-XY4SV,CLT-TMECH,ZERHOUNI Jamal,"147 boulevard Anfa, Salé",2025-12-12,269000.00,13400.00,D
+DMD-XZV23,CLT-1X95A,Yousra Aït Mansour,"217 boulevard Al Qods, Kénitra",2026-02-02,78000.00,11800.00,E
+DMD-Y051Q,CLT-TRBRZ,Ismail Khalfi,"201 boulevard Zerktouni, Témara",2024-06-08,1740000.00,6800.00,D
+DMD-Y80D2,CLT-95842,Zahra Aitmoussa,83 rue Al Wahda Rabat,2026-05-23,120000.00,22800.00,B
+DMD-YAZE0,CLT-VRCB7,Mounir Slaoui,"156 rue Ibn Sina, Kénitra",2025-03-24,265000.00,7100.00,C
+DMD-YCDN8,CLT-7ZPE3,Meryem El Khalfaoui,299 bd Zerktouni Kénitra,2023-11-22,460000.00,5500.00,B
+DMD-YF7LN,CLT-XDSQZ,BERRADA Mustapha,"15 avenue Moulay Rachid, Salé",2023-09-09,810000.00,7400.00,E
+DMD-YGBNU,CLT-AEKW8,Mounire Sbihi,"175 rue des Jasmins, Rabat",2024-03-28,214000.00,10900.00,A
+DMD-YJ7RR,CLT-L936J,Ahmed Iraqi,"Résidence Al Wifaq, appt 12, Rabat",2026-07-03,158000.00,5300.00,C
+DMD-YJ8P1,CLT-W6UZG,GHAZY Jawad,"118 boulevard Ghandi, Tamesna",2026-02-16,271000.00,11200.00,A
+DMD-YKPAH,CLT-R76GV,Amine Chakir,"Résidence Al Fath, appt 26, Safi",2026-10-11,940000.00,5100.00,B
+DMD-YW4SB,CLT-RTXUM,Kawtar Kabbaj,"Lotissement Al Hoda, n° 382, Salé",2023-03-21,1730000.00,4900.00,C
+DMD-YWHG0,CLT-HB57P,LAHRICHI Fouad,"269 boulevard Anfa, Témara",2026-03-08,1840000.00,6700.00,C
+DMD-Z0QZ7,CLT-AA22G,Brahim Rachidi,"140 rue des Roses, Salé",2026-10-08,223000.00,7700.00,D
+DMD-Z1WR1,,Ahmed Tounsi,"144 rue Annakhil, Salé",2024-03-19,153000.00,6400.00,B
+DMD-Z7TAY,CLT-XZ3JL,Mohammed Rahmouni,"133 rue des Lilas, Rabat",2023-05-17,2300000.00,13500.00,C
+DMD-Z9BQX,CLT-UTZMK,Mohammed Aït Said,"210 boulevard Al Qods, Rabat",2023-04-25,149000.00,7900.00,C
+DMD-ZLEDR,CLT-1SF4Z,Wafae Ghanem,"Résidence Al Boustane, appt 37, Tamesna",2024-12-09,195000.00,3700.00,B
+DMD-ZLHA7,CLT-JPZQW,Kawtar Senhaji,"Résidence Assafae, appt 14, Rabat",2024-04-23,139000.00,7100.00,B
+DMD-ZQJP8,CLT-DAWDA,Laila Benyoussef,"102 rue Abou Bakr Seddik, Rabat",2026-09-21,2010000.00,9500.00,D
+DMD-ZUMGA,,Mustapha Fikri,"Lotissement Annasr, n° 219, Rabat",2025-10-26,116000.00,11700.00,A
+DMD-ZX7YM,CLT-3AYH8,Imane Aït Yahia,39 calle Mayor Malaga,2023-08-11,2070000.00,24300.00,B
