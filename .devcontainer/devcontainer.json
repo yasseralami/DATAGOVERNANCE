@@ -1,0 +1,13 @@
+{
+  "name": "Data Management — Banque Tamesna (fictive)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "portsAttributes": {
+    "5432": { "label": "PostgreSQL", "onAutoForward": "ignore" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

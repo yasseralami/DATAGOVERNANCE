@@ -1,0 +1,25 @@
+# Codespace du cours Data Management (ENSIAS, BI&A) : un conteneur de travail (Python 3.12) et PostgreSQL 17.
+# Données de la Banque Tamesna, banque fictive. Aucun mot de passe : la base n'est joignable que depuis ce Codespace.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/python:3.12
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+    environment:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGDATABASE: tamesna_lab
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
