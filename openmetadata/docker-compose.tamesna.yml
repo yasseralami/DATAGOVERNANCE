@@ -1,0 +1,32 @@
+# Surcharge du cours Data Management (ENSIAS, BI&A), à utiliser avec le fichier officiel docker-compose.yml
+# d'OpenMetadata 2.1.1 (copié sans modification). Lancement : bash openmetadata/demarrer.sh
+#
+# 1. Ajoute la base de la Banque Tamesna (banque fictive) : PostgreSQL 17, extension pg_stat_statements préchargée.
+#    Aucun mot de passe : le port n'est ouvert que sur la machine locale (127.0.0.1).
+# 2. Place le conteneur d'ingestion (Airflow) dans un profil : il n'est pas lancé par défaut.
+services:
+  db:
+    container_name: tamesna_db
+    image: postgres:17
+    restart: unless-stopped
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "pg_stat_statements.track=all"]
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:${TAMESNA_PORT:-5432}:5432"
+    volumes:
+      - tamesna-pgdata:/var/lib/postgresql/data
+      - ../donnees:/donnees:ro
+    networks:
+      - app_net
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  ingestion:
+    profiles: ["ingestion"]
+
+volumes:
+  tamesna-pgdata:

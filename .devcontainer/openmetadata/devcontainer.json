@@ -1,0 +1,20 @@
+{
+  "name": "Data Management — OpenMetadata (Labs 2 et 3)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "forwardPorts": [8585],
+  "portsAttributes": {
+    "8585": { "label": "OpenMetadata", "onAutoForward": "notify" },
+    "8586": { "label": "OpenMetadata (administration)", "onAutoForward": "ignore" },
+    "5432": { "label": "PostgreSQL (Banque Tamesna)", "onAutoForward": "ignore" },
+    "3306": { "label": "MySQL (OpenMetadata)", "onAutoForward": "ignore" },
+    "9200": { "label": "Elasticsearch", "onAutoForward": "ignore" },
+    "9300": { "label": "Elasticsearch", "onAutoForward": "ignore" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}
