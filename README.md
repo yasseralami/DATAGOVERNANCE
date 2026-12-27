@@ -4,13 +4,14 @@ Dépôt du cours M.5.4.3 Data Management : énoncés des labs et environnement d
 
 ## Démarrer (une fois)
 
-1. **Créer votre dépôt** : bouton **« Use this template »**, puis **« Create a new repository »**, à votre nom.
-2. **Ouvrir un Codespace** depuis votre dépôt : *Code → Codespaces → Create codespace on main*. Le premier démarrage installe le client PostgreSQL et charge les deux bases ; attendre la fin de la configuration (dernier message du journal : `tamesna_lab : 1679 clients`).
-3. **Vérifier** dans un nouveau terminal :
+1. **Ouvrir un Codespace** sur ce dépôt : *Code → Codespaces → Create codespace on main*. Le Codespace est personnel et utilise votre quota gratuit ; aucun dépôt à créer. Le premier démarrage installe le client PostgreSQL et charge les deux bases ; attendre la fin de la configuration (dernier message du journal : `tamesna_lab : 1679 clients`).
+2. **Vérifier** dans un nouveau terminal :
 
 ```bash
 psql -c "SELECT count(*) FROM core.clients;"     # 1679
 ```
+
+3. **Aux séances suivantes**, rouvrir le même Codespace (*github.com/codespaces*) : en créer un nouveau repartirait de zéro.
 
 ## Les deux bases
 
@@ -45,5 +46,5 @@ Un Codespace allumé consomme votre quota gratuit, même sans activité. En fin 
 
 ## Règles
 
-- Ne jamais déposer de donnée réelle dans ce dépôt, même pour un essai.
+- Ne jamais importer de donnée réelle dans le Codespace, même pour un essai.
 - Ne pas modifier les fichiers de `donnees/` : travailler dans les bases, et recharger si besoin.
