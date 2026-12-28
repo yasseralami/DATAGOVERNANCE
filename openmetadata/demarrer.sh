@@ -26,7 +26,10 @@ for base in tamesna_lab tamesna; do
 done
 
 echo "Attente d'OpenMetadata (plusieurs minutes au premier démarrage)…"
-until [ "$(docker inspect --format '{{.State.Health.Status}}' openmetadata_server 2>/dev/null)" = "healthy" ]; do
+# Le serveur et Elasticsearch (recherche, page Explorer) doivent tous deux répondre : après une réouverture
+# du Codespace, le serveur revient seul, pas Elasticsearch.
+pret() { [ "$(docker inspect --format '{{.State.Health.Status}}' "$1" 2>/dev/null)" = "healthy" ]; }
+until pret openmetadata_server && pret openmetadata_elasticsearch; do
   if [ "$SECONDS" -gt 1800 ]; then
     echo "OpenMetadata n'est pas prêt après 30 min. État des conteneurs :"
     "${COMPOSE[@]}" ps
