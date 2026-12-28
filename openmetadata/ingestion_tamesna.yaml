@@ -1,0 +1,36 @@
+# Ingestion des métadonnées de la base tamesna_lab (Banque Tamesna, banque fictive) dans OpenMetadata 2.1.1.
+# Lancement, après « source openmetadata/jeton.sh » :
+#   metadata ingest -c openmetadata/ingestion_tamesna.yaml
+# Ce fichier ne contient aucun secret : le jeton est lu dans la variable OM_JWT du terminal.
+source:
+  type: postgres
+  serviceName: banque_tamesna
+  serviceConnection:
+    config:
+      type: Postgres
+      username: postgres
+      authType:
+        password: sans-objet   # la base de la banque n'a pas de mot de passe (accès local seulement)
+      hostPort: localhost:5432
+      database: tamesna_lab
+  sourceConfig:
+    config:
+      type: DatabaseMetadata
+      # Périmètre : les quatre schémas de la banque. Sans ce filtre, les schémas techniques
+      # de PostgreSQL (information_schema, public) entrent aussi dans le catalogue.
+      schemaFilterPattern:
+        includes:
+          - ^core$
+          - ^crm$
+          - ^credit$
+          - ^ref$
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  loggerLevel: INFO
+  openMetadataServerConfig:
+    hostPort: http://localhost:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: "${OM_JWT}"

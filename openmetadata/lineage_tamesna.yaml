@@ -1,0 +1,30 @@
+# Extraction du lineage de la base tamesna_lab (Banque Tamesna, banque fictive) à partir des requêtes
+# enregistrées par l'extension pg_stat_statements de PostgreSQL.
+# À lancer après l'ingestion des métadonnées et après « source openmetadata/jeton.sh » :
+#   metadata ingest -c openmetadata/lineage_tamesna.yaml
+# Ce fichier ne contient aucun secret : le jeton est lu dans la variable OM_JWT du terminal.
+source:
+  type: postgres-lineage
+  serviceName: banque_tamesna
+  serviceConnection:
+    config:
+      type: Postgres
+      username: postgres
+      authType:
+        password: sans-objet   # la base de la banque n'a pas de mot de passe (accès local seulement)
+      hostPort: localhost:5432
+      database: tamesna_lab
+  sourceConfig:
+    config:
+      type: DatabaseLineage
+      resultLimit: 1000
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  loggerLevel: INFO
+  openMetadataServerConfig:
+    hostPort: http://localhost:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: "${OM_JWT}"
