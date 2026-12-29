@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 — Data catalog, business glossary, classification et data lineage | ENSIAS 2026-2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy-dark:#141c4a;--gold:#E8B84B;--bg:#f4f6ff;--card:#fff;--border:#dde3f5;--text:#1a2040;--muted:#64748b;--hint:#94a3b8;--success-bg:#ecfdf5;--success-text:#065f46;--success-border:#6ee7b7;--danger-bg:#fef2f2;--danger-text:#991b1b;--danger-border:#fca5a5;--info-bg:#eff6ff;--info-text:#1e40af;--info-border:#93c5fd;--warn-bg:#fffbeb;--warn-text:#92400e;--warn-border:#fcd34d;--code-bg:#0f172a;--teal:#0f766e;--teal-bg:#e6f6f4}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+a{color:var(--info-text)}
+.site-header{background:var(--navy);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.header-left{display:flex;align-items:center;gap:10px}
+.header-logo{width:30px;height:30px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy)}
+.header-title{font-size:13px;font-weight:600;color:#fff}
+.header-sub{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.header-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--gold);color:var(--navy)}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.lab-hero{background:linear-gradient(135deg,var(--navy) 0%,#1a3068 100%);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.lab-hero::after{content:'2';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:'DM Serif Display',serif;font-size:120px;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
+.lab-tag{font-size:11px;font-weight:600;color:var(--gold);margin-bottom:.6rem}
+.lab-title{font-family:'DM Serif Display',serif;font-size:clamp(20px,4vw,28px);color:#fff;margin-bottom:.5rem;font-weight:400}
+.lab-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;max-width:580px;margin-bottom:1.1rem}
+.lab-meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.12)}
+.ident{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.25rem;display:grid;grid-template-columns:1fr 180px;gap:10px}
+.ident label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.ident input,.ident select{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+.progress-wrap{margin-bottom:1.25rem}
+.progress-bar{background:var(--border);border-radius:99px;height:6px;overflow:hidden;margin-bottom:4px}
+.progress-fill{height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .5s}
+.progress-label{font-size:11px;color:var(--muted);text-align:right}
+.intro-note{margin-bottom:1.25rem}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.section.locked{opacity:.55}
+.sec-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;width:100%;background:none;border:0;font:inherit;text-align:left;color:inherit}
+.sec-head:hover{background:var(--bg)}
+.section.locked .sec-head{cursor:not-allowed}
+.sec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--bg);color:var(--navy);border:1px solid var(--border)}
+.section.done .sec-num{background:var(--success-text);color:#fff;border-color:var(--success-text)}
+.section.open .sec-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sec-title{font-size:14px;font-weight:600;flex:1;line-height:1.35}
+.sec-time{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.sec-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--warn-bg);color:var(--warn-text)}
+.section.done .sec-status{background:var(--success-bg);color:var(--success-text)}
+.section.locked .sec-status{background:var(--bg);color:var(--hint)}
+.sec-body{display:none;padding:4px 18px 18px;border-top:1px solid var(--border)}
+.section.open .sec-body{display:block}
+.sec-body p{font-size:13.5px;margin:12px 0}
+.sec-body h3{font-size:13px;font-weight:700;color:var(--navy);margin:18px 0 6px}
+.sec-body ul,.sec-body ol{font-size:13.5px;margin:8px 0 8px 20px}
+.sec-body li{margin:3px 0}
+code.i{font-family:'DM Mono',monospace;font-size:12px;background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+.cmd{margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid #1e293b}
+.cmd-head{display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:6px 10px}
+.term{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.term.cs{background:#dbeafe;color:#1e3a8a}
+.term.cm{background:var(--gold);color:var(--navy)}
+.term.db{background:#ffedd5;color:#9a3412}
+.term.fi{background:#ede9fe;color:#4c1d95}
+details.note{display:block}details.note summary{cursor:pointer}
+[hidden]{display:none!important}
+table.t td code.i{white-space:nowrap}
+.cout{border-left:4px solid var(--teal,#0F766E)}
+.copy{font:inherit;font-size:11px;font-weight:600;color:#cbd5e1;background:transparent;border:1px solid #475569;border-radius:6px;padding:3px 9px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.copy:hover{color:#fff;border-color:#94a3b8}
+.copy.ok{color:#6ee7b7;border-color:#6ee7b7}
+.cmd pre{background:var(--code-bg);color:#e2e8f0;padding:12px 14px;overflow-x:auto;font-family:'DM Mono',monospace;font-size:12.5px;line-height:1.7;margin:0}
+.cmd pre .c{color:#64748b}
+.expect{font-size:12.5px;background:var(--teal-bg);color:var(--teal);border-radius:8px;padding:8px 12px;margin:-2px 0 12px;display:flex;gap:8px}
+.expect i{margin-top:2px}
+.note{font-size:13px;border-radius:10px;padding:10px 12px;margin:12px 0;display:flex;gap:9px;border:1px solid}
+.note i{font-size:17px;margin-top:1px}
+.note.info{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border)}
+.note.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.note.ok{background:var(--success-bg);color:var(--success-text);border-color:var(--success-border)}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--border);padding:6px 9px;text-align:left}
+table.t th{background:var(--bg);font-weight:600}
+.quiz{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin:16px 0}
+.quiz-tag{font-size:11px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.quiz .q{font-size:13.5px;font-weight:600;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:9px 12px;margin:6px 0;background:#fff;border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text)}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.chosen{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.right{background:var(--success-bg);border-color:var(--success-border)}
+.opt.wrong{background:var(--danger-bg);border-color:var(--danger-border)}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:8px;display:none;border-radius:9px;padding:9px 12px}
+.fb.wait{display:block;color:var(--muted);background:#fff;border:1px dashed var(--border)}
+.fb.ok{display:block;background:var(--success-bg);color:var(--success-text)}
+.fb.ko{display:block;background:var(--danger-bg);color:var(--danger-text)}
+.reflect{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:16px 0;background:#fffdf6}
+.reflect label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.reflect label .rn{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
+.reflect textarea{width:100%;min-height:90px;font:inherit;font-size:13px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;resize:vertical;background:#fff;color:var(--text)}
+.saved{font-size:11px;color:var(--hint);margin-top:3px}
+.done-btn{margin-top:14px;font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.done-btn:disabled{background:var(--hint);cursor:not-allowed}
+.done-hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+.final{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:1.1rem 1.2rem;margin-top:1.5rem}
+.final h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;color:var(--navy);margin-bottom:6px}
+.final p{font-size:13.5px;margin:6px 0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy)}
+.btn.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.danger{background:#fff;color:var(--danger-text);border-color:var(--danger-border)}
+.export-msg{font-size:12.5px;margin-top:8px}
+footer{text-align:center;font-size:11px;color:var(--hint);margin-top:2.5rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.ident{grid-template-columns:1fr}.sec-time{display:none}}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-logo">BD</div>
+      <div>
+        <div class="header-title">Data Management</div>
+        <div class="header-sub">ENSIAS · BI&amp;A · 2026-2027</div>
+      </div>
+    </div>
+    <span class="header-badge">Lab 2 / 6</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="lab-hero">
+    <div class="lab-tag">Semaine 2 · Séance B · Metadata management</div>
+    <h1 class="lab-title">Lab 2 — Data catalog, business glossary, classification et data lineage</h1>
+    <p class="lab-desc">Charger la base de la Banque Tamesna (fictive) dans un data catalog, relier le business glossary aux colonnes, classifier, nommer les owners, puis décider d'un changement à partir de son impact analysis.</p>
+    <div class="lab-meta">
+      <span class="meta-chip"><i class="ti ti-clock" aria-hidden="true"></i>40 min en séance, fin à la maison</span>
+      <span class="meta-chip"><i class="ti ti-building-bank" aria-hidden="true"></i>Banque Tamesna (fictive)</span>
+      <span class="meta-chip"><i class="ti ti-book-2" aria-hidden="true"></i>OpenMetadata 2.1.1</span>
+      <span class="meta-chip"><i class="ti ti-cpu" aria-hidden="true"></i>Codespace 4 cœurs</span>
+    </div>
+  </div>
+
+  <div class="ident">
+    <div>
+      <label for="nom">Nom(s) et prénom(s)</label>
+      <input id="nom" type="text" placeholder="Ex. : Salma Bennani" autocomplete="name">
+    </div>
+    <input type="hidden" id="filiere" value="BI&amp;A">
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label" id="plabel">0 / 6 sections terminées</div>
+  </div>
+
+  <div class="note info intro-note"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Les sections se débloquent dans l'ordre. Chaque section se termine par une question de validation, puis le bouton « Section terminée » débloque la suivante. Les questions de réflexion (encadrées en jaune) sont <strong>notées</strong> : vos réponses sont enregistrées automatiquement dans ce navigateur et envoyées à l'enseignant à la fin du lab.</div></div>
+
+
+  <!-- ============ SECTION 0 ============ -->
+  <section class="section" data-sec="0">
+    <button class="sec-head" type="button"><span class="sec-num">0</span><span class="sec-title">Démarrer OpenMetadata</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>15 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : disposer de votre propre data catalog, vide, relié à la base de la Banque Tamesna.<br><strong>Finalité</strong> : un data catalog est un outil partagé ; ici, chacun a le sien pour pouvoir décider seul, sans gêner les autres.<br><strong>Décision servie</strong> : aucune encore : les étapes 1 et 2 se lancent <strong>quand l'enseignant le demande</strong>, juste avant le point de contrôle, car le premier démarrage dure plusieurs minutes.</div></div>
+<h3>1. Créer le Codespace</h3>
+<ol>
+<li>Ouvrez <a href="https://github.com/yasseralami/DATAGOVERNANCE" target="_blank" rel="noopener">le dépôt du cours</a>, puis <em>Code → Codespaces → New with options</em>.</li>
+<li>Choisissez la configuration « Data Management — OpenMetadata (Labs 2 et 3) » et une machine de <strong>4 cœurs</strong>. La configuration par défaut du dépôt ne contient pas Docker : elle ne convient pas à ce lab.</li>
+<li>Si vous avez déjà créé ce Codespace, rouvrez-le depuis <em>github.com/codespaces</em> au lieu d'en créer un autre.</li>
+</ol>
+<h3>2. Démarrer les conteneurs</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>bash openmetadata/demarrer.sh</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir, à la fin, une ligne qui commence par « OpenMetadata est prêt après » suivie d'une durée en secondes. <strong>Notez cette durée</strong> (question R1). Au test de l'enseignant : 337 s au premier démarrage, environ 62 s aux suivants.</span></div>
+<div class="note warn"><i class="ti ti-refresh" aria-hidden="true"></i><div>Cette commande est à relancer <strong>après chaque réouverture</strong> du Codespace. Un Codespace s'arrête seul après 30 minutes sans activité.</div></div>
+<h3>3. Ouvrir l'interface</h3>
+<p>Onglet <em>Ports</em> du Codespace : ouvrez le port <strong>8585</strong> dans le navigateur, sans changer sa visibilité (il reste privé). Connectez-vous avec le compte administrateur par défaut, indiqué dans la <a href="https://docs.open-metadata.org/v2.1.x/quick-start/local-docker-deployment" target="_blank" rel="noopener">documentation du démarrage rapide</a> (version 2.1.x). Vous pouvez passer l'interface en français avec le sélecteur de langue : les chemins de menus de cet énoncé sont ceux de l'interface en français.</p>
+<h3>4. Préparer l'outil d'ingestion (une seule fois)</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>python -m venv ~/om-venv
+source ~/om-venv/bin/activate
+pip install &quot;openmetadata-ingestion[postgres]==2.1.1.0&quot;</code></pre></div>
+<p>Le numéro de version du paquet (2.1.1.0) suit celui du serveur (2.1.1) : un outil d'ingestion d'une autre version peut être refusé par le serveur.</p>
+<h3>5. Donner un jeton à l'outil d'ingestion</h3>
+<p>L'outil d'ingestion écrit dans le catalogue au nom d'un agent. Dans l'interface : <em>Paramètres → Agents Numériques</em>, ouvrez <strong><code class="i">ingestion-bot</code></strong> et copiez son jeton avec l'icône de copie. Puis, dans le terminal :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>source ~/om-venv/bin/activate
+source openmetadata/jeton.sh</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir « Jeton accepté par OpenMetadata ». Le jeton collé ne s'affiche pas : c'est voulu.</span></div>
+<div class="note warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div>La page liste <strong>plusieurs agents</strong>. Le jeton d'un autre agent (par exemple <code class="i">lineage-bot</code>) est accepté par cette commande, mais cet agent n'a pas le droit de créer une table dans le catalogue : l'ingestion échouera. Prenez bien <code class="i">ingestion-bot</code>. Ces deux commandes sont à refaire dans chaque nouveau terminal. Un jeton est un secret : ne le collez ni dans vos réponses ni dans un fichier.</div></div>
+<div class="reflect"><label for="github"><span class="rn">Info</span>Votre identifiant GitHub</label><textarea id="github" data-label="Identifiant GitHub" style="min-height:44px"></textarea><div class="saved"></div></div>
+<div class="note info"><i class="ti ti-lifebuoy" aria-hidden="true"></i><div><strong>Plan de repli</strong>. Si OpenMetadata ne démarre pas dans votre Codespace après deux essais : (1) suivez le lab en binôme sur l'instance d'un voisin et rédigez vos propres réponses ; (2) sur un poste personnel avec Docker (au moins 6 Gio alloués à Docker), clonez le dépôt et lancez la même commande ; (3) en dernier recours, l'enseignant fait la démonstration et fournit trois fichiers de secours (classification, glossaire, schéma annoté). Pour les charger dans une instance : créez d'abord l'équipe propriétaire, la classification et le glossaire, vides et avec les mêmes noms, puis importez les trois fichiers dans cet ordre : classification, glossaire, schéma (menu « ⋮ » de chaque page).</div></div>
+<div class="quiz" data-q="q0" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Pourquoi prendre le jeton de <code class="i">ingestion-bot</code>, et pas celui d'un autre agent ?</p><button class="opt" type="button" data-v="a">Parce que les autres agents n'ont pas de jeton.</button><button class="opt" type="button" data-v="b">Parce que c'est le seul jeton que la commande <code class="i">jeton.sh</code> accepte.</button><button class="opt" type="button" data-v="c">Parce que chaque agent a ses droits : celui-ci peut créer et supprimer des actifs dans le catalogue.</button><div class="fb" data-ok="Exact : un jeton identifie un agent, et les droits dépendent de l'agent. C'est déjà une règle d'accès (semaine 3)." data-ko="Non : tous les agents ont un jeton, et la commande les accepte tous. Ce qui change, ce sont les droits de l'agent dans le catalogue."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" data-sec="1">
+    <button class="sec-head" type="button"><span class="sec-num">1</span><span class="sec-title">Ingérer la base et délimiter le périmètre</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>15 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : charger dans le catalogue les technical metadata de la base <code class="i">tamesna_lab</code> : schémas, tables, colonnes, types, commentaires.<br><strong>Finalité</strong> : comparer ce que la banque <em>a déclaré</em> (le data inventory du Lab 1 : 12 tables, 54 colonnes) et ce que la base <em>contient</em>.<br><strong>Décision servie</strong> : quels schémas entrent dans le catalogue, et que faire d'une colonne que personne n'a décrite.</div></div>
+<h3>1. Lire le périmètre avant de lancer</h3>
+<p>Ouvrez <code class="i">openmetadata/ingestion_tamesna.yaml</code> et lisez le bloc <code class="i">schemaFilterPattern</code> : seuls les schémas <code class="i">core</code>, <code class="i">crm</code>, <code class="i">credit</code>, <code class="i">ref</code> sont retenus. Au test de l'enseignant, la même ingestion <strong>sans ce filtre</strong> a chargé 83 tables et vues : les 12 de la banque, 69 objets techniques de <code class="i">information_schema</code> et 2 vues de <code class="i">public</code>.</p>
+<h3>2. Lancer l'ingestion</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>metadata ingest -c openmetadata/ingestion_tamesna.yaml</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir un résumé en fin de sortie, avec des lignes <code class="i">Errors</code> et <code class="i">Processed records</code>. Relevez-les (question R1).</span></div>
+<div class="note warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div>Ne vous fiez pas à la ligne « Workflow Success % ». Au test de l'enseignant, une ingestion faite avec le jeton d'un mauvais agent a affiché 100 % alors qu'aucune table n'avait été chargée : la sortie contenait « 8 Errors » et « Processed records: 0 ». Ce qui compte : zéro erreur, et des enregistrements traités.</div></div>
+<h3>3. Compter des deux côtés</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>docker exec -i tamesna_db psql -U postgres -d tamesna_lab &lt;&lt;&#x27;SQL&#x27;
+SELECT table_schema, count(*) AS nb_tables FROM information_schema.tables
+ WHERE table_schema IN (&#x27;core&#x27;,&#x27;crm&#x27;,&#x27;credit&#x27;,&#x27;ref&#x27;) GROUP BY 1 ORDER BY 1;
+SELECT count(*) AS nb_colonnes FROM information_schema.columns
+ WHERE table_schema IN (&#x27;core&#x27;,&#x27;crm&#x27;,&#x27;credit&#x27;,&#x27;ref&#x27;);
+SQL</code></pre></div>
+<p>Dans l'interface, cherchez le service <code class="i">banque_tamesna</code> (barre de recherche), puis descendez : base <code class="i">tamesna_lab</code>, schémas, tables. Comparez le nombre de tables de chaque schéma avec le résultat de la requête.</p>
+<h3>4. Chercher ce qui n'est pas décrit</h3>
+<p>Ouvrez la table <code class="i">core.clients</code>, onglet « Colonnes ». Les descriptions affichées viennent des commentaires écrits dans la base (<code class="i">COMMENT ON COLUMN</code>). Repérez les colonnes <strong>sans description</strong>, puis regardez ce qu'elles contiennent :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>docker exec -i tamesna_db psql -U postgres -d tamesna_lab &lt;&lt;&#x27;SQL&#x27;
+SELECT count(DISTINCT ville) AS villes_saisies FROM core.clients;
+SELECT count(*) AS villes_du_referentiel FROM ref.villes;
+SELECT id_client, ville, code_pays_residence, date_maj FROM core.clients WHERE id_client = &#x27;CLT-7Q4K2&#x27;;
+SQL</code></pre></div>
+<div class="reflect"><label for="r1"><span class="rn">R1</span>Donnez : la durée affichée par <code class="i">demarrer.sh</code> ; les lignes <code class="i">Errors</code> et <code class="i">Processed records</code> de votre ingestion ; le nombre de tables par schéma, côté base et côté catalogue. Puis répondez : pourquoi le data office ne veut-il pas des 83 objets dans le catalogue, alors qu'ils existent bien dans la base ?</label><textarea id="r1" data-label="R1 — Votre mesure : démarrage, ingestion, périmètre"></textarea><div class="saved"></div></div>
+<div class="reflect"><label for="r2"><span class="rn">R2</span>Quelles colonnes de <code class="i">core.clients</code> n'ont pas de description ? Choisissez-en une : proposez sa description en une phrase, en vous appuyant sur les résultats des requêtes, et dites qui doit la valider avant qu'elle soit publiée dans le catalogue, et pourquoi pas vous.</label><textarea id="r2" data-label="R2 — Colonnes non décrites"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q1" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Le data inventory du Lab 1 déclarait 54 colonnes ; la base en contient 61. Que montre cet écart ?</p><button class="opt" type="button" data-v="a">Que l'ingestion a créé 7 colonnes par erreur.</button><button class="opt" type="button" data-v="b">Que 7 colonnes existent dans la base sans avoir été déclarées ni décrites : le catalogue les révèle, il ne les explique pas.</button><button class="opt" type="button" data-v="c">Que le data inventory du Lab 1 comptait mal les colonnes.</button><div class="fb" data-ok="Exact : l'ingestion lit la base telle qu'elle est. Décrire ces colonnes et leur trouver un owner reste un travail humain." data-ko="Non : l'ingestion ne crée rien dans la base, et le data inventory était juste pour ce qui avait été déclaré. Sept colonnes n'avaient jamais été déclarées."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" data-sec="2">
+    <button class="sec-head" type="button"><span class="sec-num">2</span><span class="sec-title">Relier le business glossary aux colonnes</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>15 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : créer un business glossary et relier trois termes du Lab 1 à des colonnes.<br><strong>Finalité</strong> : une définition qui reste dans un document n'est lue par personne ; reliée à la colonne, elle s'affiche là où l'analyste cherche la donnée.<br><strong>Décision servie</strong> : quelle colonne porte un terme quand plusieurs systèmes en gardent une copie.</div></div>
+<h3>1. Créer le glossaire et les termes</h3>
+<p><em>Gouverner → Glossaire</em> : créez le glossaire <strong>Glossaire Banque Tamesna</strong>, puis trois termes, avec vos définitions du Lab 1 (question R6 du Lab 1) ou des définitions réécrites aujourd'hui :</p>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Terme</th><th>Colonne à relier</th></tr></thead><tbody><tr><td>Client</td><td><code class="i">core.clients.id_client</code></td></tr><tr><td>Revenu mensuel déclaré</td><td><code class="i">credit.demandes.revenu_mensuel_declare</code></td></tr><tr><td>Adresse de correspondance</td><td>à décider (question R3)</td></tr></tbody></table></div>
+<p>Rappel (Lab 1 et diapositive 2.2) : une définition métier ne cite ni table ni colonne, et elle permet de trancher un cas limite.</p>
+<h3>2. Relier un terme à une colonne</h3>
+<p>Ouvrez la table, onglet « Colonnes » : sur la ligne de la colonne, ajoutez le terme dans la cellule des termes du glossaire. Faites-le pour les deux premiers termes. Revenez ensuite sur la page du terme « Client », onglet « Actifs ».</p>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir, sur la page du terme, la liste des actifs qui le portent. Comptez-les (question R3).</span></div>
+<h3>3. Décider pour le troisième terme</h3>
+<p>L'adresse du client existe dans trois colonnes : <code class="i">core.clients.adresse</code>, <code class="i">crm.contacts.adresse</code>, <code class="i">credit.demandes.adresse_emprunteur</code>. Comparez-les pour le client suivi :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>docker exec -i tamesna_db psql -U postgres -d tamesna_lab &lt;&lt;&#x27;SQL&#x27;
+SELECT &#x27;core&#x27; AS systeme, adresse FROM core.clients WHERE id_client = &#x27;CLT-7Q4K2&#x27;
+UNION ALL SELECT &#x27;crm&#x27;, adresse FROM crm.contacts WHERE id_contact = &#x27;CTC-H83PX&#x27;
+UNION ALL SELECT &#x27;credit&#x27;, adresse_emprunteur FROM credit.demandes WHERE id_demande = &#x27;DMD-W5R8T&#x27;;
+SQL</code></pre></div>
+<p>Reliez le terme « Adresse de correspondance » à la colonne ou aux colonnes de votre choix.</p>
+<div class="reflect"><label for="r3"><span class="rn">R3</span>Combien d'actifs la page du terme « Client » affiche-t-elle après l'avoir relié à une seule colonne, et lesquels ? Puis : à quelle(s) colonne(s) avez-vous relié « Adresse de correspondance », et pourquoi pas aux autres ? Appuyez-vous sur les trois valeurs obtenues.</label><textarea id="r3" data-label="R3 — Glossaire relié aux colonnes"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q2" data-answer="a"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Un analyste ouvre la colonne <code class="i">credit.demandes.revenu_mensuel_declare</code> dans le catalogue. Que lui apporte le terme relié ?</p><button class="opt" type="button" data-v="a">La définition métier validée par l'owner, à l'endroit où il cherche la donnée.</button><button class="opt" type="button" data-v="b">La garantie que les valeurs de la colonne sont justes.</button><button class="opt" type="button" data-v="c">Le type de la colonne et sa longueur.</button><div class="fb" data-ok="Exact : le terme apporte le sens et celui qui en répond. La justesse des valeurs relève de la data quality (semaines 4 et 5)." data-ko="Non : le type vient de l'ingestion (technical metadata), et un terme ne dit rien de la justesse des valeurs. Il apporte la définition métier et son owner."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" data-sec="3">
+    <button class="sec-head" type="button"><span class="sec-num">3</span><span class="sec-title">Classifier les colonnes et nommer les owners</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>15 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : poser un niveau de sensibilité sur huit colonnes, et attribuer un owner à chaque schéma.<br><strong>Finalité</strong> : la classification est une metadata : elle ne protège rien par elle-même, mais toutes les règles d'accès de la semaine 3 s'appuieront sur elle.<br><strong>Décision servie</strong> : quel niveau pour chaque colonne, et qui en répond.</div></div>
+<div class="note info"><i class="ti ti-home" aria-hidden="true"></i><div>Sections 3 à 5 : à faire chez vous, avant la séance de la semaine 3. Après une réouverture du Codespace : <code class="i">bash openmetadata/demarrer.sh</code>, puis les deux commandes du jeton (section 0, étape 5).</div></div>
+<h3>1. Deux classifications</h3>
+<p><em>Gouverner → Classification</em>. La classification <strong>PII</strong> est livrée avec l'outil (tags <code class="i">Sensitive</code>, <code class="i">NonSensitive</code>, <code class="i">None</code>) : elle dit si la colonne identifie une personne. Créez une seconde classification, <strong>Sensibilite</strong>, propre à la banque, avec trois tags qui reprennent trois niveaux du cours (diapositive 3.2) :</p>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Tag à créer</th><th>Niveau du cours</th><th>Qui peut voir</th></tr></thead><tbody><tr><td><code class="i">Interne</code></td><td>Internal use only</td><td>les membres de la banque</td></tr><tr><td><code class="i">Confidentiel</code></td><td>Confidential</td><td>pas de partage externe sans accord de confidentialité</td></tr><tr><td><code class="i">Restreint</code></td><td>Restricted confidential</td><td>certains rôles seulement, selon le besoin d'en connaître</td></tr></tbody></table></div>
+<h3>2. Classer huit colonnes</h3>
+<p>Sur la ligne de chaque colonne (onglet « Colonnes » de la table), ajoutez un tag PII et un tag de sensibilité. La liste de choix affiche le nom du tag sans celui de sa classification. Copiez ensuite ce modèle dans la question R4 :</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>table.colonne | tag PII (Sensitive, NonSensitive ou None) | niveau (Interne, Confidentiel ou Restreint)
+core.clients.cin | … | …
+core.clients.date_naissance | … | …
+core.clients.telephone | … | …
+core.clients.code_agence | … | …
+core.comptes.solde | … | …
+core.comptes.rib | … | …
+credit.demandes.revenu_mensuel_declare | … | …
+credit.assurance_emprunteur.questionnaire_sante | … | …</code></pre></div>
+<h3>3. Nommer les owners</h3>
+<p>Dans OpenMetadata, une équipe ne peut posséder un actif que si elle est de type <strong>Group</strong>. <em>Paramètres → Gestion des Équipes et Utilisateurs → Équipes</em> : créez les quatre équipes ci-dessous (type Group), puis attribuez chacune comme propriétaire des tables de son schéma (champ « Propriétaires » en haut de la page de la table). Faites-le <strong>table par table</strong>, pas sur le schéma : un propriétaire posé sur le schéma serait hérité par toute table qui n'en a pas.</p>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Équipe (nom)</th><th>Direction</th><th>Tables</th></tr></thead><tbody><tr><td><code class="i">direction_operations</code></td><td>Direction des opérations</td><td>schéma core</td></tr><tr><td><code class="i">direction_commerciale</code></td><td>Direction commerciale</td><td>schéma crm</td></tr><tr><td><code class="i">direction_risques</code></td><td>Direction des risques</td><td>schéma credit</td></tr><tr><td><code class="i">data_office</code></td><td>Data office</td><td>schéma ref</td></tr></tbody></table></div>
+<p>Ces quatre owners sont ceux que le comité de data governance a fixés (Lab 1). Retournez ensuite sur <em>Gouverner → Classification</em>, classification PII : la colonne « Utilisation » indique combien de fois chaque tag est posé.</p>
+<div class="reflect"><label for="r4"><span class="rn">R4</span>Votre classement des huit colonnes (modèle ci-dessus). Justifiez en deux lignes chacune les deux colonnes sur lesquelles vous avez le plus hésité.</label><textarea id="r4" data-label="R4 — Classification de huit colonnes"></textarea><div class="saved"></div></div>
+<div class="reflect"><label for="r5"><span class="rn">R5</span>Relevez la valeur de « Utilisation » du tag <code class="i">Sensitive</code> et comparez-la au nombre de colonnes que vous avez classées ainsi. Puis : la table <code class="i">ref.agences</code> a pour owner le data office, alors que les agences relèvent de la Direction des opérations. Qui devrait répondre du libellé d'une agence ? Tranchez en deux lignes.</label><textarea id="r5" data-label="R5 — Votre mesure : tags posés, et un owner discuté"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q3" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Vous avez posé le tag <code class="i">Restreint</code> sur <code class="i">questionnaire_sante</code>. Qu'est-ce qui change pour un utilisateur de la base ?</p><button class="opt" type="button" data-v="a">Il ne peut plus lire la colonne dans PostgreSQL.</button><button class="opt" type="button" data-v="b">La colonne est masquée dans le catalogue.</button><button class="opt" type="button" data-v="c">Rien dans la base : le tag est une metadata. Il faudra une règle d'accès qui s'appuie sur lui (semaine 3).</button><div class="fb" data-ok="Exact : classifier, c'est décider et documenter. Protéger, c'est appliquer une règle : ce sera le Lab 3." data-ko="Non : un tag du catalogue ne modifie ni la base ni ses droits. Il documente une décision, que les règles d'accès de la semaine 3 appliqueront."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="section" data-sec="4">
+    <button class="sec-head" type="button"><span class="sec-num">4</span><span class="sec-title">Data lineage : saisi, puis extrait des requêtes</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>20 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : faire apparaître dans le catalogue d'où vient une table : une fois en saisissant le lien, une fois en laissant l'outil le lire dans les requêtes.<br><strong>Finalité</strong> : le lineage est la carte qui sert à l'impact analysis de la section 5 ; une carte incomplète donne une analyse fausse.<br><strong>Décision servie</strong> : à quel lineage se fier, et que faire de ce que l'outil ne voit pas.</div></div>
+<h3>1. Un lien que l'outil ne peut pas voir : le saisir</h3>
+<p>Le service crédit l'affirme : au dépôt d'une demande, son logiciel <strong>recopie le nom et l'adresse</strong> du client depuis le cœur bancaire (c'est pourquoi la demande <code class="i">DMD-W5R8T</code> garde l'ancienne adresse). Cette copie est faite par une application, pas par une requête SQL de la base : aucune extraction automatique ne la trouvera.</p>
+<p>Ouvrez <code class="i">credit.demandes</code>, onglet « Lignage ». Ouvrez le menu « ⋮ » de la boîte de la table (un clic sur la boîte elle-même ouvre seulement le panneau d'information) et ajoutez <code class="i">core.clients</code> <strong>en amont</strong>.</p>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir une flèche de <code class="i">clients</code> vers <code class="i">demandes</code>.</span></div>
+<h3>2. Un lien que l'outil peut voir : créer une table dérivée</h3>
+<p>La Direction des risques suit le nombre et le montant des demandes de crédit par agence. Créez cet indicateur :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>docker exec -i tamesna_db psql -U postgres -d tamesna_lab &lt;&lt;&#x27;SQL&#x27;
+DROP TABLE IF EXISTS credit.demandes_par_agence;
+CREATE TABLE credit.demandes_par_agence AS
+SELECT c.code_agence, count(*) AS nb_demandes, sum(d.montant_demande) AS montant_total
+  FROM credit.demandes d JOIN core.clients c ON c.id_client = d.id_client
+ GROUP BY c.code_agence;
+SELECT count(*) AS nb_agences, sum(nb_demandes) AS nb_demandes FROM credit.demandes_par_agence;
+SELECT count(*) AS total, count(id_client) AS avec_client FROM credit.demandes;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir le nombre d'agences de l'indicateur et le nombre de demandes qu'il compte, puis le nombre total de demandes de la table d'origine. Relevez ces valeurs (question R6).</span></div>
+<h3>3. Extraire le lineage</h3>
+<p>PostgreSQL garde la trace des requêtes exécutées (extension <code class="i">pg_stat_statements</code>). On charge d'abord la nouvelle table dans le catalogue, puis on demande à l'outil de lire ces requêtes :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>metadata ingest -c openmetadata/ingestion_tamesna.yaml
+metadata ingest -c openmetadata/lineage_tamesna.yaml</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir deux résumés sans erreur. Dans l'interface, l'onglet « Lignage » de <code class="i">credit.demandes_par_agence</code> doit montrer ses tables amont, sans que vous ayez rien tracé.</span></div>
+<h3>4. Descendre au niveau des colonnes</h3>
+<p>Sur le graphe, le sélecteur « COUCHES » (en bas à gauche) est réglé sur « Niveau d'actif de données », c'est-à-dire les tables. Choisissez le niveau des colonnes et regardez quelles colonnes de <code class="i">demandes_par_agence</code> sont reliées à une colonne amont.</p>
+<div class="reflect"><label for="r6"><span class="rn">R6</span>Donnez : le nombre d'agences et de demandes de l'indicateur, le nombre total de demandes, et les tables amont affichées. Puis expliquez : (a) pourquoi l'indicateur ne compte pas toutes les demandes, et qui doit le savoir ; (b) une des trois colonnes de l'indicateur n'a aucun lien au niveau des colonnes : laquelle, et ne dépend-elle vraiment de rien ?</label><textarea id="r6" data-label="R6 — Lineage extrait : ce qu'il montre, ce qu'il ne montre pas"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q4" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Le lien <code class="i">core.clients → credit.demandes</code> a été saisi, le lien vers <code class="i">demandes_par_agence</code> a été extrait. Lequel faut-il croire ?</p><button class="opt" type="button" data-v="a">Le lien extrait seulement : un lien saisi est une opinion.</button><button class="opt" type="button" data-v="b">Les deux, pour ce qu'ils sont : l'extrait prouve qu'une requête a été exécutée ; le saisi décrit un flux que la base ne voit pas, et vaut ce que vaut sa source.</button><button class="opt" type="button" data-v="c">Le lien saisi seulement : il a été validé par un humain.</button><div class="fb" data-ok="Exact : le lien extrait montre ce qui a été exécuté (<em>as implemented</em>, diapositive 4.3) ; le lien saisi est une déclaration. Un catalogue garde les deux et dit d'où vient chacun." data-ko="Non : aucun des deux ne suffit. L'extraction ne voit que les requêtes de la base ; la saisie couvre le reste, à condition de savoir qui l'a déclarée."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 ============ -->
+  <section class="section" data-sec="5">
+    <button class="sec-head" type="button"><span class="sec-num">5</span><span class="sec-title">Décider : impact analysis d'un changement</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>20 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : dire, avant un changement, quels actifs en aval il touche et qui doit être prévenu.<br><strong>Finalité</strong> : c'est l'usage du lineage qui évite un incident : on consulte la carte avant de modifier, pas après.<br><strong>Décision servie</strong> : autoriser ou non le changement, et nommer l'owner d'un actif qui n'en a pas.</div></div>
+<h3>La situation</h3>
+<p>La Direction des opérations annonce pour lundi un changement dans le cœur bancaire : les codes d'agence de <code class="i">core.clients.code_agence</code> seront remplacés par de nouveaux codes numériques (<code class="i">AG-RBT</code> deviendra un nombre). Elle affirme que « cela ne concerne que le cœur bancaire ».</p>
+<h3>À faire</h3>
+<ol>
+<li>Ouvrez <code class="i">core.clients</code>, onglet « Lignage », et basculez de « Lignage » vers « <strong>Analyse d'impact</strong> » (en haut à droite du graphe). Lisez l'onglet des actifs en aval : nom, profondeur du nœud, propriétaires.</li>
+<li>Repérez l'actif en aval qui n'a pas de propriétaire.</li>
+<li>Décidez, en copiant ce modèle dans la question R7.</li>
+</ol>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>1. Actifs en aval de core.clients (nom, profondeur du nœud, propriétaire) :
+2. Owner proposé pour credit.demandes_par_agence :
+3. Le changement peut-il être fait lundi ? (oui, non, à quelle condition)
+4. Justification (trois lignes) :</code></pre></div>
+<div class="reflect"><label for="r7"><span class="rn">R7</span>Votre décision (modèle ci-dessus) : actifs en aval, owner proposé pour <code class="i">credit.demandes_par_agence</code>, feu vert ou non pour lundi, et justification en trois lignes.</label><textarea id="r7" data-label="R7 — Décision : impact analysis du changement de code d'agence"></textarea><div class="saved"></div></div>
+<h3>Garder votre travail</h3>
+<p>Votre catalogue vit dans ce Codespace : il disparaît avec lui. Exportez trois fichiers CSV, par le menu « ⋮ » de chaque page : la classification <code class="i">Sensibilite</code>, le glossaire, et le schéma <code class="i">core</code> (page du schéma). Ouvrez le fichier du glossaire et celui du schéma : cherchez dans lequel se trouve le lien entre le terme « Client » et sa colonne. Gardez ces fichiers : ils servent à la brique B1 et au Lab 3.</p>
+<div class="reflect"><label for="r8"><span class="rn">R8</span>Synthèse. Votre lineage et vos owners figurent-ils dans les fichiers exportés ? Dites ce qui manque, puis, en cinq lignes au plus : dans une banque réelle, qu'est-ce qui ferait que ce catalogue soit encore juste dans six mois ?</label><textarea id="r8" data-label="R8 — Synthèse : faire vivre le catalogue"></textarea><div class="saved"></div></div>
+<h3>Arrêter</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>bash openmetadata/arreter.sh</code></pre></div>
+<div class="note warn"><i class="ti ti-power" aria-hidden="true"></i><div>Puis arrêtez le Codespace : <em>github.com/codespaces → ⋯ → Stop codespace</em>. Une machine de 4 cœurs allumée consomme votre quota deux fois plus vite qu'une machine de 2 cœurs. <strong>Ne supprimez pas</strong> ce Codespace : il sert encore au Lab 3.</div></div>
+<div class="note warn"><i class="ti ti-send" aria-hidden="true"></i><div>Cliquez sur <strong>Envoyer à l'enseignant</strong> (en bas de la page) une première fois en fin de séance, puis une seconde fois quand les sections 4 et 5 sont terminées. Gardez une copie avec <strong>Télécharger une copie</strong>.</div></div>
+<div class="quiz" data-q="q5" data-answer="a"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">L'analyse d'impact n'affiche aucun actif en aval d'une table. Peut-on la modifier sans prévenir personne ?</p><button class="opt" type="button" data-v="a">Non : elle n'affiche que le lineage connu du catalogue. Un export vers un tableur ou une application ne s'y trouve pas si personne ne l'a déclaré.</button><button class="opt" type="button" data-v="b">Oui : le catalogue connaît tous les usages de la table.</button><button class="opt" type="button" data-v="c">Oui, à condition que la table ait un owner.</button><div class="fb" data-ok="Exact : l'absence de lien n'est pas la preuve d'une absence d'usage. L'analyse vaut ce que vaut la carte." data-ko="Non : le catalogue ne connaît que les liens extraits ou saisis. Un usage non déclaré reste invisible."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+  <!-- ============ RENDU ============ -->
+  <div class="final">
+    <h2>Rendre votre travail</h2>
+    <p>Cliquez sur <strong>Envoyer à l'enseignant</strong> en fin de séance, puis de nouveau quand les sections 3 à 5 sont terminées : votre identifiant GitHub, vos réponses R1 à R8 et vos résultats aux questions de validation sont transmis. Seul le dernier envoi compte.</p>
+    <p style="font-size:12.5px;color:var(--muted)">Vos réponses sont enregistrées dans ce navigateur uniquement. Si vous changez de poste ou videz les données du navigateur, elles seront perdues : envoyez avant de fermer.</p>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="send"><i class="ti ti-send" aria-hidden="true"></i>Envoyer à l'enseignant</button>
+      <button class="btn ghost" type="button" id="export"><i class="ti ti-download" aria-hidden="true"></i>Télécharger une copie</button>
+      <button class="btn danger" type="button" id="reset"><i class="ti ti-trash" aria-hidden="true"></i>Effacer mes réponses</button>
+    </div>
+    <div class="export-msg" id="exportmsg" role="status"></div>
+  </div>
+
+  <div class="note info" style="margin-top:1.25rem"><i class="ti ti-lifebuoy" aria-hidden="true"></i><div>
+    <strong>En cas de problème</strong>
+    <ul style="margin:6px 0 0 18px">
+      <li>« Démarrage impossible : Docker ne répond pas » : le Codespace a été créé avec la configuration par défaut. Recréez-le par <em>New with options</em>, configuration OpenMetadata.</li>
+      <li><code class="i">metadata: command not found</code> : l'environnement n'est pas activé dans ce terminal. Lancez <code class="i">source ~/om-venv/bin/activate</code> ; s'il n'existe pas, refaites l'étape 4 de la section 0.</li>
+      <li>L'ingestion affiche des erreurs « not allowed » ou 403 : le jeton est celui d'un autre agent. Reprenez celui de <code class="i">ingestion-bot</code> et relancez <code class="i">source openmetadata/jeton.sh</code>.</li>
+      <li>« OpenMetadata ne répond pas » après une réouverture : relancez <code class="i">bash openmetadata/demarrer.sh</code> et attendez la ligne « OpenMetadata est prêt ».</li>
+      <li>Une équipe n'apparaît pas dans le choix du propriétaire : elle n'existe pas dans votre instance, ou elle n'est pas de type Group.</li>
+      <li>Vos réponses disparaissent après fermeture : la navigation privée n'enregistre rien. Ouvrez la page dans une fenêtre normale.</li>
+      <li>« Envoi non configuré » ou échec de l'envoi : cliquez sur <strong>Télécharger une copie</strong> et remettez le fichier à l'enseignant.</li>
+    </ul>
+  </div></div>
+
+  <footer>ENSIAS · Data Management · BI&amp;A · 2026-2027</footer>
+</main>
+
+<script>
+(function(){
+  // Adresse du script Google fournie par l'enseignant (voir le guide enseignant)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwIGriq5SYt4FccF6Wh2qLGHvatUwBrD9V6FztLf00nsNja4cugPbmVPeUNeYM1wVoi/exec';
+  var TP = 'DM_LAB2';
+  var KEY = 'ensias-dm-lab2-v1';
+  var TOTAL = 6;
+  var state = {done:[], quiz:{}, text:{}, nom:'', filiere:''};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); state = Object.assign(state, p); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; } }
+  load();
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section:not(.bonus)'));
+  var bonus = document.querySelector('.section.bonus');
+
+  function isDone(i){ return state.done.indexOf(i) !== -1; }
+  function unlocked(i){ return i === 0 || isDone(i-1); }
+
+  function refresh(){
+    sections.forEach(function(sec, i){
+      sec.classList.toggle('done', isDone(i));
+      sec.classList.toggle('locked', !unlocked(i));
+      var st = sec.querySelector('.sec-status');
+      st.textContent = isDone(i) ? 'Terminée' : (unlocked(i) ? 'À faire' : 'Verrouillée');
+      sec.querySelector('.sec-head').setAttribute('aria-expanded', sec.classList.contains('open') ? 'true' : 'false');
+      var btn = sec.querySelector('.done-btn');
+      var quizzes = sec.querySelectorAll('.quiz');
+      var allAnswered = Array.prototype.every.call(quizzes, function(q){ return state.quiz[q.dataset.q]; });
+      if(btn){
+        btn.disabled = !allAnswered || isDone(i);
+        btn.innerHTML = isDone(i) ? '<i class="ti ti-circle-check" aria-hidden="true"></i>Section terminée' : '<i class="ti ti-check" aria-hidden="true"></i>Section terminée';
+        var hint = sec.querySelector('.done-hint');
+        if(hint) hint.style.display = (allAnswered || isDone(i)) ? 'none' : 'block';
+      }
+    });
+    var n = state.done.length;
+    document.getElementById('pfill').style.width = Math.round(n / TOTAL * 100) + '%';
+    document.getElementById('plabel').textContent = n + ' / ' + TOTAL + ' sections terminées';
+  }
+
+  function openSection(sec){
+    sections.concat(bonus ? [bonus] : []).forEach(function(s){ if(s !== sec) s.classList.remove('open'); });
+    sec.classList.add('open');
+    refresh();
+  }
+
+  sections.forEach(function(sec, i){
+    sec.querySelector('.sec-head').addEventListener('click', function(){
+      if(!unlocked(i)) return;
+      if(sec.classList.contains('open')){ sec.classList.remove('open'); refresh(); }
+      else { openSection(sec); }
+    });
+    var btn = sec.querySelector('.done-btn');
+    if(btn) btn.addEventListener('click', function(){
+      if(!isDone(i)) state.done.push(i);
+      save();
+      sec.classList.remove('open');
+      if(sections[i+1]){ openSection(sections[i+1]); sections[i+1].scrollIntoView({behavior:'smooth', block:'start'}); }
+      refresh();
+    });
+  });
+  if(bonus) bonus.querySelector('.sec-head').addEventListener('click', function(){
+    if(bonus.classList.contains('open')) bonus.classList.remove('open'); else openSection(bonus);
+  });
+
+  // Questions de validation (réponse révélée après 3 s)
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var id = q.dataset.q, answer = q.dataset.answer, fb = q.querySelector('.fb');
+    var opts = q.querySelectorAll('.opt');
+    function reveal(choice, instant){
+      opts.forEach(function(o){ o.disabled = true; if(o.dataset.v === choice) o.classList.add('chosen'); });
+      function show(){
+        opts.forEach(function(o){ if(o.dataset.v === answer) o.classList.add('right'); else if(o.dataset.v === choice) o.classList.add('wrong'); });
+        var ok = choice === answer;
+        fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+        fb.textContent = ok ? fb.dataset.ok : fb.dataset.ko;
+        refresh();
+      }
+      if(instant) show();
+      else { fb.className = 'fb wait'; fb.textContent = 'Réponse enregistrée. Correction dans 3 secondes…'; setTimeout(show, 3000); }
+    }
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        if(state.quiz[id]) return;
+        state.quiz[id] = {choice:o.dataset.v, correct:o.dataset.v === answer};
+        save();
+        reveal(o.dataset.v, false);
+      });
+    });
+    if(state.quiz[id]) reveal(state.quiz[id].choice, true);
+  });
+
+  // Réponses écrites
+  document.querySelectorAll('.reflect textarea').forEach(function(t){
+    var info = t.parentNode.querySelector('.saved');
+    t.value = state.text[t.id] || '';
+    var timer;
+    t.addEventListener('input', function(){
+      state.text[t.id] = t.value;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ info.textContent = save() ? 'Enregistré dans ce navigateur' : 'Enregistrement impossible : pensez à exporter vos réponses'; }, 400);
+    });
+  });
+
+  // Identité
+  var nom = document.getElementById('nom'), fil = document.getElementById('filiere');
+  nom.value = state.nom || ''; fil.value = state.filiere || '';
+  nom.addEventListener('input', function(){ state.nom = nom.value; save(); });
+  fil.addEventListener('change', function(){ state.filiere = fil.value; save(); });
+
+  // Boutons Copier
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.closest('.cmd').querySelector('pre').innerText.trim();
+      function done(){ b.classList.add('ok'); b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copié'; setTimeout(function(){ b.classList.remove('ok'); b.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copier'; }, 1600); }
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+    });
+  });
+
+  // Envoi direct à l'enseignant (Google Sheets via Apps Script)
+  document.getElementById('send').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'envoyer.'; nom.focus(); return; }
+    if(ENDPOINT.indexOf('http') !== 0){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Envoi non configuré par l\'enseignant : utilisez « Télécharger une copie ».'; return; }
+    var qs = Object.keys(state.quiz);
+    var data = {tp:TP, date:new Date().toLocaleString('fr-FR'), nom:state.nom.trim(), filiere:state.filiere || '',
+      sections:state.done.length + ' / ' + TOTAL,
+      score:qs.filter(function(k){ return state.quiz[k].correct; }).length + ' / ' + qs.length};
+    document.querySelectorAll('.reflect textarea').forEach(function(t){ data[t.id.toUpperCase()] = (state.text[t.id] || '').trim(); });
+    var btn = this; btn.disabled = true;
+    msg.style.color = 'var(--muted)'; msg.textContent = 'Envoi en cours…';
+    fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+      .then(function(){ msg.style.color = 'var(--success-text)'; msg.textContent = 'Réponses envoyées le ' + data.date + '. Vous pouvez fermer la page.'; })
+      .catch(function(){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Échec de l\'envoi (connexion ?). Réessayez, ou téléchargez une copie et remettez-la à l\'enseignant.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  // Export
+  document.getElementById('export').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'exporter.'; nom.focus(); return; }
+    var qs = Object.keys(state.quiz).sort();
+    var score = qs.filter(function(k){ return state.quiz[k].correct; }).length;
+    var lines = ['# Lab 2 — Data catalog, business glossary, classification et data lineage', '',
+      '- **Nom(s)** : ' + state.nom, '- **Filière** : BI&A',
+      '- **Export** : ' + new Date().toLocaleString('fr-FR'),
+      '- **Sections terminées** : ' + state.done.length + ' / ' + TOTAL,
+      '- **Questions de validation** : ' + score + ' bonne(s) réponse(s) sur ' + qs.length + ' répondue(s)', '', '---', ''];
+    document.querySelectorAll('.reflect textarea').forEach(function(t){
+      lines.push('## ' + t.dataset.label, '', (state.text[t.id] || '').trim() || '_(pas de réponse)_', '');
+    });
+    var blob = new Blob([lines.join('\n')], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = TP + '_reponses_' + state.nom.trim().replace(/[^A-Za-z0-9À-ÿ]+/g, '_') + '.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    msg.style.color = 'var(--success-text)';
+    msg.textContent = 'Copie téléchargée sur votre ordinateur.';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('Effacer toutes vos réponses et votre progression ? Cette action est définitive.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+
+  // Ouvrir la première section non terminée
+  var first = sections.find(function(s, i){ return !isDone(i) && unlocked(i); });
+  if(first) first.classList.add('open');
+  refresh();
+})();
+</script>
+</body>
+</html>
