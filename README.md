@@ -41,7 +41,7 @@ Un Codespace allumé consomme votre quota gratuit, même sans activité. En fin 
 |---|---|
 | `labs/` | énoncés des labs (pages HTML) |
 | `donnees/` | tables de la Banque Tamesna en CSV, `schema.sql` et `charger.sh` |
-| `openmetadata/` | configuration d'OpenMetadata (labs 2 et 3), ajoutée avant le Lab 2 |
+| `openmetadata/` | configuration d'OpenMetadata (Lab 2) |
 | `.devcontainer/` | Codespace : Python 3.12 et PostgreSQL 17 |
 
 ## Règles
