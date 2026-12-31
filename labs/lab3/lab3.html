@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 — De la classification à la politique d'accès | ENSIAS 2026-2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy-dark:#141c4a;--gold:#E8B84B;--bg:#f4f6ff;--card:#fff;--border:#dde3f5;--text:#1a2040;--muted:#64748b;--hint:#94a3b8;--success-bg:#ecfdf5;--success-text:#065f46;--success-border:#6ee7b7;--danger-bg:#fef2f2;--danger-text:#991b1b;--danger-border:#fca5a5;--info-bg:#eff6ff;--info-text:#1e40af;--info-border:#93c5fd;--warn-bg:#fffbeb;--warn-text:#92400e;--warn-border:#fcd34d;--code-bg:#0f172a;--teal:#0f766e;--teal-bg:#e6f6f4}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+a{color:var(--info-text)}
+.site-header{background:var(--navy);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.header-left{display:flex;align-items:center;gap:10px}
+.header-logo{width:30px;height:30px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy)}
+.header-title{font-size:13px;font-weight:600;color:#fff}
+.header-sub{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.header-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--gold);color:var(--navy)}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.lab-hero{background:linear-gradient(135deg,var(--navy) 0%,#1a3068 100%);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.lab-hero::after{content:'3';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:'DM Serif Display',serif;font-size:120px;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
+.lab-tag{font-size:11px;font-weight:600;color:var(--gold);margin-bottom:.6rem}
+.lab-title{font-family:'DM Serif Display',serif;font-size:clamp(20px,4vw,28px);color:#fff;margin-bottom:.5rem;font-weight:400}
+.lab-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;max-width:580px;margin-bottom:1.1rem}
+.lab-meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.12)}
+.ident{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.25rem;display:grid;grid-template-columns:1fr 180px;gap:10px}
+.ident label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.ident input,.ident select{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+.progress-wrap{margin-bottom:1.25rem}
+.progress-bar{background:var(--border);border-radius:99px;height:6px;overflow:hidden;margin-bottom:4px}
+.progress-fill{height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .5s}
+.progress-label{font-size:11px;color:var(--muted);text-align:right}
+.intro-note{margin-bottom:1.25rem}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.section.locked{opacity:.55}
+.sec-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;width:100%;background:none;border:0;font:inherit;text-align:left;color:inherit}
+.sec-head:hover{background:var(--bg)}
+.section.locked .sec-head{cursor:not-allowed}
+.sec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--bg);color:var(--navy);border:1px solid var(--border)}
+.section.done .sec-num{background:var(--success-text);color:#fff;border-color:var(--success-text)}
+.section.open .sec-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sec-title{font-size:14px;font-weight:600;flex:1;line-height:1.35}
+.sec-time{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.sec-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--warn-bg);color:var(--warn-text)}
+.section.done .sec-status{background:var(--success-bg);color:var(--success-text)}
+.section.locked .sec-status{background:var(--bg);color:var(--hint)}
+.sec-body{display:none;padding:4px 18px 18px;border-top:1px solid var(--border)}
+.section.open .sec-body{display:block}
+.sec-body p{font-size:13.5px;margin:12px 0}
+.sec-body h3{font-size:13px;font-weight:700;color:var(--navy);margin:18px 0 6px}
+.sec-body ul,.sec-body ol{font-size:13.5px;margin:8px 0 8px 20px}
+.sec-body li{margin:3px 0}
+code.i{font-family:'DM Mono',monospace;font-size:12px;background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+.cmd{margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid #1e293b}
+.cmd-head{display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:6px 10px}
+.term{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.term.cs{background:#dbeafe;color:#1e3a8a}
+.term.cm{background:var(--gold);color:var(--navy)}
+.term.db{background:#ffedd5;color:#9a3412}
+.term.fi{background:#ede9fe;color:#4c1d95}
+details.note{display:block}details.note summary{cursor:pointer}
+[hidden]{display:none!important}
+table.t td code.i{white-space:nowrap}
+.cout{border-left:4px solid var(--teal,#0F766E)}
+.copy{font:inherit;font-size:11px;font-weight:600;color:#cbd5e1;background:transparent;border:1px solid #475569;border-radius:6px;padding:3px 9px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.copy:hover{color:#fff;border-color:#94a3b8}
+.copy.ok{color:#6ee7b7;border-color:#6ee7b7}
+.cmd pre{background:var(--code-bg);color:#e2e8f0;padding:12px 14px;overflow-x:auto;font-family:'DM Mono',monospace;font-size:12.5px;line-height:1.7;margin:0}
+.cmd pre .c{color:#64748b}
+.expect{font-size:12.5px;background:var(--teal-bg);color:var(--teal);border-radius:8px;padding:8px 12px;margin:-2px 0 12px;display:flex;gap:8px}
+.expect i{margin-top:2px}
+.note{font-size:13px;border-radius:10px;padding:10px 12px;margin:12px 0;display:flex;gap:9px;border:1px solid}
+.note i{font-size:17px;margin-top:1px}
+.note.info{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border)}
+.note.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.note.ok{background:var(--success-bg);color:var(--success-text);border-color:var(--success-border)}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--border);padding:6px 9px;text-align:left}
+table.t th{background:var(--bg);font-weight:600}
+.quiz{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin:16px 0}
+.quiz-tag{font-size:11px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.quiz .q{font-size:13.5px;font-weight:600;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:9px 12px;margin:6px 0;background:#fff;border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text)}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.chosen{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.right{background:var(--success-bg);border-color:var(--success-border)}
+.opt.wrong{background:var(--danger-bg);border-color:var(--danger-border)}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:8px;display:none;border-radius:9px;padding:9px 12px}
+.fb.wait{display:block;color:var(--muted);background:#fff;border:1px dashed var(--border)}
+.fb.ok{display:block;background:var(--success-bg);color:var(--success-text)}
+.fb.ko{display:block;background:var(--danger-bg);color:var(--danger-text)}
+.reflect{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:16px 0;background:#fffdf6}
+.reflect label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.reflect label .rn{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
+.reflect textarea{width:100%;min-height:90px;font:inherit;font-size:13px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;resize:vertical;background:#fff;color:var(--text)}
+.saved{font-size:11px;color:var(--hint);margin-top:3px}
+.done-btn{margin-top:14px;font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.done-btn:disabled{background:var(--hint);cursor:not-allowed}
+.done-hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+.final{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:1.1rem 1.2rem;margin-top:1.5rem}
+.final h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;color:var(--navy);margin-bottom:6px}
+.final p{font-size:13.5px;margin:6px 0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy)}
+.btn.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.danger{background:#fff;color:var(--danger-text);border-color:var(--danger-border)}
+.export-msg{font-size:12.5px;margin-top:8px}
+footer{text-align:center;font-size:11px;color:var(--hint);margin-top:2.5rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.ident{grid-template-columns:1fr}.sec-time{display:none}}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-logo">BD</div>
+      <div>
+        <div class="header-title">Data Management</div>
+        <div class="header-sub">ENSIAS · BI&amp;A · 2026-2027</div>
+      </div>
+    </div>
+    <span class="header-badge">Lab 3 / 6</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="lab-hero">
+    <div class="lab-tag">Semaine 3 · Séance B · Data security</div>
+    <h1 class="lab-title">Lab 3 — De la classification à la politique d'accès</h1>
+    <p class="lab-desc">Décider qui voit quoi dans la base de la Banque Tamesna (fictive), l'appliquer et le tester profil par profil, attaquer un fichier dit « anonyme », puis répondre à une demande d'effacement.</p>
+    <div class="lab-meta">
+      <span class="meta-chip"><i class="ti ti-clock" aria-hidden="true"></i>45 min en séance, fin à la maison</span>
+      <span class="meta-chip"><i class="ti ti-building-bank" aria-hidden="true"></i>Banque Tamesna (fictive)</span>
+      <span class="meta-chip"><i class="ti ti-database" aria-hidden="true"></i>PostgreSQL 17</span>
+      <span class="meta-chip"><i class="ti ti-cpu" aria-hidden="true"></i>Codespace par défaut, 2 cœurs</span>
+    </div>
+  </div>
+
+  <div class="ident">
+    <div>
+      <label for="nom">Nom(s) et prénom(s)</label>
+      <input id="nom" type="text" placeholder="Ex. : Salma Bennani" autocomplete="name">
+    </div>
+    <input type="hidden" id="filiere" value="BI&amp;A">
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label" id="plabel">0 / 5 sections terminées</div>
+  </div>
+
+  <div class="note info intro-note"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Les sections se débloquent dans l'ordre. Chaque section se termine par une question de validation, puis le bouton « Section terminée » débloque la suivante. Les questions de réflexion (encadrées en jaune) sont <strong>notées</strong> : vos réponses sont enregistrées automatiquement dans ce navigateur et envoyées à l'enseignant à la fin du lab.</div></div>
+
+
+  <!-- ============ SECTION 0 ============ -->
+  <section class="section" data-sec="0">
+    <button class="sec-head" type="button"><span class="sec-num">0</span><span class="sec-title">Démarrer, et retrouver votre classification</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>5 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : ouvrir la base de la Banque Tamesna et constater ce que vous pouvez y lire aujourd'hui.<br><strong>Finalité</strong> : dans cette base, tout est ouvert à celui qui se connecte. La classification du Lab 2 dit ce qui est sensible ; elle n'empêche encore personne de lire.<br><strong>Décision servie</strong> : aucune encore : on mesure la situation de départ.</div></div>
+<h3>1. Ouvrir le bon Codespace</h3>
+<p>Ce lab se fait dans le Codespace <strong>par défaut</strong> du cours (« Data Management — Banque Tamesna (fictive) », PostgreSQL), pas dans celui d'OpenMetadata. Rouvrez-le depuis <em>github.com/codespaces</em>, ou créez-le depuis <a href="https://github.com/yasseralami/DATAGOVERNANCE" target="_blank" rel="noopener">le dépôt du cours</a> (<em>Code → Codespaces → Create codespace on main</em> ; une machine de 2 cœurs suffit).</p>
+<h3>2. Constater</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS clients, count(DISTINCT code_agence) AS agences FROM core.clients;
+SELECT current_user, rolsuper AS superutilisateur FROM pg_roles WHERE rolname = current_user;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir le nombre de clients et d'agences, puis votre utilisateur et la valeur <code class="i">t</code> (vrai) : vous êtes superutilisateur.</span></div>
+<div class="note info"><i class="ti ti-terminal-2" aria-hidden="true"></i><div>Chaque bloc de ce lab ouvre une <strong>nouvelle session</strong> <code class="i">psql</code> et la ferme : vous repartez à chaque fois comme <code class="i">postgres</code>. Copiez le bloc entier, de <code class="i">psql</code> à <code class="i">SQL</code>.</div></div>
+<h3>3. Retrouver votre classification</h3>
+<p>Reprenez votre réponse R4 du Lab 2 (niveaux Interne, Confidentiel, Restreint). Si vous ne l'avez pas, reclassez maintenant <code class="i">cin</code>, <code class="i">date_naissance</code>, <code class="i">telephone</code> et <code class="i">code_agence</code> : une ligne chacune suffit.</p>
+<div class="reflect"><label for="github"><span class="rn">Info</span>Votre identifiant GitHub</label><textarea id="github" data-label="Identifiant GitHub" style="min-height:44px"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q0" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Pour vérifier que l'analyste ne voit pas les noms, un collègue lance la requête comme <code class="i">postgres</code>. Que vaut son test ?</p><button class="opt" type="button" data-v="a">Il est valable : la base applique les mêmes règles à tous.</button><button class="opt" type="button" data-v="b">Il ne vaut rien : un superutilisateur échappe aux contrôles d'accès. Il faut tester avec le rôle de l'analyste.</button><button class="opt" type="button" data-v="c">Il est valable si la requête est la même.</button><div class="fb" data-ok="Exact : on teste toujours avec le profil concerné. C'est ce que fera la section 2 avec SET ROLE." data-ko="Non : le superutilisateur passe outre les droits et les politiques de lignes. Son résultat ne dit rien de ce que voit l'analyste."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" data-sec="1">
+    <button class="sec-head" type="button"><span class="sec-num">1</span><span class="sec-title">Décider : la matrice d'accès de core.clients</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>15 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : écrire qui voit quoi, et sur quelles lignes, avant de taper une seule commande de droits.<br><strong>Finalité</strong> : sans matrice, c'est la personne qui tape la commande qui décide de l'accès, et personne ne peut vérifier ensuite que c'était voulu.<br><strong>Décision servie</strong> : pour trois profils, ce que leur mission justifie, et rien de plus.</div></div>
+<h3>Les trois profils</h3>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Rôle dans la base</th><th>Profil</th><th>Mission</th></tr></thead><tbody><tr><td><code class="i">conseiller_rabat</code></td><td>Conseiller de l&#x27;agence AG-RBT</td><td>reçoit les clients de son agence, vérifie leur identité au guichet, les rappelle</td></tr><tr><td><code class="i">analyste</code></td><td>Analyste du data office</td><td>étudie la répartition des clients par âge, par ville et par agence ; suit un même client d&#x27;un mois à l&#x27;autre ; n&#x27;appelle personne</td></tr><tr><td><code class="i">auditeur</code></td><td>Auditeur interne</td><td>contrôle que chaque client de la banque a une identité complète et un CIN renseigné ; n&#x27;appelle personne</td></tr></tbody></table></div>
+<h3>À faire</h3>
+<p>Partez de la <strong>mission</strong>, pas de la colonne (diapositives 2.7 et 2.8). Pour chaque groupe de colonnes : la personne en a-t-elle besoin ? En clair, ou masqué ? Puis : pour quels clients ? Copiez ce modèle dans la question R1.</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>colonnes | niveau | conseiller_rabat | analyste | auditeur
+id_client | … | … | … | …
+nom, prenom | … | … | … | …
+cin | … | … | … | …
+date_naissance | … | … | … | …
+telephone, adresse | … | … | … | …
+code_agence, ville | … | … | … | …
+Lignes visibles | — | … | … | …
+Pour quoi faire ? | — | … | … | …
+
+Réponses possibles dans une case : lit ; masqué (dire comment) ; aucun accès.
+Deux cases les plus discutées, justifiées en deux lignes chacune :
+1.
+2.
+Qui approuve cette matrice :</code></pre></div>
+<div class="note warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div>« Au cas où » n'est pas une finalité. Si vous ne savez pas écrire la dernière ligne pour un accès, retirez-le.</div></div>
+<div class="reflect"><label for="r1"><span class="rn">R1</span>Votre matrice d'accès (modèle ci-dessus), les deux cases les plus discutées avec leur justification, et le nom de la direction qui l'approuve.</label><textarea id="r1" data-label="R1 — Décision : matrice d'accès de core.clients"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q1" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Le CIN est classé Restreint. Le conseiller doit vérifier l'identité de ses clients au guichet. Que décider ?</p><button class="opt" type="button" data-v="a">Aucun accès : une donnée Restreinte ne se montre à personne.</button><button class="opt" type="button" data-v="b">Accès au CIN de tous les clients : sa mission le justifie.</button><button class="opt" type="button" data-v="c">Accès au CIN, pour les seuls clients de son agence.</button><div class="fb" data-ok="Exact : le niveau dit combien protéger, la finalité dit à qui ouvrir. Ici, elle ouvre la colonne et limite les lignes." data-ko="Non : un niveau élevé n'interdit pas tout accès, et une mission ne justifie que le nécessaire. Le conseiller ne reçoit que les clients de son agence."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" data-sec="2">
+    <button class="sec-head" type="button"><span class="sec-num">2</span><span class="sec-title">Appliquer et tester, profil par profil</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>25 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : traduire la matrice en rôles, en droits et en filtres, puis prouver que chaque profil voit ce qui est prévu, et seulement cela.<br><strong>Finalité</strong> : une règle non testée est une intention. Le test qui compte le plus est celui d'un <strong>refus</strong>.<br><strong>Décision servie</strong> : déclarer que la protection fonctionne, ou la corriger.</div></div>
+<h3>1. Trois rôles, aucun droit</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+CREATE ROLE conseiller_rabat;
+CREATE ROLE analyste;
+CREATE ROLE auditeur;
+SET ROLE conseiller_rabat;
+SELECT count(*) FROM core.clients;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir trois créations de rôle, puis une <strong>erreur</strong> de permission. C'est le bon résultat : un rôle qui vient d'être créé n'a aucun droit sur vos tables.</span></div>
+<p><code class="i">SET ROLE</code> prend l'identité d'un profil, le temps du test. Dans une banque réelle, chaque personne aurait son propre compte, membre d'un de ces rôles.</p>
+<h3>2. Le conseiller : la table, puis les lignes</h3>
+<p>La <strong>row-level security</strong> (RLS) filtre les lignes selon le rôle. Le bloc mesure ce que voit le conseiller à trois moments. <strong>Avant de le lancer, écrivez les trois nombres que vous attendez.</strong></p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+GRANT USAGE ON SCHEMA core TO conseiller_rabat;
+GRANT SELECT ON core.clients TO conseiller_rabat;
+SET ROLE conseiller_rabat;
+SELECT count(*) AS avant_rls FROM core.clients;
+RESET ROLE;
+ALTER TABLE core.clients ENABLE ROW LEVEL SECURITY;
+SET ROLE conseiller_rabat;
+SELECT count(*) AS rls_sans_politique FROM core.clients;
+RESET ROLE;
+CREATE POLICY agence_rabat ON core.clients FOR SELECT TO conseiller_rabat
+  USING (code_agence = &#x27;AG-RBT&#x27;);
+SET ROLE conseiller_rabat;
+SELECT count(*) AS avec_politique, count(DISTINCT code_agence) AS agences FROM core.clients;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir trois comptages différents : avec le droit de lecture seul, avec la RLS activée mais sans politique, puis avec la politique. Le deuxième surprend souvent.</span></div>
+<h3>3. L'analyste : une vue, pas la table</h3>
+<p>L'équipe bases de données propose cette première version. L'analyste ne reçoit aucun droit sur <code class="i">core.clients</code> : il ne lit que la vue.</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+CREATE SCHEMA diffusion;
+CREATE VIEW diffusion.clients AS
+SELECT id_client,
+       date_part(&#x27;year&#x27;, date_naissance)::int AS annee_naissance,
+       left(cin, 2) || &#x27;******&#x27; AS cin,
+       code_agence, ville
+  FROM core.clients;
+GRANT USAGE ON SCHEMA diffusion TO analyste;
+GRANT SELECT ON diffusion.clients TO analyste;
+SET ROLE analyste;
+SELECT count(*) AS lignes, count(DISTINCT code_agence) AS agences FROM diffusion.clients;
+SELECT * FROM diffusion.clients WHERE id_client = &#x27;CLT-7Q4K2&#x27;;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir le nombre de lignes et d'agences, puis la ligne du client suivi, sans son nom, avec son année de naissance et un CIN masqué.</span></div>
+<h3>4. Tester les refus</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SET ROLE conseiller_rabat;
+SELECT count(*) AS clients_de_sale FROM core.clients WHERE code_agence = &#x27;AG-SLT&#x27;;
+UPDATE core.clients SET ville = &#x27;Rabat&#x27; WHERE id_client = &#x27;CLT-7Q4K2&#x27;;
+SELECT count(*) FROM credit.assurance_emprunteur;
+SET ROLE analyste;
+SELECT nom, telephone FROM core.clients LIMIT 1;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir un comptage à zéro, puis trois erreurs. Notez la différence : la RLS <strong>cache</strong> les lignes sans rien dire, l'absence de droit <strong>refuse</strong> avec un message.</span></div>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>profil | ce que je teste | attendu | obtenu
+conseiller_rabat | nombre de clients visibles | … | …
+conseiller_rabat | clients de AG-SLT | … | …
+conseiller_rabat | modifier une ville | … | …
+conseiller_rabat | questionnaires de santé | … | …
+analyste | nombre de lignes et d&#x27;agences de la vue | … | …
+analyste | nom et téléphone dans la table | … | …</code></pre></div>
+<div class="reflect"><label for="r2"><span class="rn">R2</span>Votre tableau de tests (modèle ci-dessus). Ajoutez une phrase : pour le conseiller, qu'a donné la RLS activée sans politique, et pourquoi est-ce un choix prudent de PostgreSQL ?</label><textarea id="r2" data-label="R2 — Vos mesures : tests par profil"></textarea><div class="saved"></div></div>
+<h3>5. Un droit de trop</h3>
+<p>Un collègue propose : « Donnons aussi la vue au conseiller. Elle est masquée, il n'y a aucun risque. » <strong>Notez votre prévision</strong>, puis mesurez :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+GRANT USAGE ON SCHEMA diffusion TO conseiller_rabat;
+GRANT SELECT ON diffusion.clients TO conseiller_rabat;
+SET ROLE conseiller_rabat;
+SELECT count(*) AS par_la_table FROM core.clients;
+SELECT count(*) AS par_la_vue FROM diffusion.clients;
+SQL</code></pre></div>
+<p>Par défaut, une vue lit la table avec les droits de son <strong>propriétaire</strong>, ici <code class="i">postgres</code>. L'option <code class="i">security_invoker</code> lui fait utiliser les droits de celui qui l'interroge :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+ALTER VIEW diffusion.clients SET (security_invoker = true);
+SET ROLE conseiller_rabat;
+SELECT count(*) AS conseiller_par_la_vue FROM diffusion.clients;
+SET ROLE analyste;
+SELECT count(*) AS analyste_par_la_vue FROM diffusion.clients;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir l'effet de l'option sur chacun des deux profils : elle règle un problème et en crée un autre.</span></div>
+<p>Revenez à l'état d'avant :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+ALTER VIEW diffusion.clients RESET (security_invoker);
+REVOKE ALL ON diffusion.clients FROM conseiller_rabat;
+REVOKE ALL ON SCHEMA diffusion FROM conseiller_rabat;
+SET ROLE conseiller_rabat;
+SELECT count(*) FROM diffusion.clients;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir une erreur de permission : le conseiller n'a plus accès à la vue.</span></div>
+<div class="reflect"><label for="r3"><span class="rn">R3</span>Combien de clients le conseiller voyait-il par la table, et combien par la vue ? Expliquez l'écart en deux phrases. Puis choisissez : retirer la vue au conseiller, ou activer <code class="i">security_invoker</code> ? Dites ce que votre choix fait à l'analyste.</label><textarea id="r3" data-label="R3 — Le droit de trop : la vue et la RLS"></textarea><div class="saved"></div></div>
+<h3>6. À vous : l'auditeur</h3>
+<p>Écrivez vous-même la vue <code class="i">diffusion.clients_audit</code> et les droits du rôle <code class="i">auditeur</code>, d'après <strong>votre</strong> matrice. Deux contraintes : le CIN complet n'apparaît jamais, et l'auditeur doit pouvoir compter les clients dont le CIN <strong>manque</strong>. Gardez les noms de colonnes <code class="i">id_client</code>, <code class="i">cin</code> et <code class="i">code_agence</code>. Puis testez :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SET ROLE auditeur;
+SELECT count(*) AS lignes, count(cin) AS cin_renseignes, count(DISTINCT code_agence) AS agences
+  FROM diffusion.clients_audit;
+SELECT * FROM diffusion.clients_audit WHERE id_client = &#x27;CLT-7Q4K2&#x27;;
+SELECT count(*) FROM core.clients;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir toutes les lignes et toutes les agences, un nombre de CIN renseignés <strong>inférieur</strong> au nombre de lignes, un CIN masqué, puis un refus sur la table.</span></div>
+<div class="reflect"><label for="r4"><span class="rn">R4</span>Collez vos commandes pour l'auditeur et le résultat du test. Combien de clients n'ont pas de CIN ? Quelle colonne avez-vous refusée à l'auditeur, et pourquoi ?</label><textarea id="r4" data-label="R4 — À vous : la vue de l'auditeur"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q2" data-answer="a"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Relisez la vue de l'analyste, proposée par l'équipe bases de données, et sa mission. Quelle colonne est de trop ?</p><button class="opt" type="button" data-v="a"><code class="i">cin</code>, même masqué : aucune de ses études n'en a besoin.</button><button class="opt" type="button" data-v="b"><code class="i">code_agence</code> : elle permet de localiser le client.</button><button class="opt" type="button" data-v="c">Aucune : une colonne masquée ne pose pas de problème.</button><div class="fb" data-ok="Exact : masquer ne dispense pas de se demander si la colonne est utile. Le moindre privilège commence par ne pas la donner." data-ko="Non : la répartition par agence fait partie de sa mission ; le CIN, même masqué, ne sert à aucune de ses études. Une colonne inutile se retire."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" data-sec="3">
+    <button class="sec-head" type="button"><span class="sec-num">3</span><span class="sec-title">Pseudonymiser, puis attaquer son propre fichier</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>20 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : préparer un fichier d'étude pour un prestataire, puis essayer de retrouver les clients qu'il contient.<br><strong>Finalité</strong> : un fichier « sans les noms » est souvent annoncé comme anonyme. Le seul moyen de le savoir est d'essayer de l'attaquer.<br><strong>Décision servie</strong> : remettre ou non ce fichier au prestataire, et sous quel nom juridique.</div></div>
+<div class="note info"><i class="ti ti-home" aria-hidden="true"></i><div>Sections 3 et 4 : à finir chez vous, avant la séance de la semaine 4. La base garde vos rôles et vos vues quand le Codespace s'arrête.</div></div>
+<h3>1. Le fichier d'étude</h3>
+<p>Un cabinet étudie la fidélité des clients. Un collègue prépare le fichier : pas de nom, pas de téléphone, et le CIN remplacé par son empreinte SHA-256. Il écrit dans le contrat : « <strong>données anonymes</strong> ».</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+CREATE TABLE diffusion.etude AS
+SELECT encode(sha256(convert_to(c.cin, &#x27;UTF8&#x27;)), &#x27;hex&#x27;) AS pseudo,
+       c.date_naissance, c.ville, c.code_agence,
+       (SELECT count(*) FROM core.comptes k WHERE k.id_client = c.id_client) AS nb_comptes,
+       EXISTS (SELECT 1 FROM credit.demandes d WHERE d.id_client = c.id_client) AS a_demande_un_credit
+  FROM core.clients c;
+SELECT left(pseudo, 16) AS debut_du_pseudo, date_naissance, ville, nb_comptes
+  FROM diffusion.etude ORDER BY pseudo LIMIT 3;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir la création de la table et trois lignes d'exemple, sans nom ni CIN lisible.</span></div>
+<h3>2. Première attaque : essayer tous les CIN</h3>
+<p>Mettez-vous à la place du cabinet : vous n'avez que ce fichier, et vous savez qu'un CIN s'écrit souvent avec une ou deux lettres suivies de six chiffres. Choisissez <strong>une lettre</strong> (sauf I, O et Q : aucun CIN du fichier n'a cette forme avec elles), mettez-la à la place de <code class="i">W</code>, et essayez le million de numéros possibles :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql -v lettre=W &lt;&lt;&#x27;SQL&#x27;
+\timing on
+SELECT count(*) AS cin_retrouves, min(e.cin_essaye) AS exemple
+  FROM (SELECT :&#x27;lettre&#x27; || lpad(g::text, 6, &#x27;0&#x27;) AS cin_essaye
+          FROM generate_series(0, 999999) AS g) AS e
+  JOIN diffusion.etude AS p
+    ON p.pseudo = encode(sha256(convert_to(e.cin_essaye, &#x27;UTF8&#x27;)), &#x27;hex&#x27;);
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir le nombre de CIN retrouvés pour votre lettre, un exemple <strong>en clair</strong>, et le temps de calcul.</span></div>
+<div class="note info cout"><i class="ti ti-gauge" aria-hidden="true"></i><div><strong>Mesure de coût</strong> · relevez le temps de votre attaque. Il y a 26 préfixes d'une lettre et 676 de deux lettres : multipliez par 702 pour estimer le temps d'une attaque sur <strong>tous</strong> les CIN de cette forme.</div></div>
+<div class="reflect"><label for="r5"><span class="rn">R5</span>Votre lettre, le nombre de CIN retrouvés, le temps mesuré, et votre estimation pour les 702 préfixes. Une empreinte SHA-256 ne s'inverse pas : expliquez à votre collègue, en trois lignes, pourquoi cela n'a pas protégé les clients.</label><textarea id="r5" data-label="R5 — Votre mesure : attaque par énumération"></textarea><div class="saved"></div></div>
+<h3>3. Corriger : une clé secrète</h3>
+<p>On ajoute au calcul une clé que l'attaquant n'a pas (HMAC, diapositive 3.4). La clé est créée <strong>hors de la base</strong>, puis les empreintes sont refaites :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>python3 -c &quot;import secrets; print(secrets.token_hex(16))&quot; &gt; ~/cle_lab3.txt</code></pre></div>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql -v cle=&quot;$(cat ~/cle_lab3.txt)&quot; &lt;&lt;&#x27;SQL&#x27;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+UPDATE diffusion.etude e
+   SET pseudo = encode(hmac(c.cin, :&#x27;cle&#x27;, &#x27;sha256&#x27;), &#x27;hex&#x27;)
+  FROM core.clients c
+ WHERE e.pseudo = encode(sha256(convert_to(c.cin, &#x27;UTF8&#x27;)), &#x27;hex&#x27;);
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir le nombre d'empreintes remplacées. Relancez alors l'attaque de l'étape 2, avec la même lettre, et comparez.</span></div>
+<h3>4. Seconde attaque : sans le CIN</h3>
+<p>L'attaque du CIN échoue. Mais un employé du cabinet connaît M. Aït Ouahmane : il est né le 14 mars 1988 et habite Tamesna.</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT left(pseudo, 16) AS debut_du_pseudo, code_agence, nb_comptes, a_demande_un_credit
+  FROM diffusion.etude
+ WHERE date_naissance = &#x27;1988-03-14&#x27; AND ville = &#x27;Tamesna&#x27;;
+SQL</code></pre></div>
+<p>Combien d'autres clients sont dans ce cas ? Comptez ceux qui sont <strong>seuls</strong> à porter leur combinaison :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS clients_seuls
+  FROM (SELECT 1 FROM diffusion.etude
+         GROUP BY date_naissance, ville
+        HAVING count(*) = 1) AS s;
+SQL</code></pre></div>
+<p>Généralisez maintenant : modifiez la ligne <code class="i">GROUP BY</code> et mesurez au moins <strong>deux</strong> autres combinaisons. Par exemple <code class="i">date_part('year', date_naissance)</code> donne l'année, <code class="i">floor(date_part('year', date_naissance) / 10)</code> la décennie, et <code class="i">code_agence</code> peut remplacer <code class="i">ville</code>.</p>
+<div class="reflect"><label for="r6"><span class="rn">R6</span>Qu'a appris l'employé du cabinet sur M. Aït Ouahmane ? Donnez vos mesures (combinaison, clients seuls) et la combinaison que vous retenez pour l'étude. Puis corrigez le contrat : quel mot remplace « anonymes », et qui garde la clé ?</label><textarea id="r6" data-label="R6 — Seconde attaque et généralisation"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q3" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Le cabinet n'a pas la clé. Peut-il publier le fichier tel quel (clé secrète, date de naissance et ville exactes) sur son site ?</p><button class="opt" type="button" data-v="a">Oui : sans la clé, plus personne ne peut retrouver un client.</button><button class="opt" type="button" data-v="b">Non : la date de naissance et la ville suffisent à reconnaître beaucoup de clients. Ce sont encore des données personnelles.</button><button class="opt" type="button" data-v="c">Oui, si le contrat dit que les données sont anonymes.</button><div class="fb" data-ok="Exact : la clé protège le CIN, pas les autres colonnes. Le fichier est pseudonymisé, la loi s'applique encore." data-ko="Non : vous venez de retrouver un client sans la clé. Un contrat ne rend pas une donnée anonyme ; seul compte ce que l'on peut retrouver."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="section" data-sec="4">
+    <button class="sec-head" type="button"><span class="sec-num">4</span><span class="sec-title">Décider : une demande d'effacement</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>25 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : répondre à un client qui demande l'effacement de toutes ses données, donnée par donnée.<br><strong>Finalité</strong> : répondre « oui » à tout peut violer une obligation de conservation ; répondre « non » à tout garde des données devenues inutiles.<br><strong>Décision servie</strong> : garder, limiter ou effacer, avec une date et une justification que la banque pourra défendre.</div></div>
+<h3>La situation</h3>
+<p>Fouad Lahrichi (<code class="i">CLT-HB57P</code>, personnage fictif) écrit : « J'ai fermé mon compte cet été. Vous continuez à me contacter. Effacez <strong>toutes</strong> mes données. » Les services de la banque précisent (informations données pour le cas, elles ne sont pas dans la base) :</p>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Service</th><th>Ce qu'il dit</th></tr></thead><tbody><tr><td>Direction commerciale</td><td>Les contacts d'août 2026 sont des propositions commerciales. « Son consentement est à OUI. »</td></tr><tr><td>Direction des risques</td><td>Il a abandonné sa demande de crédit en avril 2026 : aucun prêt versé, assurance jamais entrée en vigueur. « On garde tout, cela peut servir. »</td></tr><tr><td>Direction des opérations</td><td>Compte clôturé, plus aucune relation avec le client.</td></tr></tbody></table></div>
+<h3>1. Où sont ses données ?</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+\x on
+SELECT id_client, nom, prenom, cin, adresse, date_maj FROM core.clients WHERE id_client = &#x27;CLT-HB57P&#x27;;
+SELECT id_compte, date_ouverture, solde, date_cloture FROM core.comptes WHERE id_client = &#x27;CLT-HB57P&#x27;;
+SELECT count(*) AS operations, min(date_operation) AS premiere, max(date_operation) AS derniere
+  FROM core.operations WHERE id_compte = &#x27;CPT-F82T8&#x27;;
+SELECT id_contact, email, telephone, consentement_marketing FROM crm.contacts WHERE id_client_core = &#x27;CLT-HB57P&#x27;;
+SELECT id_demande, nom_emprunteur, date_demande, montant_demande, revenu_mensuel_declare, score_interne
+  FROM credit.demandes WHERE id_client = &#x27;CLT-HB57P&#x27;;
+SELECT type_garantie, valeur_estimee FROM credit.garanties WHERE id_demande = &#x27;DMD-YWHG0&#x27;;
+SELECT id_contrat, questionnaire_sante FROM credit.assurance_emprunteur WHERE id_demande = &#x27;DMD-YWHG0&#x27;;
+\x off
+SELECT date_interaction, canal FROM crm.interactions WHERE id_contact = &#x27;CTC-MCG7Q&#x27; ORDER BY 1;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir ses données dans <strong>trois</strong> systèmes, puis les dates des contacts commerciaux. Comparez-les à la date de clôture du compte.</span></div>
+<p>Et les copies ? Le fichier d'étude de la section 3 n'a pas son nom, mais :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS lignes_dans_l_etude
+  FROM diffusion.etude
+ WHERE date_naissance = (SELECT date_naissance FROM core.clients WHERE id_client = &#x27;CLT-HB57P&#x27;)
+   AND code_agence = &#x27;AG-TMR&#x27;;
+SQL</code></pre></div>
+<h3>2. Décider, donnée par donnée</h3>
+<p>Suivez les quatre questions de la diapositive 5.6 : quelles données, pour quoi faire, quelle obligation, quelle décision. Rappels utiles : deux délais de dix ans, avec deux points de départ (loi 43-05, art. 7, diapositive 5.2) ; opposition à la prospection (loi 09-08, art. 9) ; durée limitée à la finalité (art. 3). Aucun de ces textes ne donne de durée chiffrée pour une demande de crédit abandonnée : c'est à vous de la proposer et de la justifier.</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>donnée | décision (garder, limiter ou effacer) | pourquoi | jusqu&#x27;à quand
+identité (core.clients) | … | … | …
+compte et opérations | … | … | …
+contact CRM et interactions | … | … | …
+demande de crédit et garantie | … | … | …
+questionnaire de santé | … | … | …
+sa ligne dans diffusion.etude | … | … | …
+
+Comment éviter qu&#x27;il soit rappelé à la prochaine campagne :
+Qui décide, et pour quelles données :
+Risque que vous acceptez :</code></pre></div>
+<div class="reflect"><label for="r7"><span class="rn">R7</span>Votre décision (modèle ci-dessus), avec une date de fin pour chaque donnée gardée. Dites aussi ce que vous répondez aux deux phrases entre guillemets des services.</label><textarea id="r7" data-label="R7 — Décision : demande d'effacement"></textarea><div class="saved"></div></div>
+<h3>3. Appliquer, sans risque</h3>
+<p>Une transaction permet de vérifier <strong>avant</strong> de rendre l'effacement définitif. Ce bloc efface la fiche CRM, contrôle le reste, puis annule tout :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+BEGIN;
+DELETE FROM crm.interactions WHERE id_contact = &#x27;CTC-MCG7Q&#x27;;
+DELETE FROM crm.contacts WHERE id_contact = &#x27;CTC-MCG7Q&#x27;;
+SELECT (SELECT count(*) FROM crm.contacts WHERE id_client_core = &#x27;CLT-HB57P&#x27;) AS contacts_crm,
+       (SELECT count(*) FROM crm.interactions WHERE id_contact = &#x27;CTC-MCG7Q&#x27;) AS interactions_crm,
+       (SELECT count(*) FROM core.comptes WHERE id_client = &#x27;CLT-HB57P&#x27;) AS comptes,
+       (SELECT count(*) FROM core.operations WHERE id_compte = &#x27;CPT-F82T8&#x27;) AS operations;
+ROLLBACK;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir le nombre de lignes effacées, puis un contrôle : plus rien dans le CRM, le compte et les opérations intacts. <code class="i">ROLLBACK</code> remet tout en place.</span></div>
+<p>Ajoutez dans ce bloc les effacements que <strong>votre</strong> décision prévoit dans <code class="i">credit</code> (tables <code class="i">demandes</code>, <code class="i">garanties</code>, <code class="i">assurance_emprunteur</code>, demande <code class="i">DMD-YWHG0</code>), avec leur contrôle. Quand le contrôle est bon, remplacez <code class="i">ROLLBACK</code> par <code class="i">COMMIT</code>.</p>
+<div class="note info"><i class="ti ti-link-off" aria-hidden="true"></i><div>Les tables n'ont pas de clé étrangère : la base ne vous avertira pas si vous effacez une fiche en oubliant ses interactions. Le contrôle est à votre charge.</div></div>
+<div class="reflect"><label for="r8"><span class="rn">R8</span>Écrivez la réponse au client, en huit lignes au plus : ce qui est effacé, ce qui est gardé, pourquoi, jusqu'à quand. Il n'est pas juriste.</label><textarea id="r8" data-label="R8 — Réponse au client"></textarea><div class="saved"></div></div>
+<h3>4. Ranger</h3>
+<ol>
+<li>Répondez à la dernière question de validation, puis <strong>envoyez</strong> vos réponses (en bas de la page).</li>
+<li><strong>Supprimez le Codespace OpenMetadata</strong> du Lab 2 (<em>github.com/codespaces → ⋯ → Delete</em>) : il ne sert plus aux labs, et il occupe votre quota de stockage. Avant : vérifiez que vos trois exports CSV sont <strong>sur votre poste</strong>, et que votre équipe a fini la brique B1.</li>
+<li><strong>Gardez</strong> le Codespace par défaut, celui d'aujourd'hui : il sert à tous les labs suivants. Arrêtez-le (<em>Stop codespace</em>).</li>
+<li>Avant le Lab 4, remettez la base dans son état d'origine :</li>
+</ol>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>bash donnees/charger.sh tamesna_lab
+psql -c &quot;DROP ROLE IF EXISTS conseiller_rabat, analyste, auditeur&quot;</code></pre></div>
+<div class="note warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div>Ce bloc efface vos rôles, vos vues et votre fichier d'étude. Collez d'abord vos commandes dans vos réponses : elles vous aideront pour la brique B2.</div></div>
+<div class="quiz" data-q="q4" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Un autre client de la banque vit à Bologne, avec un compte ouvert au Maroc. Il demande aussi l'effacement. Le RGPD s'applique-t-il ?</p><button class="opt" type="button" data-v="a">Oui, toujours : il habite dans l'Union européenne.</button><button class="opt" type="button" data-v="b">Non, jamais : la banque est marocaine.</button><button class="opt" type="button" data-v="c">À examiner : cela dépend de l'activité de la banque, par exemple si elle propose ses services à des personnes qui se trouvent dans l'Union.</button><div class="fb" data-ok="Exact : la résidence ne suffit pas, le siège de la banque non plus. On regarde l'établissement, l'offre et le suivi (RGPD, art. 3, diapositive 4.9)." data-ko="Non : le RGPD ne dépend ni de la seule résidence du client ni du seul siège de la banque. Relisez la diapositive 4.9 (art. 3)."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+  <!-- ============ RENDU ============ -->
+  <div class="final">
+    <h2>Rendre votre travail</h2>
+    <p>Cliquez sur <strong>Envoyer à l'enseignant</strong> en fin de séance, puis de nouveau quand les sections 3 et 4 sont terminées : votre identifiant GitHub, vos réponses R1 à R8 et vos résultats aux questions de validation sont transmis. Seul le dernier envoi compte.</p>
+    <p style="font-size:12.5px;color:var(--muted)">Vos réponses sont enregistrées dans ce navigateur uniquement. Si vous changez de poste ou videz les données du navigateur, elles seront perdues : envoyez avant de fermer.</p>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="send"><i class="ti ti-send" aria-hidden="true"></i>Envoyer à l'enseignant</button>
+      <button class="btn ghost" type="button" id="export"><i class="ti ti-download" aria-hidden="true"></i>Télécharger une copie</button>
+      <button class="btn danger" type="button" id="reset"><i class="ti ti-trash" aria-hidden="true"></i>Effacer mes réponses</button>
+    </div>
+    <div class="export-msg" id="exportmsg" role="status"></div>
+  </div>
+
+  <div class="note info" style="margin-top:1.25rem"><i class="ti ti-lifebuoy" aria-hidden="true"></i><div>
+    <strong>En cas de problème</strong>
+    <ul style="margin:6px 0 0 18px">
+      <li><code class="i">role "…" already exists</code> ou <code class="i">schema "diffusion" already exists</code> : le bloc a déjà été lancé. Pour repartir de zéro, lancez les deux commandes de la section 4, étape 4, puis reprenez à la section 2.</li>
+      <li>Le terminal affiche <code class="i">&gt;</code> et attend : la dernière ligne <code class="i">SQL</code> n'a pas été copiée. Tapez <code class="i">SQL</code> puis Entrée.</li>
+      <li><code class="i">permission denied</code> : lisez d'abord si l'énoncé annonce une erreur. Dans ce lab, la plupart sont le résultat attendu.</li>
+      <li><code class="i">syntax error at or near ":"</code> : l'option <code class="i">-v</code> manque après <code class="i">psql</code>. Copiez le bloc entier.</li>
+      <li><code class="i">psql: command not found</code> : vous n'êtes sans doute pas dans le Codespace par défaut. Vérifiez son nom sur <em>github.com/codespaces</em>.</li>
+      <li>Vos réponses disparaissent après fermeture : la navigation privée n'enregistre rien. Ouvrez la page dans une fenêtre normale.</li>
+      <li>« Envoi non configuré » ou échec de l'envoi : cliquez sur <strong>Télécharger une copie</strong> et remettez le fichier à l'enseignant.</li>
+    </ul>
+  </div></div>
+
+  <footer>ENSIAS · Data Management · BI&amp;A · 2026-2027</footer>
+</main>
+
+<script>
+(function(){
+  // Adresse du script Google fournie par l'enseignant (voir le guide enseignant)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwIGriq5SYt4FccF6Wh2qLGHvatUwBrD9V6FztLf00nsNja4cugPbmVPeUNeYM1wVoi/exec';
+  var TP = 'DM_LAB3';
+  var KEY = 'ensias-dm-lab3-v1';
+  var TOTAL = 5;
+  var state = {done:[], quiz:{}, text:{}, nom:'', filiere:''};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); state = Object.assign(state, p); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; } }
+  load();
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section:not(.bonus)'));
+  var bonus = document.querySelector('.section.bonus');
+
+  function isDone(i){ return state.done.indexOf(i) !== -1; }
+  function unlocked(i){ return i === 0 || isDone(i-1); }
+
+  function refresh(){
+    sections.forEach(function(sec, i){
+      sec.classList.toggle('done', isDone(i));
+      sec.classList.toggle('locked', !unlocked(i));
+      var st = sec.querySelector('.sec-status');
+      st.textContent = isDone(i) ? 'Terminée' : (unlocked(i) ? 'À faire' : 'Verrouillée');
+      sec.querySelector('.sec-head').setAttribute('aria-expanded', sec.classList.contains('open') ? 'true' : 'false');
+      var btn = sec.querySelector('.done-btn');
+      var quizzes = sec.querySelectorAll('.quiz');
+      var allAnswered = Array.prototype.every.call(quizzes, function(q){ return state.quiz[q.dataset.q]; });
+      if(btn){
+        btn.disabled = !allAnswered || isDone(i);
+        btn.innerHTML = isDone(i) ? '<i class="ti ti-circle-check" aria-hidden="true"></i>Section terminée' : '<i class="ti ti-check" aria-hidden="true"></i>Section terminée';
+        var hint = sec.querySelector('.done-hint');
+        if(hint) hint.style.display = (allAnswered || isDone(i)) ? 'none' : 'block';
+      }
+    });
+    var n = state.done.length;
+    document.getElementById('pfill').style.width = Math.round(n / TOTAL * 100) + '%';
+    document.getElementById('plabel').textContent = n + ' / ' + TOTAL + ' sections terminées';
+  }
+
+  function openSection(sec){
+    sections.concat(bonus ? [bonus] : []).forEach(function(s){ if(s !== sec) s.classList.remove('open'); });
+    sec.classList.add('open');
+    refresh();
+  }
+
+  sections.forEach(function(sec, i){
+    sec.querySelector('.sec-head').addEventListener('click', function(){
+      if(!unlocked(i)) return;
+      if(sec.classList.contains('open')){ sec.classList.remove('open'); refresh(); }
+      else { openSection(sec); }
+    });
+    var btn = sec.querySelector('.done-btn');
+    if(btn) btn.addEventListener('click', function(){
+      if(!isDone(i)) state.done.push(i);
+      save();
+      sec.classList.remove('open');
+      if(sections[i+1]){ openSection(sections[i+1]); sections[i+1].scrollIntoView({behavior:'smooth', block:'start'}); }
+      refresh();
+    });
+  });
+  if(bonus) bonus.querySelector('.sec-head').addEventListener('click', function(){
+    if(bonus.classList.contains('open')) bonus.classList.remove('open'); else openSection(bonus);
+  });
+
+  // Questions de validation (réponse révélée après 3 s)
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var id = q.dataset.q, answer = q.dataset.answer, fb = q.querySelector('.fb');
+    var opts = q.querySelectorAll('.opt');
+    function reveal(choice, instant){
+      opts.forEach(function(o){ o.disabled = true; if(o.dataset.v === choice) o.classList.add('chosen'); });
+      function show(){
+        opts.forEach(function(o){ if(o.dataset.v === answer) o.classList.add('right'); else if(o.dataset.v === choice) o.classList.add('wrong'); });
+        var ok = choice === answer;
+        fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+        fb.textContent = ok ? fb.dataset.ok : fb.dataset.ko;
+        refresh();
+      }
+      if(instant) show();
+      else { fb.className = 'fb wait'; fb.textContent = 'Réponse enregistrée. Correction dans 3 secondes…'; setTimeout(show, 3000); }
+    }
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        if(state.quiz[id]) return;
+        state.quiz[id] = {choice:o.dataset.v, correct:o.dataset.v === answer};
+        save();
+        reveal(o.dataset.v, false);
+      });
+    });
+    if(state.quiz[id]) reveal(state.quiz[id].choice, true);
+  });
+
+  // Réponses écrites
+  document.querySelectorAll('.reflect textarea').forEach(function(t){
+    var info = t.parentNode.querySelector('.saved');
+    t.value = state.text[t.id] || '';
+    var timer;
+    t.addEventListener('input', function(){
+      state.text[t.id] = t.value;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ info.textContent = save() ? 'Enregistré dans ce navigateur' : 'Enregistrement impossible : pensez à exporter vos réponses'; }, 400);
+    });
+  });
+
+  // Identité
+  var nom = document.getElementById('nom'), fil = document.getElementById('filiere');
+  nom.value = state.nom || ''; fil.value = state.filiere || '';
+  nom.addEventListener('input', function(){ state.nom = nom.value; save(); });
+  fil.addEventListener('change', function(){ state.filiere = fil.value; save(); });
+
+  // Boutons Copier
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.closest('.cmd').querySelector('pre').innerText.trim();
+      function done(){ b.classList.add('ok'); b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copié'; setTimeout(function(){ b.classList.remove('ok'); b.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copier'; }, 1600); }
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+    });
+  });
+
+  // Envoi direct à l'enseignant (Google Sheets via Apps Script)
+  document.getElementById('send').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'envoyer.'; nom.focus(); return; }
+    if(ENDPOINT.indexOf('http') !== 0){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Envoi non configuré par l\'enseignant : utilisez « Télécharger une copie ».'; return; }
+    var qs = Object.keys(state.quiz);
+    var data = {tp:TP, date:new Date().toLocaleString('fr-FR'), nom:state.nom.trim(), filiere:state.filiere || '',
+      sections:state.done.length + ' / ' + TOTAL,
+      score:qs.filter(function(k){ return state.quiz[k].correct; }).length + ' / ' + qs.length};
+    document.querySelectorAll('.reflect textarea').forEach(function(t){ data[t.id.toUpperCase()] = (state.text[t.id] || '').trim(); });
+    var btn = this; btn.disabled = true;
+    msg.style.color = 'var(--muted)'; msg.textContent = 'Envoi en cours…';
+    fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+      .then(function(){ msg.style.color = 'var(--success-text)'; msg.textContent = 'Réponses envoyées le ' + data.date + '. Vous pouvez fermer la page.'; })
+      .catch(function(){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Échec de l\'envoi (connexion ?). Réessayez, ou téléchargez une copie et remettez-la à l\'enseignant.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  // Export
+  document.getElementById('export').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'exporter.'; nom.focus(); return; }
+    var qs = Object.keys(state.quiz).sort();
+    var score = qs.filter(function(k){ return state.quiz[k].correct; }).length;
+    var lines = ['# Lab 3 — De la classification à la politique d\'accès', '',
+      '- **Nom(s)** : ' + state.nom, '- **Filière** : BI&A',
+      '- **Export** : ' + new Date().toLocaleString('fr-FR'),
+      '- **Sections terminées** : ' + state.done.length + ' / ' + TOTAL,
+      '- **Questions de validation** : ' + score + ' bonne(s) réponse(s) sur ' + qs.length + ' répondue(s)', '', '---', ''];
+    document.querySelectorAll('.reflect textarea').forEach(function(t){
+      lines.push('## ' + t.dataset.label, '', (state.text[t.id] || '').trim() || '_(pas de réponse)_', '');
+    });
+    var blob = new Blob([lines.join('\n')], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = TP + '_reponses_' + state.nom.trim().replace(/[^A-Za-z0-9À-ÿ]+/g, '_') + '.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    msg.style.color = 'var(--success-text)';
+    msg.textContent = 'Copie téléchargée sur votre ordinateur.';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('Effacer toutes vos réponses et votre progression ? Cette action est définitive.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+
+  // Ouvrir la première section non terminée
+  var first = sections.find(function(s, i){ return !isDone(i) && unlocked(i); });
+  if(first) first.classList.add('open');
+  refresh();
+})();
+</script>
+</body>
+</html>
