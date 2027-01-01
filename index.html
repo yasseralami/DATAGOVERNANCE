@@ -51,6 +51,8 @@ p,ul,ol{margin:10px 0}ul,ol{padding-left:22px}li{margin:4px 0}
 .tbl th,.tbl td{border-bottom:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
 .tbl th{background:var(--soft);font-weight:600}
 code{white-space:nowrap;font-family:'DM Mono',monospace;font-size:.88em;background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+.avis{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:10px 20px;margin:16px 0}
+.avis pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 14px;overflow-x:auto;font-family:'DM Mono',monospace;font-size:14px}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:14px}
 footer div{max-width:1040px;margin:0 auto;padding:18px 16px}
 @media (max-width:560px){.etape{grid-template-columns:1fr}.num{margin-bottom:8px}.bar nav{margin-left:0}}
@@ -93,6 +95,11 @@ footer div{max-width:1040px;margin:0 auto;padding:18px 16px}
     <li>Aux séances suivantes, rouvrez le même Codespace depuis <a href="https://github.com/codespaces">github.com/codespaces</a>, puis récupérez les nouveaux fichiers avec <code>git pull</code>.</li>
     <li>En fin de séance, arrêtez-le (<em>⋯ → Stop codespace</em>) : un Codespace allumé consomme votre quota gratuit.</li>
   </ul>
+  <div class="avis" id="mise-a-jour">
+    <p><strong>Codespace créé avant le 2 janvier 2027 ?</strong> L'historique du dépôt du cours a été réécrit : <code>git pull</code> peut échouer avec un message sur des « divergent branches ». Lancez alors, une seule fois dans chaque Codespace concerné :</p>
+    <pre>git fetch &amp;&amp; git reset --hard origin/main</pre>
+    <p>Cette commande efface vos modifications des fichiers du cours : copiez-les d'abord sous un autre nom si vous voulez les garder. Les fichiers que vous avez créés et vos bases sont conservés. Si vous avez fait vos propres commits, demandez d'abord à l'enseignant.</p>
+  </div>
 </section>
 <section aria-labelledby="evaluation">
   <h2 id="evaluation">Évaluation</h2>
