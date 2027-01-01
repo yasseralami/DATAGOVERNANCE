@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 — Mesurer la qualité et trouver les causes | ENSIAS 2026-2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy-dark:#141c4a;--gold:#E8B84B;--bg:#f4f6ff;--card:#fff;--border:#dde3f5;--text:#1a2040;--muted:#64748b;--hint:#94a3b8;--success-bg:#ecfdf5;--success-text:#065f46;--success-border:#6ee7b7;--danger-bg:#fef2f2;--danger-text:#991b1b;--danger-border:#fca5a5;--info-bg:#eff6ff;--info-text:#1e40af;--info-border:#93c5fd;--warn-bg:#fffbeb;--warn-text:#92400e;--warn-border:#fcd34d;--code-bg:#0f172a;--teal:#0f766e;--teal-bg:#e6f6f4}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+a{color:var(--info-text)}
+.site-header{background:var(--navy);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.header-inner{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.header-left{display:flex;align-items:center;gap:10px}
+.header-logo{width:30px;height:30px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy)}
+.header-title{font-size:13px;font-weight:600;color:#fff}
+.header-sub{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.header-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--gold);color:var(--navy)}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.lab-hero{background:linear-gradient(135deg,var(--navy) 0%,#1a3068 100%);border-radius:16px;padding:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.lab-hero::after{content:'4';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:'DM Serif Display',serif;font-size:120px;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
+.lab-tag{font-size:11px;font-weight:600;color:var(--gold);margin-bottom:.6rem}
+.lab-title{font-family:'DM Serif Display',serif;font-size:clamp(20px,4vw,28px);color:#fff;margin-bottom:.5rem;font-weight:400}
+.lab-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;max-width:580px;margin-bottom:1.1rem}
+.lab-meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.12)}
+.ident{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.25rem;display:grid;grid-template-columns:1fr 180px;gap:10px}
+.ident label{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.ident input,.ident select{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+.progress-wrap{margin-bottom:1.25rem}
+.progress-bar{background:var(--border);border-radius:99px;height:6px;overflow:hidden;margin-bottom:4px}
+.progress-fill{height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .5s}
+.progress-label{font-size:11px;color:var(--muted);text-align:right}
+.intro-note{margin-bottom:1.25rem}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.section.locked{opacity:.55}
+.sec-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;width:100%;background:none;border:0;font:inherit;text-align:left;color:inherit}
+.sec-head:hover{background:var(--bg)}
+.section.locked .sec-head{cursor:not-allowed}
+.sec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--bg);color:var(--navy);border:1px solid var(--border)}
+.section.done .sec-num{background:var(--success-text);color:#fff;border-color:var(--success-text)}
+.section.open .sec-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sec-title{font-size:14px;font-weight:600;flex:1;line-height:1.35}
+.sec-time{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.sec-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--warn-bg);color:var(--warn-text)}
+.section.done .sec-status{background:var(--success-bg);color:var(--success-text)}
+.section.locked .sec-status{background:var(--bg);color:var(--hint)}
+.sec-body{display:none;padding:4px 18px 18px;border-top:1px solid var(--border)}
+.section.open .sec-body{display:block}
+.sec-body p{font-size:13.5px;margin:12px 0}
+.sec-body h3{font-size:13px;font-weight:700;color:var(--navy);margin:18px 0 6px}
+.sec-body ul,.sec-body ol{font-size:13.5px;margin:8px 0 8px 20px}
+.sec-body li{margin:3px 0}
+code.i{font-family:'DM Mono',monospace;font-size:12px;background:var(--bg);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+.cmd{margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid #1e293b}
+.cmd-head{display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:6px 10px}
+.term{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.term.cs{background:#dbeafe;color:#1e3a8a}
+.term.cm{background:var(--gold);color:var(--navy)}
+.term.db{background:#ffedd5;color:#9a3412}
+.term.fi{background:#ede9fe;color:#4c1d95}
+details.note{display:block}details.note summary{cursor:pointer}
+[hidden]{display:none!important}
+table.t td code.i{white-space:nowrap}
+.cout{border-left:4px solid var(--teal,#0F766E)}
+.copy{font:inherit;font-size:11px;font-weight:600;color:#cbd5e1;background:transparent;border:1px solid #475569;border-radius:6px;padding:3px 9px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.copy:hover{color:#fff;border-color:#94a3b8}
+.copy.ok{color:#6ee7b7;border-color:#6ee7b7}
+.cmd pre{background:var(--code-bg);color:#e2e8f0;padding:12px 14px;overflow-x:auto;font-family:'DM Mono',monospace;font-size:12.5px;line-height:1.7;margin:0}
+.cmd pre .c{color:#64748b}
+.expect{font-size:12.5px;background:var(--teal-bg);color:var(--teal);border-radius:8px;padding:8px 12px;margin:-2px 0 12px;display:flex;gap:8px}
+.expect i{margin-top:2px}
+.note{font-size:13px;border-radius:10px;padding:10px 12px;margin:12px 0;display:flex;gap:9px;border:1px solid}
+.note i{font-size:17px;margin-top:1px}
+.note.info{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border)}
+.note.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border)}
+.note.ok{background:var(--success-bg);color:var(--success-text);border-color:var(--success-border)}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--border);padding:6px 9px;text-align:left}
+table.t th{background:var(--bg);font-weight:600}
+.quiz{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin:16px 0}
+.quiz-tag{font-size:11px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.quiz .q{font-size:13.5px;font-weight:600;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:9px 12px;margin:6px 0;background:#fff;border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text)}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.chosen{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.right{background:var(--success-bg);border-color:var(--success-border)}
+.opt.wrong{background:var(--danger-bg);border-color:var(--danger-border)}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:8px;display:none;border-radius:9px;padding:9px 12px}
+.fb.wait{display:block;color:var(--muted);background:#fff;border:1px dashed var(--border)}
+.fb.ok{display:block;background:var(--success-bg);color:var(--success-text)}
+.fb.ko{display:block;background:var(--danger-bg);color:var(--danger-text)}
+.reflect{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:16px 0;background:#fffdf6}
+.reflect label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.reflect label .rn{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
+.reflect textarea{width:100%;min-height:90px;font:inherit;font-size:13px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;resize:vertical;background:#fff;color:var(--text)}
+.saved{font-size:11px;color:var(--hint);margin-top:3px}
+.done-btn{margin-top:14px;font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.done-btn:disabled{background:var(--hint);cursor:not-allowed}
+.done-hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+.final{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:1.1rem 1.2rem;margin-top:1.5rem}
+.final h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;color:var(--navy);margin-bottom:6px}
+.final p{font-size:13.5px;margin:6px 0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy)}
+.btn.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.danger{background:#fff;color:var(--danger-text);border-color:var(--danger-border)}
+.export-msg{font-size:12.5px;margin-top:8px}
+footer{text-align:center;font-size:11px;color:var(--hint);margin-top:2.5rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.ident{grid-template-columns:1fr}.sec-time{display:none}}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-logo">BD</div>
+      <div>
+        <div class="header-title">Data Management</div>
+        <div class="header-sub">ENSIAS · BI&amp;A · 2026-2027</div>
+      </div>
+    </div>
+    <span class="header-badge">Lab 4 / 6</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="lab-hero">
+    <div class="lab-tag">Semaine 4 · Séance B · Data quality</div>
+    <h1 class="lab-title">Lab 4 — Mesurer la qualité et trouver les causes</h1>
+    <p class="lab-desc">Profiler la base de la Banque Tamesna (fictive), mesurer cinq dimensions de la qualité, remonter d'une anomalie à sa cause probable, puis fixer un seuil et dire qui en répond.</p>
+    <div class="lab-meta">
+      <span class="meta-chip"><i class="ti ti-clock" aria-hidden="true"></i>45 min en séance, fin à la maison</span>
+      <span class="meta-chip"><i class="ti ti-building-bank" aria-hidden="true"></i>Banque Tamesna (fictive)</span>
+      <span class="meta-chip"><i class="ti ti-database" aria-hidden="true"></i>PostgreSQL 17, pandas</span>
+      <span class="meta-chip"><i class="ti ti-cpu" aria-hidden="true"></i>Codespace par défaut, 2 cœurs</span>
+    </div>
+  </div>
+
+  <div class="ident">
+    <div>
+      <label for="nom">Nom(s) et prénom(s)</label>
+      <input id="nom" type="text" placeholder="Ex. : Salma Bennani" autocomplete="name">
+    </div>
+    <input type="hidden" id="filiere" value="BI&amp;A">
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+    <div class="progress-label" id="plabel">0 / 5 sections terminées</div>
+  </div>
+
+  <div class="note info intro-note"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Les sections se débloquent dans l'ordre. Chaque section se termine par une question de validation, puis le bouton « Section terminée » débloque la suivante. Les questions de réflexion (encadrées en jaune) sont <strong>notées</strong> : vos réponses sont enregistrées automatiquement dans ce navigateur et envoyées à l'enseignant à la fin du lab.</div></div>
+
+
+  <!-- ============ SECTION 0 ============ -->
+  <section class="section" data-sec="0">
+    <button class="sec-head" type="button"><span class="sec-num">0</span><span class="sec-title">Démarrer : la base et Python</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>8 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : vérifier que la base est dans son état d'origine et installer pandas.<br><strong>Finalité</strong> : une mesure n'a de sens que si l'on sait sur quelles données elle porte. Une base modifiée par le Lab 3 donnerait d'autres nombres.<br><strong>Décision servie</strong> : aucune encore : on s'assure que la mesure sera juste.</div></div>
+<h3>1. Vérifier la base</h3>
+<p>Codespace <strong>par défaut</strong> du cours (« Data Management — Banque Tamesna (fictive) »). Rouvrez-le depuis <em>github.com/codespaces</em>, ou créez-le depuis <a href="https://github.com/yasseralami/DATAGOVERNANCE" target="_blank" rel="noopener">le dépôt du cours</a>. S'il date d'un lab précédent, récupérez d'abord les fichiers du jour :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>git pull</code></pre></div>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT (SELECT count(*) FROM core.clients) AS clients,
+       (SELECT count(*) FROM core.comptes) AS comptes,
+       (SELECT count(*) FROM crm.contacts) AS contacts,
+       (SELECT count(*) FROM crm.interactions) AS interactions;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir 1 679 clients, 2 488 comptes, 1 304 contacts et 3 822 interactions. Un autre nombre ? Rechargez la base avec la commande ci-dessous, puis recommencez.</span></div>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>bash donnees/charger.sh tamesna_lab</code></pre></div>
+<div class="note info"><i class="ti ti-calendar" aria-hidden="true"></i><div>Les données ont été extraites le <strong>30 novembre 2026</strong>. Toute date plus tardive est une anomalie.</div></div>
+<h3>2. Installer pandas</h3>
+<p>Dans un environnement Python séparé, pour ne rien changer au Codespace :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cs"><i class="ti ti-terminal-2" aria-hidden="true"></i>Codespace · terminal</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>python3 -m venv ~/venv-lab4
+~/venv-lab4/bin/pip install -q &quot;pandas==3.1.2&quot; &quot;psycopg[binary]==3.3.11&quot; &quot;SQLAlchemy==2.1.10&quot;
+~/venv-lab4/bin/python -c &quot;import pandas; print(&#x27;pandas&#x27;, pandas.__version__)&quot;</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir <code class="i">pandas 3.1.2</code>. Un message sur une nouvelle version de pip est sans effet.</span></div>
+<div class="reflect"><label for="github"><span class="rn">Info</span>Votre identifiant GitHub</label><textarea id="github" data-label="Identifiant GitHub" style="min-height:44px"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q0" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Avant d'écrire la moindre règle, pourquoi commencer par un profil des colonnes ?</p><button class="opt" type="button" data-v="a">Pour corriger les valeurs fausses au passage.</button><button class="opt" type="button" data-v="b">Pour découvrir ce que les colonnes contiennent vraiment, et savoir quelles règles écrire.</button><button class="opt" type="button" data-v="c">Pour connaître le pourcentage de données exactes.</button><div class="fb" data-ok="Exact : le profil décrit, il ne juge pas. Les règles viennent après." data-ko="Non : un profil ne corrige rien, et il ne dit pas si une valeur est vraie. Il montre ce que contient la colonne."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" data-sec="1">
+    <button class="sec-head" type="button"><span class="sec-num">1</span><span class="sec-title">Profiler : que contiennent vraiment les colonnes ?</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>15 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : décrire une colonne en SQL, puis toute une table en Python, et noter ce qui étonne.<br><strong>Finalité</strong> : la documentation dit ce que la colonne devrait contenir ; le profil montre ce qu'elle contient.<br><strong>Décision servie</strong> : choisir les colonnes et les règles qui méritent une mesure.</div></div>
+<h3>1. Une colonne, en SQL</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS lignes,
+       count(*) FILTER (WHERE telephone IS NULL) AS nuls,
+       count(*) FILTER (WHERE telephone = &#x27;&#x27;) AS vides,
+       count(DISTINCT telephone) AS distincts,
+       min(length(telephone)) AS longueur_min,
+       max(length(telephone)) AS longueur_max
+  FROM core.clients;
+SELECT telephone, count(*) AS fiches
+  FROM core.clients
+ WHERE telephone &lt;&gt; &#x27;&#x27;
+ GROUP BY telephone ORDER BY fiches DESC, telephone LIMIT 4;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir des valeurs <code class="i">NULL</code> <strong>et</strong> des chaînes vides, puis les valeurs les plus fréquentes. Deux d'entre elles ne sont le téléphone de personne.</span></div>
+<h3>2. Les masques</h3>
+<p>Remplacer chaque chiffre par 9 montre les <strong>formes</strong> d'écriture, sans se perdre dans les valeurs :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT regexp_replace(telephone, &#x27;[0-9]&#x27;, &#x27;9&#x27;, &#x27;g&#x27;) AS masque,
+       count(*) AS fiches
+  FROM core.clients
+ WHERE telephone &lt;&gt; &#x27;&#x27;
+ GROUP BY masque ORDER BY fiches DESC;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir une forme très majoritaire, et plusieurs autres façons d'écrire un numéro.</span></div>
+<h3>3. Toute une table, en Python</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-brand-python" aria-hidden="true"></i>Python</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>~/venv-lab4/bin/python - &lt;&lt;&#x27;PY&#x27;
+import pandas as pd
+from sqlalchemy import create_engine
+table = &quot;core.clients&quot;
+df = pd.read_sql(f&quot;SELECT * FROM {table}&quot;, create_engine(&quot;postgresql+psycopg://&quot;))
+lignes = []
+for col in df.columns:
+    s = df[col]
+    remplies = s[s.notna() &amp; (s.astype(str) != &quot;&quot;)]
+    freq = remplies.value_counts()
+    lignes.append({&quot;colonne&quot;: col, &quot;nuls&quot;: s.isna().sum(), &quot;vides&quot;: (s.astype(str) == &quot;&quot;).sum(),
+                   &quot;distincts&quot;: remplies.nunique(), &quot;min&quot;: remplies.min(), &quot;max&quot;: remplies.max(),
+                   &quot;plus_frequente&quot;: freq.index[0], &quot;fois&quot;: freq.iloc[0]})
+print(table, len(df), &quot;lignes&quot;)
+print(pd.DataFrame(lignes).to_string(index=False, max_colwidth=22))
+PY</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir une ligne par colonne : nuls, vides, valeurs distinctes, plus petite et plus grande valeur, valeur la plus fréquente. Lisez surtout <code class="i">date_naissance</code> et <code class="i">cin</code>.</span></div>
+<p>Relancez le bloc sur une <strong>deuxième table</strong> de votre choix : remplacez <code class="i">core.clients</code> par <code class="i">core.comptes</code> ou <code class="i">crm.interactions</code>.</p>
+<div class="note info"><i class="ti ti-sort-ascending-letters" aria-hidden="true"></i><div>Pour une colonne de texte, le minimum et le maximum suivent l'ordre des caractères, pas celui des nombres. Ils servent à repérer une forme inattendue.</div></div>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>table.colonne | ce que montre le profil (nombre) | pourquoi cela m&#x27;étonne | question à poser, et à qui
+core.clients.telephone | … | … | …
+… (une autre colonne de core.clients) | … | … | …
+… (une colonne de la deuxième table) | … | … | …</code></pre></div>
+<div class="reflect"><label for="r1"><span class="rn">R1</span>Trois signaux trouvés dans vos profils (modèle ci-dessus), dont un dans la deuxième table. Un signal n'est pas encore une erreur : dites ce que vous demanderiez, et à quelle direction.</label><textarea id="r1" data-label="R1 — Vos signaux de profiling"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q1" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Combien de clients n'ont <strong>aucun</strong> téléphone renseigné ?</p><button class="opt" type="button" data-v="a">59 : ce sont les valeurs <code class="i">NULL</code>.</button><button class="opt" type="button" data-v="b">19 : ce sont les chaînes vides.</button><button class="opt" type="button" data-v="c">78 : les valeurs <code class="i">NULL</code> et les chaînes vides.</button><div class="fb" data-ok="Exact. Compter seulement les NULL sous-estime le problème d'un quart." data-ko="Non : une chaîne vide n'est pas NULL pour PostgreSQL, mais pour le conseiller qui veut appeler, c'est le même manque. Il faut additionner les deux."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" data-sec="2">
+    <button class="sec-head" type="button"><span class="sec-num">2</span><span class="sec-title">Mesurer : quatre dimensions, quatre règles</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>22 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : écrire une règle par dimension et calculer son taux de conformité.<br><strong>Finalité</strong> : un signal dit « c'est étrange » ; une mesure dit « combien », et permet de comparer le mois prochain.<br><strong>Décision servie</strong> : savoir quelle donnée est sous le niveau attendu par ceux qui l'utilisent.</div></div>
+<div class="note warn"><i class="ti ti-divide" aria-hidden="true"></i><div>Taux = lignes conformes ÷ lignes <strong>contrôlées</strong>. Le dénominateur change d'une règle à l'autre : notez-le à chaque fois (diapositive 2.3).</div></div>
+<h3>1. Complétude : chaque client a un téléphone</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS attendues,
+       count(*) FILTER (WHERE telephone &lt;&gt; &#x27;&#x27;) AS remplies,
+       round(100.0 * count(*) FILTER (WHERE telephone &lt;&gt; &#x27;&#x27;) / count(*), 1) AS completude
+  FROM core.clients;
+SQL</code></pre></div>
+<h3>2. Validité : le téléphone suit le standard</h3>
+<p>Standard de la Direction des opérations : <code class="i">+212 6 92 47 18 35</code> (indicatif, 6 ou 7, puis quatre groupes de deux chiffres).</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS remplies,
+       count(*) FILTER (WHERE telephone ~ &#x27;^\+212 [67]( [0-9]{2}){4}$&#x27;) AS conformes,
+       round(100.0 * count(*) FILTER (WHERE telephone ~ &#x27;^\+212 [67]( [0-9]{2}){4}$&#x27;) / count(*), 1) AS validite
+  FROM core.clients
+ WHERE telephone &lt;&gt; &#x27;&#x27;;
+SQL</code></pre></div>
+<h3>3. Unicité : un CIN ne désigne qu'une fiche</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS cin_distincts,
+       count(*) FILTER (WHERE fiches &gt; 1) AS cin_partages,
+       round(100.0 * count(*) FILTER (WHERE fiches = 1) / count(*), 1) AS unicite
+  FROM (SELECT cin, count(*) AS fiches FROM core.clients WHERE cin &lt;&gt; &#x27;&#x27; GROUP BY cin) AS g;
+SQL</code></pre></div>
+<p>Regardez quelques cas avant de conclure :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT cin, id_client, nom, prenom, date_naissance, code_agence
+  FROM core.clients
+ WHERE cin IN (SELECT cin FROM core.clients WHERE cin &lt;&gt; &#x27;&#x27; GROUP BY cin HAVING count(*) &gt; 1)
+ ORDER BY cin, id_client LIMIT 12;
+SQL</code></pre></div>
+<h3>4. Cohérence : un compte clos a un solde nul</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS comptes_clos,
+       count(*) FILTER (WHERE solde = 0) AS solde_nul,
+       round(100.0 * count(*) FILTER (WHERE solde = 0) / count(*), 1) AS coherence
+  FROM core.comptes
+ WHERE date_cloture IS NOT NULL;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez obtenir quatre taux, tous entre 75 % et 100 %, avec quatre dénominateurs différents.</span></div>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>dimension | règle en une phrase | conformes / contrôlées | taux
+complétude | … | … / … | …
+validité | … | … / … | …
+unicité | … | … / … | …
+cohérence | … | … / … | …</code></pre></div>
+<div class="reflect"><label for="r2"><span class="rn">R2</span>Votre tableau des quatre mesures. Ajoutez une phrase : pourquoi la validité se calcule-t-elle sur les téléphones remplis, et non sur tous les clients ?</label><textarea id="r2" data-label="R2 — Vos mesures : quatre dimensions"></textarea><div class="saved"></div></div>
+<div class="reflect"><label for="r3"><span class="rn">R3</span>Le nombre de CIN partagés est-il le nombre de clients en double ? Donnez une raison pour laquelle il peut être trop <strong>bas</strong>, et une raison pour laquelle il peut être trop <strong>haut</strong>.</label><textarea id="r3" data-label="R3 — Unicité : ce que la règle voit et ne voit pas"></textarea><div class="saved"></div></div>
+<h3>5. À vous : une cinquième règle</h3>
+<p>Choisissez une colonne qu'aucune règle ci-dessus ne contrôle, dans la table de votre choix. Écrivez la règle, la requête, et mesurez. Pour comparer à un référentiel : <code class="i">ref.devises</code>, <code class="i">ref.pays</code> et <code class="i">ref.villes</code>.</p>
+<div class="reflect"><label for="r4"><span class="rn">R4</span>Votre règle en une phrase, sa dimension, votre requête, le résultat (numérateur, dénominateur, taux). Qui, à la banque, serait gêné si ce taux baissait ?</label><textarea id="r4" data-label="R4 — À vous : votre propre règle"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q2" data-answer="a"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">Le téléphone <code class="i">0600000000</code> est rempli. Que fait-il à vos mesures ?</p><button class="opt" type="button" data-v="a">Il compte comme complet, alors qu'il ne permet d'appeler personne : la complétude seule est trop optimiste.</button><button class="opt" type="button" data-v="b">Il baisse la complétude, puisqu'il est faux.</button><button class="opt" type="button" data-v="c">Il n'a aucun effet : il est ignoré par les deux mesures.</button><div class="fb" data-ok="Exact : la case est remplie. Ici, la règle de validité le rattrape, parce qu'il n'a pas la bonne forme." data-ko="Non : la complétude regarde si la case est remplie, pas ce qu'elle contient. Ce faux numéro y compte donc comme un vrai."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" data-sec="3">
+    <button class="sec-head" type="button"><span class="sec-num">3</span><span class="sec-title">L'exactitude : comparer à la réalité</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>18 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : comparer 100 fiches aux pièces d'identité et aux justificatifs des clients.<br><strong>Finalité</strong> : aucune requête sur la table seule ne dit si une valeur est <strong>vraie</strong>. Il faut une référence extérieure.<br><strong>Décision servie</strong> : savoir si l'on peut se fier à une fiche, et avec quelle marge d'erreur.</div></div>
+<div class="note info"><i class="ti ti-home" aria-hidden="true"></i><div>Sections 3 et 4 : à finir chez vous, avant la séance de la semaine 5.</div></div>
+<h3>1. Charger la vérification</h3>
+<p>Le 26 novembre 2026, des agents ont vérifié sur pièces 100 fiches tirées au hasard. Le fichier contient les <strong>vraies</strong> valeurs (fictives, comme tout le jeu) :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+DROP SCHEMA IF EXISTS qualite CASCADE;
+CREATE SCHEMA qualite;
+CREATE TABLE qualite.verification (
+  id_client text PRIMARY KEY, nom text, prenom text, date_naissance date, cin text,
+  adresse text, telephone text, ville text, date_verification date);
+\copy qualite.verification FROM &#x27;labs/lab4/verification_echantillon.csv&#x27; CSV HEADER
+SELECT count(*) AS fiches_verifiees FROM qualite.verification;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir 100 fiches vérifiées.</span></div>
+<h3>2. Première comparaison, caractère par caractère</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) FILTER (WHERE c.nom IS DISTINCT FROM v.nom) AS nom,
+       count(*) FILTER (WHERE c.prenom IS DISTINCT FROM v.prenom) AS prenom,
+       count(*) FILTER (WHERE c.date_naissance IS DISTINCT FROM v.date_naissance) AS naissance,
+       count(*) FILTER (WHERE c.cin IS DISTINCT FROM v.cin) AS cin,
+       count(*) FILTER (WHERE c.adresse IS DISTINCT FROM v.adresse) AS adresse,
+       count(*) FILTER (WHERE c.telephone IS DISTINCT FROM v.telephone) AS telephone
+  FROM qualite.verification v JOIN core.clients c USING (id_client);
+SQL</code></pre></div>
+<p>Le téléphone semble catastrophique. Est-ce le numéro qui est faux, ou seulement son écriture ?</p>
+<h3>3. Comparer ce qui est comparable</h3>
+<p>On compare les neuf derniers chiffres du téléphone, et le CIN sans espace ni tiret, en majuscules :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+CREATE OR REPLACE VIEW qualite.ecarts AS
+SELECT id_client,
+       c.nom IS DISTINCT FROM v.nom AS nom,
+       c.prenom IS DISTINCT FROM v.prenom AS prenom,
+       c.date_naissance IS DISTINCT FROM v.date_naissance AS naissance,
+       upper(regexp_replace(c.cin, &#x27;[\s-]&#x27;, &#x27;&#x27;, &#x27;g&#x27;)) IS DISTINCT FROM v.cin AS cin,
+       c.adresse IS DISTINCT FROM v.adresse AS adresse,
+       right(regexp_replace(c.telephone, &#x27;\D&#x27;, &#x27;&#x27;, &#x27;g&#x27;), 9)
+         IS DISTINCT FROM right(regexp_replace(v.telephone, &#x27;\D&#x27;, &#x27;&#x27;, &#x27;g&#x27;), 9) AS telephone
+  FROM qualite.verification v JOIN core.clients c USING (id_client);
+SELECT count(*) FILTER (WHERE nom) AS nom, count(*) FILTER (WHERE prenom) AS prenom,
+       count(*) FILTER (WHERE naissance) AS naissance, count(*) FILTER (WHERE cin) AS cin,
+       count(*) FILTER (WHERE adresse) AS adresse, count(*) FILTER (WHERE telephone) AS telephone,
+       count(*) FILTER (WHERE nom OR prenom OR naissance OR cin OR adresse OR telephone) AS fiches_avec_ecart
+  FROM qualite.ecarts;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir baisser deux colonnes, et le nombre de fiches qui ont au moins un écart.</span></div>
+<h3>4. Valide, mais faux</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS cin_au_bon_format,
+       count(*) FILTER (WHERE c.cin &lt;&gt; v.cin) AS mais_faux
+  FROM qualite.verification v JOIN core.clients c USING (id_client)
+ WHERE c.cin ~ &#x27;^[A-Z]{1,2}[0-9]{6}$&#x27;;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir des CIN au bon format qui ne sont pas ceux du client.</span></div>
+<h3>5. La marge d'erreur</h3>
+<p>Cent fiches ne sont pas toute la base. Pour une proportion <em>p</em> mesurée sur <em>n</em> fiches tirées au hasard, la marge à 95 % vaut environ 1,96 × √(<em>p</em>(1 − <em>p</em>) / <em>n</em>). Calculez-la pour la proportion de fiches avec au moins un écart.</p>
+<div class="reflect"><label for="r5"><span class="rn">R5</span>Total des écarts avant et après l'étape 3, sur 600 valeurs comparées : combien n'étaient que des écarts de format ? Donnez la proportion de fiches avec au moins un écart et sa marge. Que répondez-vous à un directeur qui dit : « 96 CIN sur 100 sont valides, donc ils sont justes » ?</label><textarea id="r5" data-label="R5 — Exactitude : mesure, marge et interprétation"></textarea><div class="saved"></div></div>
+<div class="quiz" data-q="q3" data-answer="b"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">On ne dispose d'aucune pièce ni d'aucun registre. Que peut-on dire de l'exactitude des adresses ?</p><button class="opt" type="button" data-v="a">Elle est égale à leur validité.</button><button class="opt" type="button" data-v="b">Rien de mesuré : sans référence, on contrôle la forme et la cohérence, pas la vérité.</button><button class="opt" type="button" data-v="c">Elle est de 100 % si aucune adresse n'est vide.</button><div class="fb" data-ok="Exact : l'exactitude compare à une référence vérifiée. C'est pourquoi elle coûte cher et se mesure sur un échantillon." data-ko="Non : une adresse peut être remplie, bien écrite, et être l'ancienne. Sans référence, on ne peut pas le savoir."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="section" data-sec="4">
+    <button class="sec-head" type="button"><span class="sec-num">4</span><span class="sec-title">Expliquer, puis décider</span><span class="sec-time"><i class="ti ti-clock" aria-hidden="true"></i>30 min</span><span class="sec-status">À faire</span></button>
+    <div class="sec-body">
+<div class="note info"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><strong>Objectif</strong> : chercher où se concentrent quatre anomalies, en déduire une cause probable, puis fixer un seuil.<br><strong>Finalité</strong> : corriger 338 téléphones sans traiter la cause, c'est recommencer le mois prochain.<br><strong>Décision servie</strong> : quelle cause traiter en premier, quel niveau exiger, et qui en répond.</div></div>
+<h3>1. Découper pour trouver</h3>
+<p>Une anomalie répartie partout et une anomalie concentrée n'ont pas la même cause. On coupe donc la mesure par agence, par période ou par canal. Agences d'au moins 30 clients :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT code_agence, count(*) AS remplies,
+       count(*) FILTER (WHERE telephone !~ &#x27;^\+212 [67]( [0-9]{2}){4}$&#x27;) AS hors_standard,
+       round(100.0 * count(*) FILTER (WHERE telephone !~ &#x27;^\+212 [67]( [0-9]{2}){4}$&#x27;) / count(*), 1) AS taux
+  FROM core.clients
+ WHERE telephone &lt;&gt; &#x27;&#x27;
+ GROUP BY code_agence HAVING count(*) &gt;= 30 ORDER BY taux DESC;
+SQL</code></pre></div>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT code_agence, count(*) AS fiches,
+       count(*) FILTER (WHERE date_naissance = &#x27;1900-01-01&#x27;) AS nes_en_1900,
+       round(100.0 * count(*) FILTER (WHERE date_naissance = &#x27;1900-01-01&#x27;) / count(*), 1) AS taux
+  FROM core.clients
+ GROUP BY code_agence HAVING count(*) &gt;= 30 ORDER BY taux DESC;
+SQL</code></pre></div>
+<div class="expect"><i class="ti ti-eye" aria-hidden="true"></i><span>Vous devez voir la même agence en tête des deux tableaux, loin devant les autres.</span></div>
+<h3>2. À vous : les RIB</h3>
+<p>Un RIB du cours est valide s'il a 24 chiffres et si le nombre se divise par 97 (format fictif). Remplacez le commentaire par un découpage de <code class="i">core.comptes</code> : essayez au moins <strong>deux</strong> colonnes (<code class="i">type_compte</code>, <code class="i">extract(year FROM date_ouverture)</code>…).</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT /* votre découpage */ AS groupe, count(*) AS comptes,
+       count(*) FILTER (WHERE CASE WHEN rib ~ &#x27;^[0-9]{24}$&#x27;
+                                   THEN mod(rib::numeric, 97) &lt;&gt; 0 ELSE true END) AS rib_invalides
+  FROM core.comptes
+ GROUP BY groupe ORDER BY groupe;
+SQL</code></pre></div>
+<h3>3. À vous : des interactions dans le futur</h3>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT /* votre découpage */ AS groupe, count(*) AS interactions,
+       count(*) FILTER (WHERE date_interaction &gt; &#x27;2026-11-30&#x27;) AS dans_le_futur
+  FROM crm.interactions
+ GROUP BY groupe ORDER BY dans_le_futur DESC;
+SQL</code></pre></div>
+<p>Puis regardez ces dates de près, en particulier le <strong>jour</strong> :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT id_interaction, date_interaction, canal
+  FROM crm.interactions
+ WHERE date_interaction &gt; &#x27;2026-11-30&#x27; ORDER BY date_interaction;
+SQL</code></pre></div>
+<div class="note info"><i class="ti ti-bulb" aria-hidden="true"></i><div>Quel est le plus grand <strong>jour</strong> de la liste ? Que devient le 12 juin, écrit <code class="i">12/06/2026</code>, si un programme croit que le mois est écrit en premier ?</div></div>
+<p>Si votre hypothèse est juste, d'autres dates du même lot ont le même défaut <strong>sans dépasser</strong> le 30 novembre. Comptez celles qui pourraient être touchées :</p>
+<div class="cmd"><div class="cmd-head"><span class="term cm"><i class="ti ti-database" aria-hidden="true"></i>psql</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>psql &lt;&lt;&#x27;SQL&#x27;
+SELECT count(*) AS dates_passees_suspectes
+  FROM crm.interactions
+ WHERE canal = &#x27;APPLICATION&#x27; AND date_interaction BETWEEN &#x27;2026-01-01&#x27; AND &#x27;2026-11-30&#x27;
+   AND extract(day FROM date_interaction) &lt;= 12
+   AND extract(day FROM date_interaction) &lt;&gt; extract(month FROM date_interaction);
+SQL</code></pre></div>
+<div class="reflect"><label for="r6"><span class="rn">R6</span>RIB : vos deux découpages, celui qui explique quelque chose et celui qui n'explique rien, avec les taux. Interactions : votre hypothèse, la preuve, et le nombre de dates d'apparence normale qui pourraient être fausses. Pourquoi la base seule ne permet-elle pas de dire lesquelles le sont, et qui peut trancher ?</label><textarea id="r6" data-label="R6 — Vos découpages : RIB et interactions"></textarea><div class="saved"></div></div>
+<h3>4. Le journal d'anomalies</h3>
+<p>La base montre <strong>où</strong> ; elle ne montre pas toujours <strong>pourquoi</strong>. Écrivez une cause <em>probable</em>, et dites qui peut la confirmer.</p>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>n° | anomalie | dimension | mesure | où elle se concentre (preuve) | cause probable | qui peut la confirmer
+1 | téléphones hors standard | … | … | … | … | …
+2 | naissances au 1900-01-01 | … | … | … | … | …
+3 | RIB invalides | … | … | … | … | …
+4 | interactions dans le futur | … | … | … | … | …</code></pre></div>
+<div class="reflect"><label for="r7"><span class="rn">R7</span>Votre journal des quatre anomalies (modèle ci-dessus).</label><textarea id="r7" data-label="R7 — Journal d'anomalies"></textarea><div class="saved"></div></div>
+<h3>5. Décider</h3>
+<div class="cmd"><div class="cmd-head"><span class="term fi"><i class="ti ti-file-text" aria-hidden="true"></i>Modèle de réponse · à copier dans la question</span><button class="copy" type="button"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button></div><pre><code>Donnée critique choisie :
+Usage qui en dépend :
+Règle et métrique (numérateur / dénominateur) :
+Valeur mesurée aujourd&#x27;hui :
+Seuil proposé, et pourquoi ce niveau :
+Owner qui approuve le seuil :
+Action si la mesure passe sous le seuil, et qui la fait :
+
+Cause à traiter en premier parmi les quatre du journal, et pourquoi :
+Ce que vous décidez de ne pas corriger maintenant :</code></pre></div>
+<div class="reflect"><label for="r8"><span class="rn">R8</span>Votre décision (modèle ci-dessus). Un seuil se justifie par l'usage, pas par la valeur mesurée.</label><textarea id="r8" data-label="R8 — Décision : seuil, owner et priorité"></textarea><div class="saved"></div></div>
+<h3>6. Ranger</h3>
+<ol>
+<li>Répondez à la dernière question, puis <strong>envoyez</strong> vos réponses (en bas de la page).</li>
+<li><strong>Gardez</strong> ce Codespace, et copiez votre journal dans un fichier : il servira au Lab 5 et à la brique B3.</li>
+<li>Arrêtez le Codespace (<em>github.com/codespaces → ⋯ → Stop codespace</em>).</li>
+</ol>
+<div class="quiz" data-q="q4" data-answer="c"><div class="quiz-tag"><i class="ti ti-help-circle" aria-hidden="true"></i>Question de validation</div><p class="q">L'équipe corrige les 156 téléphones de l'agence la plus touchée. Le mois suivant, 20 nouveaux numéros y sont hors standard. Qu'a-t-on oublié ?</p><button class="opt" type="button" data-v="a">De corriger aussi les autres agences.</button><button class="opt" type="button" data-v="b">D'abaisser le seuil pour que l'agence soit conforme.</button><button class="opt" type="button" data-v="c">De traiter la cause, par exemple un contrôle au moment de la saisie.</button><div class="fb" data-ok="Exact : on a traité le symptôme. Tant que la cause reste, l'anomalie revient." data-ko="Non : la correction était juste, mais l'agence continue de produire l'erreur. Il faut agir là où la donnée est créée."></div></div>
+<button class="done-btn" type="button" disabled><i class="ti ti-check" aria-hidden="true"></i>Section terminée</button>
+<div class="done-hint">Répondez à la question de validation pour débloquer ce bouton.</div>
+    </div>
+  </section>
+  <!-- ============ RENDU ============ -->
+  <div class="final">
+    <h2>Rendre votre travail</h2>
+    <p>Cliquez sur <strong>Envoyer à l'enseignant</strong> en fin de séance, puis de nouveau quand les sections 3 et 4 sont terminées : votre identifiant GitHub, vos réponses R1 à R8 et vos résultats aux questions de validation sont transmis. Seul le dernier envoi compte.</p>
+    <p style="font-size:12.5px;color:var(--muted)">Vos réponses sont enregistrées dans ce navigateur uniquement. Si vous changez de poste ou videz les données du navigateur, elles seront perdues : envoyez avant de fermer.</p>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="send"><i class="ti ti-send" aria-hidden="true"></i>Envoyer à l'enseignant</button>
+      <button class="btn ghost" type="button" id="export"><i class="ti ti-download" aria-hidden="true"></i>Télécharger une copie</button>
+      <button class="btn danger" type="button" id="reset"><i class="ti ti-trash" aria-hidden="true"></i>Effacer mes réponses</button>
+    </div>
+    <div class="export-msg" id="exportmsg" role="status"></div>
+  </div>
+
+  <div class="note info" style="margin-top:1.25rem"><i class="ti ti-lifebuoy" aria-hidden="true"></i><div>
+    <strong>En cas de problème</strong>
+    <ul style="margin:6px 0 0 18px">
+      <li><code class="i">labs/lab4/verification_echantillon.csv: No such file</code> : lancez <code class="i">git pull</code>, puis placez-vous à la racine du dépôt (le dossier qui contient <code class="i">donnees</code> et <code class="i">labs</code>).</li>
+      <li><code class="i">relation "qualite.verification" does not exist</code> : reprenez l'étape 1 de la section 3.</li>
+      <li><code class="i">No module named 'pandas'</code> : le bloc doit commencer par <code class="i">~/venv-lab4/bin/python</code>. Sinon, refaites l'installation de la section 0.</li>
+      <li><code class="i">syntax error at or near "AS"</code> dans la section 4 : remplacez le commentaire <code class="i">/* votre découpage */</code> par une colonne.</li>
+      <li>Le terminal affiche <code class="i">&gt;</code> et attend : la dernière ligne (<code class="i">SQL</code> ou <code class="i">PY</code>) n'a pas été copiée. Tapez-la, puis Entrée.</li>
+      <li><code class="i">psql: command not found</code> : vous n'êtes sans doute pas dans le Codespace par défaut. Vérifiez son nom sur <em>github.com/codespaces</em>.</li>
+      <li>Vos réponses disparaissent après fermeture : la navigation privée n'enregistre rien. Ouvrez la page dans une fenêtre normale.</li>
+      <li>« Envoi non configuré » ou échec de l'envoi : cliquez sur <strong>Télécharger une copie</strong> et remettez le fichier à l'enseignant.</li>
+    </ul>
+  </div></div>
+
+  <footer>ENSIAS · Data Management · BI&amp;A · 2026-2027</footer>
+</main>
+
+<script>
+(function(){
+  // Adresse du script Google fournie par l'enseignant (voir le guide enseignant)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwIGriq5SYt4FccF6Wh2qLGHvatUwBrD9V6FztLf00nsNja4cugPbmVPeUNeYM1wVoi/exec';
+  var TP = 'DM_LAB4';
+  var KEY = 'ensias-dm-lab4-v1';
+  var TOTAL = 5;
+  var state = {done:[], quiz:{}, text:{}, nom:'', filiere:''};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); state = Object.assign(state, p); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ return false; } }
+  load();
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section:not(.bonus)'));
+  var bonus = document.querySelector('.section.bonus');
+
+  function isDone(i){ return state.done.indexOf(i) !== -1; }
+  function unlocked(i){ return i === 0 || isDone(i-1); }
+
+  function refresh(){
+    sections.forEach(function(sec, i){
+      sec.classList.toggle('done', isDone(i));
+      sec.classList.toggle('locked', !unlocked(i));
+      var st = sec.querySelector('.sec-status');
+      st.textContent = isDone(i) ? 'Terminée' : (unlocked(i) ? 'À faire' : 'Verrouillée');
+      sec.querySelector('.sec-head').setAttribute('aria-expanded', sec.classList.contains('open') ? 'true' : 'false');
+      var btn = sec.querySelector('.done-btn');
+      var quizzes = sec.querySelectorAll('.quiz');
+      var allAnswered = Array.prototype.every.call(quizzes, function(q){ return state.quiz[q.dataset.q]; });
+      if(btn){
+        btn.disabled = !allAnswered || isDone(i);
+        btn.innerHTML = isDone(i) ? '<i class="ti ti-circle-check" aria-hidden="true"></i>Section terminée' : '<i class="ti ti-check" aria-hidden="true"></i>Section terminée';
+        var hint = sec.querySelector('.done-hint');
+        if(hint) hint.style.display = (allAnswered || isDone(i)) ? 'none' : 'block';
+      }
+    });
+    var n = state.done.length;
+    document.getElementById('pfill').style.width = Math.round(n / TOTAL * 100) + '%';
+    document.getElementById('plabel').textContent = n + ' / ' + TOTAL + ' sections terminées';
+  }
+
+  function openSection(sec){
+    sections.concat(bonus ? [bonus] : []).forEach(function(s){ if(s !== sec) s.classList.remove('open'); });
+    sec.classList.add('open');
+    refresh();
+  }
+
+  sections.forEach(function(sec, i){
+    sec.querySelector('.sec-head').addEventListener('click', function(){
+      if(!unlocked(i)) return;
+      if(sec.classList.contains('open')){ sec.classList.remove('open'); refresh(); }
+      else { openSection(sec); }
+    });
+    var btn = sec.querySelector('.done-btn');
+    if(btn) btn.addEventListener('click', function(){
+      if(!isDone(i)) state.done.push(i);
+      save();
+      sec.classList.remove('open');
+      if(sections[i+1]){ openSection(sections[i+1]); sections[i+1].scrollIntoView({behavior:'smooth', block:'start'}); }
+      refresh();
+    });
+  });
+  if(bonus) bonus.querySelector('.sec-head').addEventListener('click', function(){
+    if(bonus.classList.contains('open')) bonus.classList.remove('open'); else openSection(bonus);
+  });
+
+  // Questions de validation (réponse révélée après 3 s)
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var id = q.dataset.q, answer = q.dataset.answer, fb = q.querySelector('.fb');
+    var opts = q.querySelectorAll('.opt');
+    function reveal(choice, instant){
+      opts.forEach(function(o){ o.disabled = true; if(o.dataset.v === choice) o.classList.add('chosen'); });
+      function show(){
+        opts.forEach(function(o){ if(o.dataset.v === answer) o.classList.add('right'); else if(o.dataset.v === choice) o.classList.add('wrong'); });
+        var ok = choice === answer;
+        fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+        fb.textContent = ok ? fb.dataset.ok : fb.dataset.ko;
+        refresh();
+      }
+      if(instant) show();
+      else { fb.className = 'fb wait'; fb.textContent = 'Réponse enregistrée. Correction dans 3 secondes…'; setTimeout(show, 3000); }
+    }
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        if(state.quiz[id]) return;
+        state.quiz[id] = {choice:o.dataset.v, correct:o.dataset.v === answer};
+        save();
+        reveal(o.dataset.v, false);
+      });
+    });
+    if(state.quiz[id]) reveal(state.quiz[id].choice, true);
+  });
+
+  // Réponses écrites
+  document.querySelectorAll('.reflect textarea').forEach(function(t){
+    var info = t.parentNode.querySelector('.saved');
+    t.value = state.text[t.id] || '';
+    var timer;
+    t.addEventListener('input', function(){
+      state.text[t.id] = t.value;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ info.textContent = save() ? 'Enregistré dans ce navigateur' : 'Enregistrement impossible : pensez à exporter vos réponses'; }, 400);
+    });
+  });
+
+  // Identité
+  var nom = document.getElementById('nom'), fil = document.getElementById('filiere');
+  nom.value = state.nom || ''; fil.value = state.filiere || '';
+  nom.addEventListener('input', function(){ state.nom = nom.value; save(); });
+  fil.addEventListener('change', function(){ state.filiere = fil.value; save(); });
+
+  // Boutons Copier
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.closest('.cmd').querySelector('pre').innerText.trim();
+      function done(){ b.classList.add('ok'); b.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copié'; setTimeout(function(){ b.classList.remove('ok'); b.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copier'; }, 1600); }
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+    });
+  });
+
+  // Envoi direct à l'enseignant (Google Sheets via Apps Script)
+  document.getElementById('send').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'envoyer.'; nom.focus(); return; }
+    if(ENDPOINT.indexOf('http') !== 0){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Envoi non configuré par l\'enseignant : utilisez « Télécharger une copie ».'; return; }
+    var qs = Object.keys(state.quiz);
+    var data = {tp:TP, date:new Date().toLocaleString('fr-FR'), nom:state.nom.trim(), filiere:state.filiere || '',
+      sections:state.done.length + ' / ' + TOTAL,
+      score:qs.filter(function(k){ return state.quiz[k].correct; }).length + ' / ' + qs.length};
+    document.querySelectorAll('.reflect textarea').forEach(function(t){ data[t.id.toUpperCase()] = (state.text[t.id] || '').trim(); });
+    var btn = this; btn.disabled = true;
+    msg.style.color = 'var(--muted)'; msg.textContent = 'Envoi en cours…';
+    fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)})
+      .then(function(){ msg.style.color = 'var(--success-text)'; msg.textContent = 'Réponses envoyées le ' + data.date + '. Vous pouvez fermer la page.'; })
+      .catch(function(){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Échec de l\'envoi (connexion ?). Réessayez, ou téléchargez une copie et remettez-la à l\'enseignant.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  // Export
+  document.getElementById('export').addEventListener('click', function(){
+    var msg = document.getElementById('exportmsg');
+    if(!state.nom.trim()){ msg.style.color = 'var(--danger-text)'; msg.textContent = 'Indiquez votre nom en haut de la page avant d\'exporter.'; nom.focus(); return; }
+    var qs = Object.keys(state.quiz).sort();
+    var score = qs.filter(function(k){ return state.quiz[k].correct; }).length;
+    var lines = ['# Lab 4 — Mesurer la qualité et trouver les causes', '',
+      '- **Nom(s)** : ' + state.nom, '- **Filière** : BI&A',
+      '- **Export** : ' + new Date().toLocaleString('fr-FR'),
+      '- **Sections terminées** : ' + state.done.length + ' / ' + TOTAL,
+      '- **Questions de validation** : ' + score + ' bonne(s) réponse(s) sur ' + qs.length + ' répondue(s)', '', '---', ''];
+    document.querySelectorAll('.reflect textarea').forEach(function(t){
+      lines.push('## ' + t.dataset.label, '', (state.text[t.id] || '').trim() || '_(pas de réponse)_', '');
+    });
+    var blob = new Blob([lines.join('\n')], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = TP + '_reponses_' + state.nom.trim().replace(/[^A-Za-z0-9À-ÿ]+/g, '_') + '.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    msg.style.color = 'var(--success-text)';
+    msg.textContent = 'Copie téléchargée sur votre ordinateur.';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('Effacer toutes vos réponses et votre progression ? Cette action est définitive.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+
+  // Ouvrir la première section non terminée
+  var first = sections.find(function(s, i){ return !isDone(i) && unlocked(i); });
+  if(first) first.classList.add('open');
+  refresh();
+})();
+</script>
+</body>
+</html>
