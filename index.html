@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Management · BI&amp;A · ENSIAS</title>
+<meta name="description" content="Labs du cours Data Management (ENSIAS, filière BI&amp;A, 2026-2027).">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E8B84B'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%231E2761' font-family='serif'%3EDM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--gold:#E8B84B;--teal:#0f766e;--bg:#f4f6ff;--card:#fff;--border:#dde3f5;--text:#1a2040;--muted:#5b6380;--soft:#eef1fb;--hero:#1E2761;--link:#1E2761}
+@media (prefers-color-scheme:dark){:root{--teal:#5eead4;--bg:#0f1430;--card:#171d40;--border:#2a3363;--text:#e6e9f5;--muted:#a3abc9;--soft:#1e2550;--hero:#141a3c;--link:#E8B84B}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--gold);color:#1E2761;padding:6px 12px;z-index:10}
+header.top{background:var(--hero);color:#fff}
+.bar{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{width:32px;height:32px;background:var(--gold);color:#1E2761;border-radius:8px;display:grid;place-items:center;font-family:'DM Serif Display',serif}
+.bar nav{margin-left:auto;display:flex;gap:4px 16px;flex-wrap:wrap}.bar nav a{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
+.bar nav a:hover{opacity:1;text-decoration:underline}
+.hero{max-width:1040px;margin:0 auto;padding:28px 16px 36px}
+.kicker{color:var(--gold);font-size:14px;font-weight:600}
+h1,h2{font-family:'DM Serif Display',serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:6px 0 10px}
+.lead{max-width:720px;opacity:.92}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 48px}
+section{margin:0 0 40px}
+h2{font-size:clamp(22px,3.5vw,28px)}
+h2::after{content:'';display:block;width:56px;height:3px;background:var(--gold);margin-top:6px}
+p,ul,ol{margin:10px 0}ul,ol{padding-left:22px}li{margin:4px 0}
+.etapes{list-style:none;padding:0;display:grid;gap:14px}
+.etape{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;margin:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'DM Serif Display',serif;font-size:22px;background:var(--soft);color:var(--text)}
+.ouvert .num{background:var(--gold);color:#1E2761}
+.chap{font-size:14px;color:var(--muted);margin:0}
+.etape h3{font-size:19px;line-height:1.35;margin:2px 0 4px}
+.etape p{margin:4px 0}.q{font-style:italic}
+.meta{font-size:14px;color:var(--muted)}
+.etat{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 10px;border:1px solid currentColor;margin-left:6px;white-space:nowrap}
+.etat.dispo{color:var(--teal)}.etat.venir{color:var(--muted)}
+.cta{display:inline-block;margin-top:8px;font-weight:600;background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:8px 16px}
+.cta:hover{text-decoration:underline}
+@media (prefers-color-scheme:dark){.cta{background:var(--gold);color:#1E2761}}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);margin:12px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600}
+code{white-space:nowrap;font-family:'DM Mono',monospace;font-size:.88em;background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+footer div{max-width:1040px;margin:0 auto;padding:18px 16px}
+@media (max-width:560px){.etape{grid-template-columns:1fr}.num{margin-bottom:8px}.bar nav{margin-left:0}}
+@media print{.skip,nav{display:none}.etape{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="bar"><span class="logo" aria-hidden="true">DM</span><strong>Data Management · BI&amp;A · ENSIAS</strong>
+  <nav aria-label="Navigation principale"><a href="#labs">Labs</a><a href="#environnement">Environnement</a><a href="#evaluation">Évaluation</a><a href="https://github.com/yasseralami/DATAGOVERNANCE">Dépôt GitHub</a></nav></div>
+  <div class="hero"><p class="kicker">Filière BI&amp;A · Cycle ingénieur · 3e année · 2026-2027</p>
+  <h1>Data Management</h1>
+  <p class="lead">Dire qui décide de quelles données, les rendre trouvables et compréhensibles, les protéger, mesurer et améliorer leur qualité, construire une vue de référence d'un client, et justifier chaque décision.</p></div>
+</header>
+<main id="contenu">
+<section aria-labelledby="labs">
+  <h2 id="labs">Les labs</h2>
+  <p>Tous les labs portent sur le même cas : la Banque Tamesna, une banque fictive. Aucune donnée ne concerne une personne réelle.</p>
+  <ol class="etapes">
+<li class="etape ouvert" id="semaine1"><span class="num" aria-hidden="true">1</span><div><p class="chap">Semaine 1 · Chapitre 1 — Fondamentaux du data management et gouvernance des données</p><h3>Lab 1 — Data inventory, critical data et RACI <span class="etat dispo">Énoncé disponible</span></h3><p class="q">Qui décide de quelles données ?</p><p>Classer le data inventory de la Banque Tamesna (fictive) par data domain, choisir et justifier ses critical data, décider qui est responsable de quoi dans une demande de crédit, et rédiger les premiers termes du business glossary.</p><p class="meta">1 h (après le point de contrôle) · 12 tables, 54 colonnes · RACI</p><a class="cta" href="labs/lab1/lab1.html">Ouvrir le Lab 1</a></div></li>
+<li class="etape ouvert" id="semaine2"><span class="num" aria-hidden="true">2</span><div><p class="chap">Semaine 2 · Chapitre 2 — Gestion des métadonnées</p><h3>Lab 2 — Data catalog, business glossary, classification et data lineage <span class="etat dispo">Énoncé disponible</span></h3><p class="q">Comment retrouver une donnée, la comprendre et suivre son parcours ?</p><p>Charger la base de la Banque Tamesna (fictive) dans un data catalog, relier le business glossary aux colonnes, classifier, nommer les owners, puis décider d'un changement à partir de son impact analysis.</p><p class="meta">40 min en séance, fin à la maison · OpenMetadata 2.1.1 · Codespace 4 cœurs</p><a class="cta" href="labs/lab2/lab2.html">Ouvrir le Lab 2</a></div></li>
+<li class="etape ouvert" id="semaine3"><span class="num" aria-hidden="true">3</span><div><p class="chap">Semaine 3 · Chapitre 3 — Sécurité, protection et éthique des données</p><h3>Lab 3 — De la classification à la politique d'accès <span class="etat dispo">Énoncé disponible</span></h3><p class="q">Qui a le droit de voir quoi, et pourquoi ?</p><p>Décider qui voit quoi dans la base de la Banque Tamesna (fictive), l'appliquer et le tester profil par profil, attaquer un fichier dit « anonyme », puis répondre à une demande d'effacement.</p><p class="meta">45 min en séance, fin à la maison · PostgreSQL 17 · Codespace par défaut, 2 cœurs</p><a class="cta" href="labs/lab3/lab3.html">Ouvrir le Lab 3</a></div></li>
+<li class="etape ouvert" id="semaine4"><span class="num" aria-hidden="true">4</span><div><p class="chap">Semaine 4 · Chapitre 4 — Qualité des données : mesurer et expliquer</p><h3>Lab 4 — Mesurer la qualité et trouver les causes <span class="etat dispo">Énoncé disponible</span></h3><p class="q">Les données sont-elles fiables, et d'où viennent leurs défauts ?</p><p>Profiler la base de la Banque Tamesna (fictive), mesurer cinq dimensions de la qualité, remonter d'une anomalie à sa cause probable, puis fixer un seuil et dire qui en répond.</p><p class="meta">45 min en séance, fin à la maison · PostgreSQL 17, pandas · Codespace par défaut, 2 cœurs</p><a class="cta" href="labs/lab4/lab4.html">Ouvrir le Lab 4</a></div></li>
+<li class="etape" id="semaine5"><span class="num" aria-hidden="true">5</span><div><p class="chap">Semaine 5 · Chapitre 5 — Qualité des données : contrôler et corriger</p><h3>Lab 5 <span class="etat venir">À venir</span></h3><p class="q">Comment corriger les défauts et éviter leur retour ?</p></div></li>
+<li class="etape" id="semaine6"><span class="num" aria-hidden="true">6</span><div><p class="chap">Semaine 6 · Chapitre 6 — Données de référence et MDM</p><h3>Lab 6 <span class="etat venir">À venir</span></h3><p class="q">Quelles fiches désignent le même client, et quelles valeurs garder ?</p></div></li>
+<li class="etape" id="semaine7"><span class="num" aria-hidden="true">7</span><div><p class="chap">Semaine 7 · Chapitre 7 — Pilotage et synthèse</p><h3>Pas de lab</h3><p class="q">Comment suivre la qualité dans le temps et fixer les priorités ?</p></div></li>
+  </ol>
+</section>
+<section aria-labelledby="environnement">
+  <h2 id="environnement">Environnement de travail</h2>
+  <p>Le Lab 1 se fait dans le navigateur, sans outil. Les labs suivants se font dans un GitHub Codespace, ouvert directement sur le <a href="https://github.com/yasseralami/DATAGOVERNANCE">dépôt du cours</a> avec votre compte GitHub.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Lab</th><th>Configuration du Codespace</th><th>Machine</th><th>Création</th></tr>
+    <tr><td>Lab 2</td><td>« Data Management — OpenMetadata (Labs 2 et 3) »</td><td>4 cœurs</td><td><em>Code → Codespaces → New with options</em></td></tr>
+    <tr><td>Labs 3 et 4</td><td>« Data Management — Banque Tamesna (fictive) », configuration par défaut</td><td>2 cœurs</td><td><em>Code → Codespaces → Create codespace on main</em></td></tr>
+  </table></div>
+  <ul>
+    <li>Le Lab 3 utilise la configuration par défaut, même si le nom de l'autre configuration mentionne « Labs 2 et 3 ».</li>
+    <li>Aux séances suivantes, rouvrez le même Codespace depuis <a href="https://github.com/codespaces">github.com/codespaces</a>, puis récupérez les nouveaux fichiers avec <code>git pull</code>.</li>
+    <li>En fin de séance, arrêtez-le (<em>⋯ → Stop codespace</em>) : un Codespace allumé consomme votre quota gratuit.</li>
+  </ul>
+</section>
+<section aria-labelledby="evaluation">
+  <h2 id="evaluation">Évaluation</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Composante</th><th>Poids</th><th>Modalité</th></tr>
+    <tr><td>Labs</td><td>30 %</td><td>Individuel ; les 5 meilleures notes sur 6 comptent</td></tr>
+    <tr><td>Projet</td><td>30 %</td><td>En équipe de 3 : le dossier de gouvernance de la banque</td></tr>
+    <tr><td>Écrit</td><td>40 %</td><td>Mises en situation et étude de cas de gouvernance</td></tr>
+  </table></div>
+  <p>Les réponses d'un lab restent enregistrées dans le navigateur où vous les avez saisies : gardez le même navigateur jusqu'à la fin, puis cliquez sur <strong>Envoyer à l'enseignant</strong>. Seul le dernier envoi compte.</p>
+</section>
+</main>
+<footer><div>M.5.4.3 Data Management · BI&amp;A · ENSIAS, Université Mohammed V de Rabat · 2026-2027 · Enseignant : Yasser El Madani El Alami</div></footer>
+</body>
+</html>
